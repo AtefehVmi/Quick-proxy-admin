@@ -34,7 +34,7 @@ const productOptions: Option[] = [
 ];
 
 function UserPlansTable({ pagination, data, userEmail }: UserPlansTableProps) {
-  const [selectedFilter, setSelectedFilter] = useState<Option | null>(null); // Updated type
+  const [selectedFilter, setSelectedFilter] = useState<Option | null>(null);
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -169,38 +169,14 @@ function UserPlansTable({ pagination, data, userEmail }: UserPlansTableProps) {
 
   return (
     <div className="pt-6 flex w-full flex-col gap-5 bg-black-2">
-      <div className="flex md:flex-row flex-col gap-4 justify-between rounded-md m-6 items-center">
-        <FilterBox
-          onSelect={handleFilterSelect}
-          options={productOptions}
-          title={"Filter"}
-          filterKey={"product"}
-        />
-        {selectedFilter && (
-          <div className="flex items-center gap-3 justify-between bg-black-2 border border-primaryBlue p-3 rounded-md">
-            <span className="text-primaryBlue text-sm">
-              {selectedFilter.label}
-            </span>
-            <button>
-              {/* <Image
-                src={closeFilterIcon}
-                width={10}
-                height={10}
-                alt=""
-                onClick={handleRemoveFilter}
-              /> */}
-            </button>
-          </div>
-        )}
-      </div>
-      <p className="p-5 text-18">Transactions</p>{" "}
+      <p className="p-5 text-grey-600">Transactions</p>{" "}
       {data?.length ? (
         <TableDashboard
           data={data}
           columns={columns}
           isLoading={false}
           options={pagination}
-          className={`border-b border-x`}
+          className={`border-b border-black-border border-x`}
         />
       ) : (
         <p className="p-5 text-[14px]">No orders!</p>

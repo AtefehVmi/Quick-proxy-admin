@@ -36,6 +36,13 @@
   background-repeat: no-repeat;
 }
 
+.bg-balance {
+  background-image: url("/images/balance-bg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
 @font-face {
   font-family: "Hubot Sans";
   src: url("/fonts/HubotSans-Bold.ttf") format("truetype");

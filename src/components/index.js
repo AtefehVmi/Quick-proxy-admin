@@ -7,7 +7,6 @@ import BooleanCell from "./BooleanCell/BooleanCell";
 import Modal from "./Modal/Modal";
 import Select from "./Select/Select";
 import FilterBox from "./FilterBox/FilterBox";
-import Button from "./Button/Button";
 import Input from "./Input/Input";
 import ToggleButton from "./ToggleButton/ToggleButton";
 import PasswordInput from "./PasswordInput/PasswordInput";
@@ -16,19 +15,18 @@ import InvisibleCaptcha from "./InvisibleCaptcha/InvisibleCaptcha";
 import AutheticationTemplate from "./AuthenticataionTemplate/AuthenticationTemplate";
 
 export {
-	Pagination,
-	Modal,
-	PasswordInput,
-	ToggleButton,
-	Input,
-	Select,
-	Button,
-	FilterBox,
-	Sidebar,
-	ColumnText,
-	TableDashboard,
-	BooleanCell,
-	Table,
-	InvisibleCaptcha,
-	AutheticationTemplate,
+  Pagination,
+  Modal,
+  PasswordInput,
+  ToggleButton,
+  Input,
+  Select,
+  FilterBox,
+  Sidebar,
+  ColumnText,
+  TableDashboard,
+  BooleanCell,
+  Table,
+  InvisibleCaptcha,
+  AutheticationTemplate,
 };

@@ -1,12 +1,20 @@
-'use client'
+"use client";
 import React, { useState } from "react";
 import Image from "next/image";
-import Modal from "@/components/Modal";
 import Button from "@/components/Button";
-import whiteDeleteIcon from "/public/img/common/white-delete.svg";
+import WhiteDeleteIcon from "public/img/common/white-delete.svg";
+import { Modal } from "@/components";
 
-const DeleteUserButton = ({ selectedRowIds, handleDeleteSelected }) => {
-  const [isModalOpen, setIsModalOpen] = useState(false);
+interface DeleteUserButtonProps {
+  selectedRowIds: string[];
+  handleDeleteSelected: () => void;
+}
+
+const DeleteUserButton = ({
+  selectedRowIds,
+  handleDeleteSelected,
+}: DeleteUserButtonProps) => {
+  const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
 
   const handleOpenModal = () => {
     setIsModalOpen(true);
@@ -36,13 +44,7 @@ const DeleteUserButton = ({ selectedRowIds, handleDeleteSelected }) => {
 
   return (
     <>
-      <Image
-        alt=""
-        width={20}
-        height={20}
-        src={whiteDeleteIcon}
-        onClick={handleOpenModal}
-      />
+      <WhiteDeleteIcon />
       <Modal
         buttons={buttons}
         className={`bg-white rounded-2xl`}

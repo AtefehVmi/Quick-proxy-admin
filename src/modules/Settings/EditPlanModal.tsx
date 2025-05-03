@@ -1,15 +1,34 @@
 "use client";
-import React, { useState } from "react";
-import { Modal, ToggleButton, Button, Input } from "@/components";
-import editIcon from "/public/img/common/blue-edit.svg";
-import updateIcon from "/public/img/common/update.svg"; // Import success icon
+import React, { useState, ChangeEvent } from "react";
+import { Modal, ToggleButton } from "@/components";
+import EditIcon from "public/img/common/blue-edit.svg";
+import UpdateIcon from "/public/img/common/update.svg";
 import Image from "next/image";
 import useFetch from "@/hooks/useFetch";
 import { updateProduct } from "@/services/Api";
 import { useRouter } from "next/navigation";
+import InputText from "@/components/InputText";
+import Button from "@/components/Button";
 
-function EditPlanModal({ proxy }) {
-  const [plans, setPlans] = useState(proxy.plans);
+type Plan = {
+  name: string;
+  ppu: string | number;
+  active: boolean;
+  enabled?: boolean;
+};
+
+type Proxy = {
+  id: number | string;
+  name: string;
+  plans: Plan[];
+};
+
+type EditPlanModalProps = {
+  proxy: Proxy;
+};
+
+const EditPlanModal: React.FC<EditPlanModalProps> = ({ proxy }) => {
+  const [plans, setPlans] = useState<Plan[]>(proxy.plans);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [showSuccessMessage, setShowSuccessMessage] = useState(false);
 
@@ -28,16 +47,19 @@ function EditPlanModal({ proxy }) {
     setShowSuccessMessage(false);
   };
 
-  const handleChangeStatus = (index) => {
+  const handleChangeStatus = (index: number) => {
     const updatedPlans = [...plans];
     updatedPlans[index].enabled = !updatedPlans[index].enabled;
     setPlans(updatedPlans);
   };
 
-  const handleChange = (e) => {
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     const updatedPlans = [...plans];
-    updatedPlans[e.target.name].ppu = e.target.value;
-    setPlans(updatedPlans);
+    const index = Number(e.target.name);
+    if (!isNaN(index)) {
+      updatedPlans[index].ppu = e.target.value;
+      setPlans(updatedPlans);
+    }
   };
 
   const handleSuccss = () => {
@@ -71,7 +93,7 @@ function EditPlanModal({ proxy }) {
         onClick={handleOpenModal}
         className="flex gap-2 items-center text-primaryBlue text-base hover:scale-95"
       >
-        <Image alt="" src={editIcon} />
+        <EditIcon />
         <p>Edit</p>
       </button>
       <Modal
@@ -83,7 +105,7 @@ function EditPlanModal({ proxy }) {
       >
         {showSuccessMessage ? (
           <div className="flex flex-col items-center">
-            <Image src={updateIcon} alt="Success" />
+            <UpdateIcon />
             <p className="text-18 font-medium mt-5 mb-1.5">Update Complete</p>
             <p className="text-base">Prices has been updated on the website.</p>
             <button
@@ -112,9 +134,9 @@ function EditPlanModal({ proxy }) {
                         Price per Unit ($)
                       </p>
                     </div>
-                    <Input
+                    <InputText
                       className="border min-w-[192px] rounded-md py-4 pl-4"
-                      name={index}
+                      name={String(index)}
                       value={plan?.ppu}
                       onChange={handleChange}
                     />
@@ -132,6 +154,6 @@ function EditPlanModal({ proxy }) {
       </Modal>
     </div>
   );
-}
+};
 
 export default EditPlanModal;

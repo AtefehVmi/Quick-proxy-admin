@@ -11,10 +11,10 @@ interface SelectProps {
   name: string;
   label?: string;
   placeholder?: string;
-  value: OptionType | null; // Value can be OptionType or null
-  options: OptionType[];
-  onChange: (selectedOption: OptionType | null) => void; // Expecting OptionType or null
-  [key: string]: any; // To support additional props like styles
+  value: any | null;
+  options: any[];
+  onChange: (selectedOption: OptionType | null) => void;
+  [key: string]: any;
 }
 
 const Select = ({
