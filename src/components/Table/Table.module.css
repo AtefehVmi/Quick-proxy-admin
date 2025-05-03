@@ -1,0 +1,35 @@
+.body:before {
+    content: "@";
+    display: block;
+    line-height: 7px;
+    text-indent: -99999px;
+}
+
+.table thead {
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 10;
+    margin: 0 0 0 0;
+}
+
+.scrollbar {
+    scrollbar-width: 7px;
+    scrollbar-color: rgba(0, 0, 0, 0.3) transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: #E1E1E1;
+    padding: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 3px;
+    border: 1px solid black;
+    padding: 3px;
+}

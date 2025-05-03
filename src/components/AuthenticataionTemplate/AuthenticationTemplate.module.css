@@ -1,0 +1,30 @@
+.maxContainer {
+  max-width: 1325px;
+  margin-left: auto;
+  margin-right: auto;
+}
+@media (max-width: 1535px) {
+  .maxContainer {
+    max-width: 80%;
+  }
+}
+@media (max-width: 1280px) {
+  .maxContainer {
+    max-width: 80%;
+  }
+}
+@media (max-width: 1024px) {
+  .maxContainer {
+    max-width: 70%;
+  }
+}
+@media (max-width: 768px) {
+  .maxContainer {
+    max-width: 70%;
+  }
+}
+@media (max-width: 640px) {
+  .maxContainer {
+    max-width: 85%;
+  }
+}
