@@ -2,7 +2,7 @@
 import { usePathname } from "next/navigation";
 import React from "react";
 import DashboardIcon from "public/icons/dash-header.svg";
-import UsersIcon from "public/img/navbar/navbar-user.svg";
+import UsersIcon from "public/icons/users-header.svg";
 import OrdersIcon from "public/img/navbar/navbar-orders.svg";
 import TransactionIcons from "public/img/navbar/navbar-transaction.svg";
 import SettingsIcon from "public/img/navbar/navbar-settings.svg";
@@ -11,7 +11,14 @@ import TrafficsIcons from "public/img/navbar/navbar-traffic.svg";
 import CouponsIcon from "public/img/navbar/coupon.svg";
 import Link from "next/link";
 
-const PATH_MAP = {
+type PathMap = {
+  [key: string]: {
+    name: React.ReactNode;
+    icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
+  };
+};
+
+const PATH_MAP: PathMap = {
   "/": { name: "Dashboard", icon: DashboardIcon },
   "/users": { name: "Users", icon: UsersIcon },
   "/orders": { name: "Orders", icon: OrdersIcon },
@@ -33,7 +40,7 @@ const ActivePage = () => {
           <Link href={"/users"}>User</Link> / User Details
         </>
       ),
-      icon: usersIcon,
+      icon: UsersIcon,
     };
   } else if (!activePage && pathname.startsWith("/tickets/")) {
     activePage = {
@@ -42,9 +49,10 @@ const ActivePage = () => {
           <Link href={"/tickets"}>Tickets</Link> / Ticket Details
         </>
       ),
-      icon: ticketIcon,
+      icon: TicketIcon,
     };
   }
+
   return (
     <div className="flex gap-2.5 items-center">
       {activePage && (

@@ -10,13 +10,14 @@ import PrevIcon from "public/icons/prev.svg";
 import LastPage from "public/icons/last-page.svg";
 import FirstPage from "public/icons/first-page.svg";
 import PaginationButton from "./PaginationButton";
+import cn from "@/utils/cn";
 
 interface PaginationOptions {
   count: number;
 }
 
 interface PaginationProps {
-  value: any; // Adjust based on the actual type for 'value' if you know
+  value?: any; // Adjust based on the actual type for 'value' if you know
   options: PaginationOptions;
   isDataAvailable: boolean;
 }
@@ -193,21 +194,14 @@ const Pagination: React.FC<PaginationProps> = ({
         <select
           value={pageSize}
           onChange={handleSetLimit}
-          className={style.select}
+          className={cn(style.select, "bg-black text-grey-700 text-xs")}
         >
           {[10, 15, 20, 25, 30, 50, 100].map((size) => (
             <option key={size} value={size}>
-              {size}
+              {size} items
             </option>
           ))}
         </select>
-      </div>
-      <div className="grow">
-        <p className="text-sm">
-          Showing{" "}
-          <span className="font-medium">{isDataAvailable ? pageSize : 0}</span>{" "}
-          of {options.count}
-        </p>
       </div>
     </div>
   );

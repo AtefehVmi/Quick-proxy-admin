@@ -29,7 +29,8 @@
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",
-    "src/components/Sidebar/Sidebar.jsx"
+    "src/components/Sidebar/Sidebar.jsx",
+    "src/components/ColumnText/ColumnText.jsx"
   ],
   "exclude": ["node_modules"]
 }

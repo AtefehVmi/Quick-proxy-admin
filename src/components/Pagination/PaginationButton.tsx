@@ -13,8 +13,8 @@ const PaginationButton: React.FC<PaginationButtonProps> = ({
 }) => {
   return (
     <button
-      className={`px-3.5 py-2 h-full text-sm font-medium rounded-10 ${
-        currentPage === pageNumber ? "text-white bg-primaryBlue" : ""
+      className={`px-3.5 py-2 h-full text-sm font-medium rounded-md ${
+        currentPage === pageNumber ? "text-black bg-primary-400" : ""
       }`}
       onClick={() => onClick(pageNumber)}
       disabled={disabled}

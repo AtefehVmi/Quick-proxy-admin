@@ -1,11 +1,11 @@
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import StatusIcon from "public/img/common/filter-icon.svg";
-import FilterIcon from "public/img/common/filter.svg";
+import FilterIcon from "public/icons/status.svg";
 import { useRouter, useSearchParams } from "next/navigation";
 
 interface Option {
-  value: string | number;
+  value: any;
   label: string;
 }
 
@@ -31,7 +31,8 @@ const FilterBox: React.FC<FilterBoxProps> = ({
     onSelect(option);
     setIsOpen(false);
 
-    const params = new URLSearchParams(searchParams);
+    // ✅ Correct way to clone searchParams
+    const params = new URLSearchParams(searchParams.toString());
     params.set(filterKey, option.value.toString());
 
     // After filter change, reset page
@@ -63,16 +64,16 @@ const FilterBox: React.FC<FilterBoxProps> = ({
       <div>
         <button
           type="button"
-          className="flex gap-3 justify-center w-full rounded-md border border-borderGray shadow-sm px-4 py-3 bg-white hover:bg-gray-50 focus:outline-none"
+          className="flex gap-3 justify-center w-full shadow-sm px-5 py-3.5 bg-black-2 focus:outline-none"
           onClick={() => setIsOpen(!isOpen)}
         >
-          <span className="text-sm text-darkGrey">{title}</span>
-          {title === "status" ? <StatusIcon /> : <FilterIcon />}
+          <span className="text-sm text-grey-700">{title}</span>
+          {title.toLowerCase() === "status" ? <StatusIcon /> : <FilterIcon />}
         </button>
       </div>
 
       {isOpen && (
-        <div className="origin-top-right absolute mt-2 z-30 w-max rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5">
+        <div className="origin-top-right absolute mt-2 z-30 w-max shadow-lg bg-black-2 ring-1 ring-black ring-opacity-5">
           <div
             className="py-1"
             role="menu"
@@ -84,7 +85,7 @@ const FilterBox: React.FC<FilterBoxProps> = ({
                 key={option.value}
                 name={option.label}
                 value={option.value}
-                className="block px-4 py-2 text-sm text-gray-700 cursor-pointer hover:bg-primaryBlue/70 w-full hover:text-white"
+                className="block px-4 py-2 text-sm text-grey-700 cursor-pointer w-full hover:text-white"
                 onClick={() => handleFilter(option)}
               >
                 {option.label}
