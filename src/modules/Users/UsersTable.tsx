@@ -282,11 +282,11 @@ const UsersTable: React.FC<UsersTableProps> = ({ data, pagination }) => {
             />
             {selectedFilter && (
               <div className="flex items-center gap-3 bg-primaryBlue/5 border border-primary-400 p-3">
-                <span className="text-primaryBlue text-sm">
+                <span className="text-primary-400 text-sm">
                   {selectedFilter.label}
                 </span>
                 <button onClick={handleRemoveFilter}>
-                  <CloseFilterIcon />
+                  <CloseFilterIcon className="text-primary-400" />
                 </button>
               </div>
             )}
@@ -319,7 +319,7 @@ const UsersTable: React.FC<UsersTableProps> = ({ data, pagination }) => {
         isLoading={false}
         sorting={sorting}
         setSorting={setSorting}
-        className="border"
+        className=""
         tableHeight="400px"
         options={pagination}
       />

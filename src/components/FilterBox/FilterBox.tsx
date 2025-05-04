@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import StatusIcon from "public/img/common/filter-icon.svg";
-import FilterIcon from "public/icons/status.svg";
+import FilterIcon from "public/icons/filter.svg";
 import { useRouter, useSearchParams } from "next/navigation";
 
 interface Option {
@@ -31,11 +31,9 @@ const FilterBox: React.FC<FilterBoxProps> = ({
     onSelect(option);
     setIsOpen(false);
 
-    // ✅ Correct way to clone searchParams
     const params = new URLSearchParams(searchParams.toString());
     params.set(filterKey, option.value.toString());
 
-    // After filter change, reset page
     if (params.has("page")) {
       params.delete("page");
     }
@@ -64,7 +62,7 @@ const FilterBox: React.FC<FilterBoxProps> = ({
       <div>
         <button
           type="button"
-          className="flex gap-3 justify-center w-full shadow-sm px-5 py-3.5 bg-black-2 focus:outline-none"
+          className="flex cursor-pointer gap-3 justify-center w-full px-5 py-3.5 bg-black-2 focus:outline-1 focus:outline-primary-400"
           onClick={() => setIsOpen(!isOpen)}
         >
           <span className="text-sm text-grey-700">{title}</span>
@@ -73,9 +71,9 @@ const FilterBox: React.FC<FilterBoxProps> = ({
       </div>
 
       {isOpen && (
-        <div className="origin-top-right absolute mt-2 z-30 w-max shadow-lg bg-black-2 ring-1 ring-black ring-opacity-5">
+        <div className="origin-top-right absolute mt-2 z-30 w-max shadow-lg bg-black-3 ring-1 ring-black-border ring-opacity-5">
           <div
-            className="py-1"
+            className=""
             role="menu"
             aria-orientation="vertical"
             aria-labelledby="options-menu"
@@ -85,7 +83,7 @@ const FilterBox: React.FC<FilterBoxProps> = ({
                 key={option.value}
                 name={option.label}
                 value={option.value}
-                className="block px-4 py-2 text-sm text-grey-700 cursor-pointer w-full hover:text-white"
+                className="block text-left px-4 py-2 text-sm text-grey-700 cursor-pointer w-full hover:text-white hover:bg-black-2 border-b border-black-border"
                 onClick={() => handleFilter(option)}
               >
                 {option.label}
