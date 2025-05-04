@@ -1,8 +1,8 @@
 "use client";
 import React, { useState, ChangeEvent } from "react";
 import { Modal, ToggleButton } from "@/components";
-import EditIcon from "public/img/common/blue-edit.svg";
-import UpdateIcon from "/public/img/common/update.svg";
+import EditIcon from "public/icons/pencil.svg";
+import UpdateIcon from "public/icons/update.svg";
 import Image from "next/image";
 import useFetch from "@/hooks/useFetch";
 import { updateProduct } from "@/services/Api";
@@ -74,12 +74,17 @@ const EditPlanModal: React.FC<EditPlanModalProps> = ({ proxy }) => {
   };
 
   const initialButtons = [
-    <Button key={"cancel"} onClick={handleCloseModal}>
+    <Button
+      variant="text"
+      className="font-normal"
+      key={"cancel"}
+      onClick={handleCloseModal}
+    >
       Cancel
     </Button>,
     <Button
       key={"continue"}
-      className={"px-4 py-3"}
+      className={"px-4 py-3 font-normal"}
       variant={"primary"}
       onClick={handleConfirm}
     >
@@ -91,14 +96,14 @@ const EditPlanModal: React.FC<EditPlanModalProps> = ({ proxy }) => {
     <div>
       <button
         onClick={handleOpenModal}
-        className="flex gap-2 items-center text-primaryBlue text-base hover:scale-95"
+        className="flex gap-2 items-center text-primary-400 cursor-pointer text-base hover:scale-95"
       >
         <EditIcon />
-        <p>Edit</p>
+        <p>Edit Prices</p>
       </button>
       <Modal
         buttons={showSuccessMessage ? [] : initialButtons}
-        className={`bg-white rounded-2xl w-[520px]`}
+        className={`bg-black-2 w-[520px]`}
         isOpen={isModalOpen}
         handleClose={handleCloseModal}
         title={!showSuccessMessage ? proxy?.name : ""}
@@ -107,10 +112,12 @@ const EditPlanModal: React.FC<EditPlanModalProps> = ({ proxy }) => {
           <div className="flex flex-col items-center">
             <UpdateIcon />
             <p className="text-18 font-medium mt-5 mb-1.5">Update Complete</p>
-            <p className="text-base">Prices has been updated on the website.</p>
+            <p className="text-base text-grey-700">
+              Prices has been updated on the website.
+            </p>
             <button
               onClick={handleSuccss}
-              className="text-primaryBlue p-8 text-base"
+              className="text-primary-400 p-8 text-base"
             >
               Got it
             </button>

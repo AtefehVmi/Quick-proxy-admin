@@ -5,10 +5,10 @@ import DashboardIcon from "public/icons/dash-header.svg";
 import UsersIcon from "public/icons/users-header.svg";
 import OrdersIcon from "public/icons/orders.svg";
 import TransactionIcons from "public/icons/transaction.svg";
-import SettingsIcon from "public/img/navbar/navbar-settings.svg";
+import SettingsIcon from "public/icons/settings.svg";
 import TicketIcon from "public/img/navbar/navbar-ticket.svg";
 import TrafficsIcons from "public/img/navbar/navbar-traffic.svg";
-import CouponsIcon from "public/img/navbar/coupon.svg";
+import CouponsIcon from "public/icons/coupon.svg";
 import Link from "next/link";
 
 type PathMap = {

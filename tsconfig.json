@@ -30,7 +30,8 @@
     "**/*.tsx",
     ".next/types/**/*.ts",
     "src/components/Sidebar/Sidebar.jsx",
-    "src/components/ColumnText/ColumnText.jsx"
+    "src/components/ColumnText/ColumnText.jsx",
+    "src/services/SSRApi.js"
   ],
   "exclude": ["node_modules"]
 }
