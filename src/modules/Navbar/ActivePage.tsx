@@ -7,7 +7,7 @@ import OrdersIcon from "public/icons/orders.svg";
 import TransactionIcons from "public/icons/transaction.svg";
 import SettingsIcon from "public/icons/settings.svg";
 import TicketIcon from "public/img/navbar/navbar-ticket.svg";
-import TrafficsIcons from "public/img/navbar/navbar-traffic.svg";
+import TrafficsIcons from "public/icons/traffics.svg";
 import CouponsIcon from "public/icons/coupon.svg";
 import Link from "next/link";
 

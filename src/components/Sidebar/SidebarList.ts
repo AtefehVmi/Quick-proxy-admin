@@ -45,13 +45,13 @@ const generalItems = [
     icon: Transaction,
     category: "general",
   },
-  {
-    text: "Referrals",
-    key: "referrals",
-    href: "/referrals",
-    icon: Referrals,
-    category: "general",
-  },
+  // {
+  //   text: "Referrals",
+  //   key: "referrals",
+  //   href: "/referrals",
+  //   icon: Referrals,
+  //   category: "general",
+  // },
   {
     text: "Analytics",
     key: "analytics",

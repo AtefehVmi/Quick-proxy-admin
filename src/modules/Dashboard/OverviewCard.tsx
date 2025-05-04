@@ -27,7 +27,7 @@ function OverviewCard({
       onClick={onClick}
     >
       <div className="flex flex-col 2xl:flex-row items-center justify-between">
-        <p className="text-white text-lg xl:text-2xl font-bold">
+        <p className="text-primary-400 text-lg xl:text-2xl font-bold">
           {typeof value.amount === "number"
             ? value.amount.toLocaleString()
             : value.amount}
