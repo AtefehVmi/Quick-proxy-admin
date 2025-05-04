@@ -12,10 +12,10 @@ function ChatCard({ message }: ChatCardProps) {
 
   return (
     <div
-      className={`bg-black-2 border ${
+      className={`bg-black-2 ${
         isSystem
           ? "border-r-4 border-primary-400"
-          : "border-r-4 border-r-darkGreyIcon"
+          : "border-r-4 border-grey-700"
       } p-5 rounded-10`}
     >
       <div className="flex justify-between">
@@ -33,11 +33,11 @@ function ChatCard({ message }: ChatCardProps) {
             </Link>
           )}
         </div>
-        <p className="text-darkGrey text-15 items-center">
+        <p className="text-grey-700 text-xs items-center">
           {new Date(message.created_at).toLocaleString()}
         </p>
       </div>
-      <p className="mt-8 text-base">{message.message}</p>
+      <p className="mt-8 text-base text-grey-500">{message.message}</p>
     </div>
   );
 }
