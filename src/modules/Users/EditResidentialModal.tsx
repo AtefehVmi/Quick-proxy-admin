@@ -5,17 +5,8 @@ import InputText from "@/components/InputText";
 import EditIcon from "public/icons/pencil.svg";
 import React, { useState } from "react";
 
-type Residential = {
-  username?: string;
-  password?: string;
-};
-
-type User = {
-  residentials?: Residential[];
-};
-
 type Props = {
-  user: User;
+  user: any;
 };
 
 const EditResidentialModal: React.FC<Props> = ({ user }) => {
@@ -37,12 +28,17 @@ const EditResidentialModal: React.FC<Props> = ({ user }) => {
   };
 
   const settingButtons = [
-    <Button key="cancel" onClick={handleCloseSettingModal}>
+    <Button
+      key="cancel"
+      variant="text"
+      className="font-normal"
+      onClick={handleCloseSettingModal}
+    >
       Cancel
     </Button>,
     <Button
       key="continue"
-      className="px-5 py-4"
+      className="px-5 py-4 font-normal"
       variant="primary"
       onClick={handleCloseSettingModal}
     >
@@ -62,21 +58,24 @@ const EditResidentialModal: React.FC<Props> = ({ user }) => {
       </Button>
       <Modal
         buttons={settingButtons}
-        className="bg-white rounded-2xl"
+        className="bg-black-2"
         isOpen={isModalOpen}
         handleClose={handleCloseSettingModal}
         title="Residental Settings"
       >
-        <div className="p-8 gap-8 flex-col w-full flex border-b">
+        <div className="p-8 gap-8 flex-col w-full flex border-b border-black-border">
           <InputText
+            labelBg="bg-black-2"
             label="Username"
             className="w-full"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
           />
-          <PasswordInput
+          <InputText
+            labelBg="bg-black-2"
             label="Password"
             value={password}
+            type="password"
             onChange={(e) => setPassword(e.target.value)}
           />
         </div>

@@ -43,32 +43,29 @@ const NoteModal: React.FC<NoteModalProps> = ({
   };
 
   const settingButtons = [
-    <Button key={"cancel"} onClick={handleClose}>
-      Cancel
-    </Button>,
     <Button
       key={"continue"}
-      className="px-5 py-4"
+      className="px-5 py-4 font-normal"
       variant="primary"
       loading={loading}
       onClick={handleChangeNote}
     >
-      Save changes
+      Send Message
     </Button>,
   ];
 
   return (
     <Modal
       buttons={settingButtons}
-      className="bg-white rounded-2xl"
+      className="bg-black-2"
       isOpen={isOpen}
       handleClose={handleClose}
       title="User Note"
     >
       <div className="mx-10">
-        <p className="mb-2.5">Note</p>
+        <p className="mb-2.5 text-sm text-grey-700">Note</p>
         <textarea
-          className="border border-borderGray w-full p-2 placeholder:text-textGrey"
+          className="bg-black-border w-full p-2 placeholder:text-textGrey"
           rows={7}
           value={userNote}
           placeholder="No Note"

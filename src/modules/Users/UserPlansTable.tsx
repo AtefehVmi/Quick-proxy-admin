@@ -17,8 +17,8 @@ interface Option {
 }
 
 interface UserPlansTableProps {
-  pagination: any; // You may replace `any` with your pagination type
-  data: any[]; // You should define the data structure (e.g., Transaction[])
+  pagination: any;
+  data: any[];
   userEmail: string;
 }
 
@@ -47,20 +47,18 @@ function UserPlansTable({ pagination, data, userEmail }: UserPlansTableProps) {
   };
 
   const handleFilterSelect = (option: Option): void => {
-    // Updated type
     setSelectedFilter(option);
     const params = new URLSearchParams(searchParams);
     params.set("product", option.value.toString());
-    if (params.has("page")) params.delete("page"); // Reset page number when filter changes
+    if (params.has("page")) params.delete("page");
     router.push(`?${params.toString()}`);
   };
 
   const handleRemoveFilter = (): void => {
-    // Updated type
     setSelectedFilter(null);
     const params = new URLSearchParams(searchParams);
     if (params.has("product")) params.delete("product");
-    if (params.has("page")) params.delete("page"); // Reset page number when filter changes
+    if (params.has("page")) params.delete("page");
     router.push(`?${params.toString()}`);
   };
 
@@ -83,9 +81,7 @@ function UserPlansTable({ pagination, data, userEmail }: UserPlansTableProps) {
       id: "id",
       header: "ID",
       accessorKey: "id",
-      cell: (
-        props: any // You should define the column data structure
-      ) => (
+      cell: (props: any) => (
         <Link href={`/orders?search=${userEmail}`}>
           <ColumnText value={props.getValue()} />
         </Link>

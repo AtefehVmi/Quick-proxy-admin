@@ -2,6 +2,7 @@ import { useState, ChangeEvent, KeyboardEvent } from "react";
 
 import ViewIcon from "public/img/common/view.svg";
 import HiddenIcon from "public/img/common/hidden.svg";
+import cn from "@/utils/cn";
 
 interface PasswordInputProps {
   label?: string;
@@ -16,6 +17,7 @@ interface PasswordInputProps {
   error?: string;
   tooltip?: string;
   [key: string]: any;
+  labelBg?: string;
 }
 
 const PasswordInput: React.FC<PasswordInputProps> = ({
@@ -30,6 +32,7 @@ const PasswordInput: React.FC<PasswordInputProps> = ({
   type,
   error,
   tooltip,
+  labelBg,
   ...props
 }) => {
   const [showPassword, setShowPassword] = useState(false);
@@ -54,7 +57,16 @@ const PasswordInput: React.FC<PasswordInputProps> = ({
 
   return (
     <div className="flex flex-col relative">
-      {label && <label className="pb-2 text-sm text-black">{label}</label>}
+      {label && (
+        <label
+          className={cn(
+            "pb-2 text-sm text-black",
+            labelBg ? labelBg : "bg-black-3"
+          )}
+        >
+          {label}
+        </label>
+      )}
       <div
         className={`${
           className ?? ""

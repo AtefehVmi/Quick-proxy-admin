@@ -39,7 +39,6 @@ const User: React.FC<UserProps> = async ({ params, searchParams }) => {
 
   const user = await getUser(id);
 
-  // Redirect if the user does not exist
   if (user?.error && user?.status === 404) {
     redirect("/users");
   }

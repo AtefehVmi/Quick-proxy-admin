@@ -9,7 +9,7 @@ import Button from "@/components/Button";
 import InputText from "@/components/InputText";
 
 interface TopUpButtonProps {
-  id: string;
+  id: string | number;
   onTopUpSuccess: (res: any) => void;
 }
 
@@ -39,12 +39,17 @@ const TopUpButton = ({ id, onTopUpSuccess }: TopUpButtonProps) => {
   };
 
   const buttons = [
-    <Button key={"cancel"} onClick={handleCloseModal}>
+    <Button
+      key={"cancel"}
+      variant="text"
+      className="font-normal"
+      onClick={handleCloseModal}
+    >
       Cancel
     </Button>,
     <Button
       key={"continue"}
-      className={"px-5 py-4"}
+      className={"px-5 py-4 font-normal"}
       variant={"primary"}
       onClick={handleTopUp}
     >
@@ -63,12 +68,12 @@ const TopUpButton = ({ id, onTopUpSuccess }: TopUpButtonProps) => {
       </Button>
       <Modal
         buttons={buttons}
-        className={`bg-white rounded-2xl`}
+        className={`bg-black-2`}
         isOpen={isModalOpen}
         handleClose={handleCloseModal}
         title={"Change Balance"}
       >
-        <div className="p-8 text-base gap-6 flex-col w-full flex border-b">
+        <div className="p-8 text-base text-grey-700 gap-6 flex-col w-full flex border-b border-black-border">
           You are changing the user's balance, the number you enter here will be
           their new balance.
           <InputText
@@ -76,6 +81,7 @@ const TopUpButton = ({ id, onTopUpSuccess }: TopUpButtonProps) => {
             className={`w-full`}
             value={amount}
             onChange={handleChangeAmount}
+            labelBg="bg-black-2"
           />
         </div>
       </Modal>
