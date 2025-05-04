@@ -1,0 +1,146 @@
+"use client";
+
+import React, { useMemo, useState } from "react";
+import SearchInput from "@/components/SearchInput/SearchInput";
+import { ColumnText, TableDashboard } from "@/components";
+import NewCouponModal from "./NewCouponModal";
+import { createColumnHelper } from "@tanstack/react-table";
+import EditIcon from "public/img/common/edit.svg";
+import useParamSorting from "@/hooks/useParamSorting";
+import CouponModal from "./CouponModal";
+import Button from "@/components/Button";
+
+type Pagination = {
+  count: number;
+  next?: string | null;
+  previous?: string | null;
+};
+
+type CouponsContainerProps = {
+  coupons: {
+    results: any[];
+  };
+  pagination: Pagination;
+};
+
+const columnHelper = createColumnHelper<any>();
+
+function CouponsContainer({ coupons, pagination }: CouponsContainerProps) {
+  const [selectedCoupon, setSelectedCoupon] = useState<any | undefined>(
+    undefined
+  );
+  const [sorting, setSorting] = useParamSorting({
+    id: "id",
+    code: "code",
+    discount_type: "discount_type",
+    discount: "discount",
+    valid_from: "from",
+    valid_to: "to",
+    max_uses_per_user: "max_per_user",
+    max_global_uses: "usage_count",
+  });
+
+  const handleEdit = (row: any) => {
+    setSelectedCoupon(row);
+  };
+
+  const handleCloseEdit = () => {
+    setSelectedCoupon(undefined);
+  };
+
+  const couponsColumnDef = useMemo(
+    () => [
+      columnHelper.accessor("id", {
+        id: "id",
+        header: "ID",
+        cell: (props) => <ColumnText value={props.getValue()} />,
+      }),
+      columnHelper.accessor("code", {
+        id: "code",
+        header: "Code",
+        cell: (props) => <ColumnText value={props.getValue()} />,
+      }),
+      columnHelper.accessor("discount_type", {
+        id: "discount_type",
+        header: "Discount type",
+        cell: (props) => <ColumnText value={props.getValue()} />,
+      }),
+      columnHelper.accessor("discount", {
+        id: "discount",
+        header: "Discount",
+        cell: (props) => {
+          const value = props.getValue();
+          const text =
+            props.row.original?.discount_type === "percent"
+              ? `${value}%`
+              : `$${value}`;
+          return <ColumnText value={text} />;
+        },
+      }),
+      columnHelper.accessor("valid_from", {
+        id: "from",
+        header: "Valid from",
+        cell: (props) => <ColumnText isDateFormat value={props.getValue()} />,
+      }),
+      columnHelper.accessor("valid_to", {
+        id: "to",
+        header: "Valid to",
+        cell: (props) => <ColumnText isDateFormat value={props.getValue()} />,
+      }),
+      columnHelper.accessor("max_uses_per_user", {
+        id: "max_per_user",
+        header: "Max use per user",
+        cell: (props) => <ColumnText value={props.getValue()} />,
+      }),
+      columnHelper.accessor("total_usage", {
+        id: "usage_count",
+        header: "Usage count",
+        cell: (props) => {
+          const content =
+            parseInt(String(props.getValue())) !== -1
+              ? String(props.getValue())
+              : "No usage";
+          return <ColumnText value={content} />;
+        },
+      }),
+      columnHelper.accessor("action", {
+        id: "action",
+        header: "",
+        cell: (props) => {
+          return (
+            <Button
+              className={"!py-0"}
+              onClick={() => handleEdit(props.row.original)}
+            >
+              <EditIcon />
+            </Button>
+          );
+        },
+      }),
+    ],
+    []
+  );
+
+  return (
+    <div className="bg-black h-[calc(100vh-73px)] py-6 flex w-full px-2.5 md:px-5 flex-col gap-5">
+      <div className="flex md:flex-row flex-col gap-4 justify-between rounded-md my-6 items-center">
+        <SearchInput placeholder="Search" />
+        <NewCouponModal />
+      </div>
+      <CouponModal
+        isOpen={!!selectedCoupon}
+        handleClose={handleCloseEdit}
+        initialData={selectedCoupon}
+      />
+      <TableDashboard
+        data={coupons?.results ?? []}
+        columns={couponsColumnDef}
+        sorting={sorting}
+        setSorting={setSorting}
+        options={pagination}
+      />
+    </div>
+  );
+}
+
+export default CouponsContainer;

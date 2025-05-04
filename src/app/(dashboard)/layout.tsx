@@ -12,7 +12,7 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
     setIsSidebarOpen(!isSidebarOpen);
   };
   return (
-    <div className="flex bg-backgroundWhite justify-start h-screen">
+    <div id="modal" className="flex bg-backgroundWhite justify-start h-screen">
       <Sidebar isSidebarOpen={isSidebarOpen} toggleSidebar={toggleSidebar} />
       <div className="flex flex-col grow">
         <Navbar toggleSidebar={toggleSidebar} isSidebarOpen={isSidebarOpen} />

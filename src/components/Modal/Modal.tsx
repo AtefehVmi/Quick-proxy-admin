@@ -1,3 +1,5 @@
+"use client";
+
 import Button from "../Button";
 import ModalPort from "./ModalPort";
 import CloseIcon from "public/img/common/close-modal.svg";
@@ -37,7 +39,7 @@ const Modal: React.FC<ModalProps> = ({
             >
               <div
                 style={{ boxShadow: "0px 0px 20px 0px #0000000D" }}
-                className={`bg-white ${className ?? ""}`}
+                className={`bg-black-2 ${className ?? ""}`}
               >
                 <div
                   className={`flex justify-between px-4 md:pt-7 md:pb-2 md:p-6 ${
@@ -45,9 +47,7 @@ const Modal: React.FC<ModalProps> = ({
                   }`}
                 >
                   {title && (
-                    <p className="text-blackText text-18 font-medium">
-                      {title}
-                    </p>
+                    <p className="text-lg text-grey-100 font-normal">{title}</p>
                   )}
                   <Button
                     Icon={CloseIcon}

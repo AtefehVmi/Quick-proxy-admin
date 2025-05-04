@@ -273,7 +273,7 @@ const UsersTable: React.FC<UsersTableProps> = ({ data, pagination }) => {
         </div>
       ) : (
         <div className="flex md:flex-row flex-col items-center justify-between">
-          <div className="justify-start rounded-md m-6 flex items-center gap-4">
+          <div className="justify-start rounded-md my-6 flex items-center gap-4">
             <FilterBox
               title="Status"
               options={options}

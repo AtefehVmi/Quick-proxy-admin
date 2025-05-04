@@ -1,11 +1,23 @@
-"use client";
-import React, { useState } from "react";
-import { Button, Modal, Input, Select } from "@/components";
+import React, { useState, ChangeEvent } from "react";
+import { Modal } from "@/components";
 import plusIcon from "public/img/common/add.svg";
 import { createCoupons } from "@/services/Api";
+import Button from "@/components/Button";
+import InputText from "@/components/InputText";
+import Autocomplete, { Option } from "@/components/Autocomplete";
+
+type CouponFormType = {
+  code: string;
+  discount_type: string | null;
+  product: number | null;
+  max_uses_per_user: string;
+  max_global_uses: string;
+  valid_to: string | null;
+  discount: string;
+};
 
 function NewCouponModal() {
-  const initialFormValue = {
+  const initialFormValue: CouponFormType = {
     code: "",
     discount_type: null,
     product: null,
@@ -17,8 +29,7 @@ function NewCouponModal() {
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isChecked, setIsChecked] = useState(false);
-
-  const [formData, setFormData] = useState(initialFormValue);
+  const [formData, setFormData] = useState<CouponFormType>(initialFormValue);
 
   const handleOpenModal = () => {
     setIsModalOpen(true);
@@ -29,16 +40,16 @@ function NewCouponModal() {
   };
 
   const handleCheckboxChange = () => {
-    setIsChecked(!isChecked);
+    setIsChecked((prev) => !prev);
   };
 
-  const typeOptions = [
+  const typeOptions: Option<string, string>[] = [
     { value: "percent", label: "Percentage" },
     { value: "fixed", label: "Fixed" },
   ];
 
-  const productOptions = [
-    { value: "", label: "All" },
+  const productOptions: Option<number, string>[] = [
+    { value: 0, label: "All" },
     { value: 2, label: "Sneaker Proxies" },
     { value: 4, label: "Static Residential" },
     { value: 3, label: "Static Datacenter" },
@@ -53,7 +64,7 @@ function NewCouponModal() {
 
     Object.keys(formData).forEach((key) => {
       if (key === "max_uses_per_user" || key === "max_global_uses") return;
-      if (!formData[key]) {
+      if (!formData[key as keyof CouponFormType]) {
         isError = true;
       }
     });
@@ -62,8 +73,8 @@ function NewCouponModal() {
 
     createCoupons({
       code: formData.code,
-      discount_type: formData.discount_type?.value ?? "",
-      product: formData.product?.value ?? "",
+      discount_type: formData.discount_type ?? "",
+      product: formData.product ?? "",
       valid_to: formData.valid_to,
       valid_from: new Date(),
       discount: formData.discount,
@@ -75,14 +86,20 @@ function NewCouponModal() {
   };
 
   const buttons = [
-    <Button key={"cancel"} type="reset" onClick={handleCloseModal}>
+    <Button
+      key="cancel"
+      type="reset"
+      variant="text"
+      onClick={handleCloseModal}
+      className="font-normal"
+    >
       Cancel
     </Button>,
     <Button
-      key={"accept"}
-      className={"px-4 py-3"}
-      variant={"primary"}
-      type={"submit"}
+      key="accept"
+      className="px-4 py-3 font-normal"
+      variant="primary"
+      type="submit"
       onClick={handleSubmit}
     >
       Create
@@ -93,26 +110,27 @@ function NewCouponModal() {
     <div>
       <Button
         onClick={handleOpenModal}
-        className={`px-4 py-3`}
-        icon={plusIcon}
-        variant={"primary"}
+        className="px-4 py-3 font-normal"
+        Icon={plusIcon}
+        variant="primary"
       >
         Create new coupon{" "}
       </Button>
       <Modal
         buttons={buttons}
-        className={`bg-white rounded-2xl`}
+        className="bg-black-2"
         isOpen={isModalOpen}
         handleClose={handleCloseModal}
-        title={"Create Coupon "}
+        title="Create Coupon "
       >
-        <div className="flex flex-col gap-5 p-6 border-y">
+        <div className="flex flex-col gap-5 p-6 border-y border-black-border">
           <div>
-            <Input
-              label={"Name"}
-              placeholder={"Enter"}
+            <InputText
+              labelBg="bg-black-2"
+              label="Name"
+              placeholder="Enter"
               value={formData.code}
-              onChange={(e) => {
+              onChange={(e: ChangeEvent<HTMLInputElement>) => {
                 setFormData((prev) => ({
                   ...prev,
                   code: e.target.value,
@@ -122,23 +140,26 @@ function NewCouponModal() {
           </div>
           <div className="flex flex-col lg:flex-row gap-10">
             <div className="w-full lg:w-1/2">
-              <Select
-                label={"Type"}
+              <Autocomplete
+                labelBg="bg-black-2"
+                label="Type"
                 options={typeOptions}
+                value={formData.discount_type}
                 onChange={(v) => {
                   setFormData((prev) => ({
                     ...prev,
-                    discount_type: v,
+                    discount_type: v ? v.value : null,
                   }));
                 }}
               />
             </div>
             <div className="w-full lg:w-1/2">
-              <Input
-                label={"Amount"}
-                placeholder={"Enter"}
+              <InputText
+                labelBg="bg-black-2"
+                label="Amount"
+                placeholder="Enter"
                 value={formData.discount}
-                onChange={(e) => {
+                onChange={(e: ChangeEvent<HTMLInputElement>) => {
                   setFormData((prev) => ({
                     ...prev,
                     discount: e.target.value,
@@ -149,23 +170,26 @@ function NewCouponModal() {
           </div>
           <div className="flex flex-col lg:flex-row gap-10">
             <div className="w-full lg:w-1/2">
-              <Select
-                label={"Products"}
+              <Autocomplete
+                labelBg="bg-black-2"
+                label="Product"
                 options={productOptions}
+                value={formData.product}
                 onChange={(v) => {
                   setFormData((prev) => ({
                     ...prev,
-                    product: v,
+                    product: v ? v.value : null,
                   }));
                 }}
               />
             </div>
             <div className="w-full lg:w-1/2">
-              <Input
-                label={"Expiration date (Optional)"}
-                type={"date"}
-                value={formData.valid_to}
-                onChange={(e) => {
+              <InputText
+                labelBg="bg-black-2"
+                label="Expiration date (Optional)"
+                type="date"
+                value={formData.valid_to ?? ""}
+                onChange={(e: ChangeEvent<HTMLInputElement>) => {
                   setFormData((prev) => ({
                     ...prev,
                     valid_to: e.target.value,
@@ -178,7 +202,7 @@ function NewCouponModal() {
             <label className="inline-flex items-center space-x-2">
               <input
                 type="checkbox"
-                className="form-checkbox h-5 w-5 text-primaryBlue"
+                className="form-checkbox h-5 w-5 text-grey-100"
                 checked={isChecked}
                 onChange={handleCheckboxChange}
               />
@@ -189,10 +213,11 @@ function NewCouponModal() {
             <div className="mt-4 flex flex-col gap-5">
               <div className="flex flex-col lg:flex-row gap-10">
                 <div className="w-full lg:w-1/2">
-                  <Input
-                    label={"Per user limit"}
+                  <InputText
+                    labelBg="bg-black-2"
+                    label="Per user limit"
                     value={formData.max_uses_per_user}
-                    onChange={(e) => {
+                    onChange={(e: ChangeEvent<HTMLInputElement>) => {
                       setFormData((prev) => ({
                         ...prev,
                         max_uses_per_user: e.target.value,
@@ -201,10 +226,11 @@ function NewCouponModal() {
                   />
                 </div>
                 <div className="w-full lg:w-1/2">
-                  <Input
-                    label={"Max uses"}
+                  <InputText
+                    labelBg="bg-black-2"
+                    label="Max uses"
                     value={formData.max_global_uses}
-                    onChange={(e) => {
+                    onChange={(e: ChangeEvent<HTMLInputElement>) => {
                       setFormData((prev) => ({
                         ...prev,
                         max_global_uses: e.target.value,

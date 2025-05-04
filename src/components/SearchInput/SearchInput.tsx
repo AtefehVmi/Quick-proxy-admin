@@ -1,10 +1,10 @@
 import SearchIcon from "public/icons/search.svg";
 
 interface SearchInputProps {
-  value: string;
+  value?: string;
   type?: "text" | "search" | "email" | "password";
   placeholder?: string;
-  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
   className?: string;
   [key: string]: any;
 }
