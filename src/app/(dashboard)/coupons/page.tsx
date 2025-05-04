@@ -3,7 +3,7 @@ import { getCoupons } from "@/services/SSRApi";
 import React from "react";
 
 export const metadata = {
-  title: "Coupons | Resi.gg Admin",
+  title: "Coupons | FastProxy.gg Admin",
 };
 
 type SearchParams = {

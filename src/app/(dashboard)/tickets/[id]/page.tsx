@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import React from "react";
 
 export const metadata = {
-  title: "Ticket Details | Resi.gg Admin",
+  title: "Ticket Details | FastProxy.gg Admin",
 };
 
 type TicketPageProps = {

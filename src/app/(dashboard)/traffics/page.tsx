@@ -4,7 +4,7 @@ import ReferrerAnalyticsView from "@/modules/Traffics/ReferrerAnalyticsView";
 import { getReferrerCodes, getSurveyAnswers } from "@/services/SSRApi";
 
 export const metadata = {
-  title: "Ad Code Analytic | Resi.gg Admin",
+  title: "Ad Code Analytic | FastProxy.gg Admin",
 };
 
 type TrafficsProps = {

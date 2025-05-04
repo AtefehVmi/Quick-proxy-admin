@@ -21,7 +21,7 @@ interface TicketStat {
 }
 
 export const metadata = {
-  title: "Tickets | Resi.gg Admin",
+  title: "Tickets | FastProxy.gg Admin",
 };
 
 async function Tickets({ searchParams }: TicketsPageProps) {

@@ -10,7 +10,7 @@ import ResidentialInfo from "@/modules/Users/ResidentialInfo";
 import UserAnalytics from "@/modules/Users/UserAnalytics";
 
 export const metadata = {
-  title: "User Details | Resi.gg Admin",
+  title: "User Details | FastProxy.gg Admin",
 };
 
 const choiceMap = {

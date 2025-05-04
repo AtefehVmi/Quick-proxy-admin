@@ -2,19 +2,16 @@ import TransactionsTable from "@/modules/Transactions/TransactionsTable";
 import { getOrders } from "@/services/SSRApi";
 import React from "react";
 
-// Define all types in this file
 export const metadata = {
-  title: "Deposits | Resi.gg Admin",
+  title: "Deposits | FastProxy.gg Admin",
 };
 
-// Define the mapping for status choices
 const choiceMap: Record<string, number> = {
   pending: 0,
   completed: 1,
   rejected: 2,
 };
 
-// Define the types for searchParams and the order structure
 interface SearchParams {
   page?: string;
   pageSize?: string;

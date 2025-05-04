@@ -2,7 +2,7 @@ import UsersTable from "@/modules/Users/UsersTable";
 import { getUsers } from "@/services/SSRApi";
 
 export const metadata = {
-  title: "Users | Resi.gg Admin",
+  title: "Users | FastProxy.gg Admin",
 };
 
 export interface SearchParams {
@@ -13,7 +13,6 @@ export interface SearchParams {
   search?: string;
 }
 
-// Define the types for searchParams and response
 interface UsersProps {
   searchParams: SearchParams;
 }

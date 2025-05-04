@@ -3,7 +3,7 @@ import { getOrders } from "@/services/SSRApi";
 import React from "react";
 
 export const metadata = {
-  title: "Orders | Resi.gg Admin",
+  title: "Orders | FastProxy.gg Admin",
 };
 
 const choiceMap = {

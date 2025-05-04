@@ -14,7 +14,7 @@ import TotalDepositsChart from "@/modules/Dashboard/Chart/TotalDepositsChart";
 import Profits from "@/modules/Dashboard/Profits";
 
 export const metadata = {
-  title: "Dashboard | Resi.gg Admin",
+  title: "Dashboard | FastProxy.gg Admin",
 };
 
 type HomeProps = {

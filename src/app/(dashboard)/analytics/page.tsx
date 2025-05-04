@@ -5,6 +5,10 @@ import SurveyChart from "@/modules/Analytics/SurveyChart";
 import { getUsersAnalytics } from "@/services/SSRApi";
 import React from "react";
 
+export const metadata = {
+  title: "Analytics | FastProxy.gg Admin",
+};
+
 const AnalyticsPage = async () => {
   const analytics = await getUsersAnalytics();
 
