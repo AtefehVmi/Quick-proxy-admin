@@ -4,8 +4,14 @@ import Link from "next/link";
 import { ColumnText, TableDashboard, BooleanCell } from "@/components";
 import SearchInput from "@/components/SearchInput/SearchInput";
 import useParamSorting from "@/hooks/useParamSorting";
+import { ColumnDef } from "@tanstack/react-table";
 
-function TicketsTable({ tickets, navigation }) {
+interface TicketsTableProps {
+  tickets: any[];
+  navigation: { count: number };
+}
+
+function TicketsTable({ tickets, navigation }: TicketsTableProps) {
   const [sorting, setSorting] = useParamSorting({
     id: "id",
     created_at: "created_at",
@@ -13,14 +19,14 @@ function TicketsTable({ tickets, navigation }) {
     order: "order",
   });
 
-  const columns = [
+  const columns: ColumnDef<any>[] = [
     {
       id: "title",
       header: "Subject",
       accessorKey: "title",
       cell: (props) => (
         <Link href={`/tickets/${props.row.original.id}`}>
-          <ColumnText value={props.getValue()} />
+          <ColumnText value={props.getValue() as string} />
         </Link>
       ),
       enableSorting: false,
@@ -29,14 +35,14 @@ function TicketsTable({ tickets, navigation }) {
       id: "id",
       header: "ID",
       accessorKey: "id",
-      cell: (props) => <ColumnText value={props.getValue()} />,
+      cell: (props) => <ColumnText value={String(props.getValue())} />,
     },
     {
       id: "status",
       header: "Status",
       accessorKey: "status",
       cell: (props) => (
-        <ColumnText isStatusText={true} value={props.getValue()} />
+        <ColumnText isStatusText={true} value={props.getValue() as string} />
       ),
       enableSorting: false,
     },
@@ -44,19 +50,23 @@ function TicketsTable({ tickets, navigation }) {
       id: "order",
       header: "Order",
       accessorKey: "order",
-      cell: (props) => <ColumnText value={props.getValue()} />,
+      cell: (props) => <ColumnText value={String(props.getValue())} />,
     },
     {
       id: "created_at",
       header: "Created Date",
       accessorKey: "created_at",
-      cell: (props) => <ColumnText isDateFormat value={props.getValue()} />,
+      cell: (props) => (
+        <ColumnText isDateFormat value={props.getValue() as string} />
+      ),
     },
     {
       id: "updated_at",
       header: "Last Update",
       accessorKey: "updated_at",
-      cell: (props) => <ColumnText isDateFormat value={props.getValue()} />,
+      cell: (props) => (
+        <ColumnText isDateFormat value={props.getValue() as string} />
+      ),
     },
     {
       id: "view",
@@ -64,7 +74,7 @@ function TicketsTable({ tickets, navigation }) {
       accessorKey: "view",
       cell: (props) => (
         <Link
-          href={`tickets/${props.row.original.id}`}
+          href={`/tickets/${props.row.original.id}`}
           className="text-primaryBlue border-b border-primaryBlue text-sm"
         >
           View
@@ -76,10 +86,10 @@ function TicketsTable({ tickets, navigation }) {
 
   return (
     <div>
-      <div className="pt-6 flex w-full flex-col gap-5 bg-white rounded-10 border">
+      <div className="pt-6 flex w-full flex-col gap-5 bg-black-2">
         <div className="flex justify-between items-center px-5">
           <p className="text-18">Tickets</p>
-          <SearchInput placeholder={"Search"} />
+          <SearchInput bg="bg-black-border" placeholder={"Search"} />
         </div>
         <TableDashboard
           sorting={sorting}
@@ -88,7 +98,6 @@ function TicketsTable({ tickets, navigation }) {
           data={tickets}
           columns={columns}
           isLoading={false}
-          className={`border-b border-x`}
         />
       </div>
     </div>

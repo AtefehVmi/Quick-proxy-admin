@@ -1,52 +1,67 @@
 "use client";
-import React, { useEffect, useState } from "react";
-import openTicketIcon from "/public/img/tickets/open-ticket.svg";
-import closedTicketIcon from "/public/img/tickets/closed-ticket.svg";
-import inProgressTicketIcon from "/public/img/tickets/inprogress-ticket.svg";
-import resolvedTicketIcon from "/public/img/tickets/resolved-ticket.svg";
+import React, { FC, SVGProps, useEffect, useState } from "react";
+import OpenTicketIcon from "public/img/tickets/open-ticket.svg";
+import ClosedTicketIcon from "public/img/tickets/closed-ticket.svg";
+import InProgressTicketIcon from "public/img/tickets/inprogress-ticket.svg";
+import ResolvedTicketIcon from "public/img/tickets/resolved-ticket.svg";
 import OverviewCard from "../Dashboard/OverviewCard";
 import TicketsTable from "./TicketsTable";
 import { useRouter, useSearchParams } from "next/navigation";
 
-function FilterTickets({ data, navigation, stats }) {
-  const [selectedStatus, setSelectedStatus] = useState("");
+interface FilterTicketsProps {
+  data: any[];
+  navigation: { count: number };
+  stats: any[];
+}
+
+interface StatusDataItem {
+  status: string;
+  title: string;
+  icon: FC<SVGProps<SVGElement>>;
+  amount: number;
+}
+
+function FilterTickets({ data, navigation, stats }: FilterTicketsProps) {
+  const [selectedStatus, setSelectedStatus] = useState<string>("");
 
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const counts = stats.reduce((acc, { status, status_count }) => {
-    acc[status] = status_count;
-    return acc;
-  }, {});
+  const counts: Record<string, number> = Array.isArray(stats)
+    ? stats.reduce((acc: Record<string, number>, { status, status_count }) => {
+        acc[status] = status_count;
+        return acc;
+      }, {})
+    : {};
 
-  const statusData = [
+  const statusData: StatusDataItem[] = [
     {
       status: "OPEN",
       title: "Open Tickets",
-      icon: openTicketIcon,
-      amount: counts?.["OPEN"] ?? 0,
+      icon: OpenTicketIcon,
+      amount: counts["OPEN"] ?? 0,
     },
     {
       status: "IN_PROGRESS",
       title: "In Progress Tickets",
-      icon: inProgressTicketIcon,
-      amount: counts?.["IN PROGRESS"] ?? 0,
+      icon: InProgressTicketIcon,
+      amount: counts["IN PROGRESS"] ?? 0,
     },
     {
       status: "CLOSED",
       title: "Closed Tickets",
-      icon: closedTicketIcon,
-      amount: counts?.["CLOSED"] ?? 0,
+      icon: ClosedTicketIcon,
+      amount: counts["CLOSED"] ?? 0,
     },
     {
       status: "RESOLVED",
       title: "Resolved Tickets",
-      icon: resolvedTicketIcon,
-      amount: counts?.["RESOLVED"] ?? 0,
+      icon: ResolvedTicketIcon,
+      amount: counts["RESOLVED"] ?? 0,
     },
   ];
 
-  const handleSelectStatus = (status) => {
+  const handleSelectStatus = (status: string) => {
     const initialParams = searchParams.toString();
     const params = new URLSearchParams(initialParams);
     if (status === selectedStatus) {
@@ -63,7 +78,6 @@ function FilterTickets({ data, navigation, stats }) {
 
   useEffect(() => {
     const status = searchParams.get("status");
-
     if (status) {
       setSelectedStatus(status);
     }

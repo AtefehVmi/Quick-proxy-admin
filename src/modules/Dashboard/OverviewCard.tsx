@@ -20,8 +20,8 @@ function OverviewCard({
   return (
     <div
       className={cn(
-        `bg-black-2 w-full px-5 py-4 relative`,
-        // isSelected ? "border-primaryBlue" : "border-lightGray",
+        `bg-black-2 w-full px-5 py-4 relative border`,
+        isSelected ? "border-primary-400" : "border-transparent",
         onClick && "cursor-pointer"
       )}
       onClick={onClick}

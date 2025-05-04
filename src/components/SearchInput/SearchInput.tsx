@@ -7,6 +7,7 @@ interface SearchInputProps {
   onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
   className?: string;
   [key: string]: any;
+  bg?: string;
 }
 
 const SearchInput: React.FC<SearchInputProps> = ({
@@ -15,6 +16,7 @@ const SearchInput: React.FC<SearchInputProps> = ({
   placeholder,
   onChange,
   className,
+  bg,
   ...props
 }) => {
   return (
@@ -25,7 +27,9 @@ const SearchInput: React.FC<SearchInputProps> = ({
         value={value}
         onChange={onChange}
         {...props}
-        className={`max-w-[260px] bg-black-2 py-2.5 px-8 pr-32 text-sm text-grey-700 font-normal focus:outline-none focus:ring-1 focus:ring-primary-400 ${className}`}
+        className={`max-w-[260px] py-2.5 px-8 pr-32 text-sm text-grey-700 font-normal focus:outline-none focus:ring-1 focus:ring-primary-400 ${className} ${
+          bg ? bg : "bg-black-2"
+        }`}
       />
       <div className="absolute inset-y-0 left-0 flex items-center px-3 pointer-events-none">
         <SearchIcon />

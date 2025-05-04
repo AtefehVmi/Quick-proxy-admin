@@ -6,7 +6,7 @@ import UsersIcon from "public/icons/users-header.svg";
 import OrdersIcon from "public/icons/orders.svg";
 import TransactionIcons from "public/icons/transaction.svg";
 import SettingsIcon from "public/icons/settings.svg";
-import TicketIcon from "public/img/navbar/navbar-ticket.svg";
+import TicketIcon from "public/icons/ticket.svg";
 import TrafficsIcons from "public/icons/traffics.svg";
 import CouponsIcon from "public/icons/coupon.svg";
 import AnalyticsIcon from "public/icons/analytics.svg";
