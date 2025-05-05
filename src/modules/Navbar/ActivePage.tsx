@@ -9,7 +9,6 @@ import SettingsIcon from "public/icons/settings.svg";
 import TicketIcon from "public/icons/ticket.svg";
 import TrafficsIcons from "public/icons/traffics.svg";
 import CouponsIcon from "public/icons/coupon.svg";
-import AnalyticsIcon from "public/icons/analytics.svg";
 import Link from "next/link";
 
 type PathMap = {
@@ -28,7 +27,6 @@ const PATH_MAP: PathMap = {
   "/tickets": { name: "Tickets", icon: TicketIcon },
   "/traffics": { name: "Traffics", icon: TrafficsIcons },
   "/coupons": { name: "Coupons", icon: CouponsIcon },
-  "/analytics": { name: "Analytics", icon: AnalyticsIcon },
 };
 
 const ActivePage = () => {

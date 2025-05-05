@@ -84,9 +84,19 @@ export async function editCoupon(
 ): Promise<any> {
   return await instance.patch(`coupons?id=eq.${id}`, payload);
 }
+
+export async function deleteCoupon(): Promise<any> {
+  return await instance.delete("coupons");
+}
+
 // Orders
 export async function getOrders(params?: Record<string, any>): Promise<any> {
   return await instance.get("orders", { params });
+}
+
+// Sold
+export async function getSold(): Promise<any> {
+  return await instance.get("analytics_sold");
 }
 
 export async function login(email: any, password: any, token: any) {

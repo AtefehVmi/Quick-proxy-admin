@@ -1,8 +1,6 @@
 import Dashboard from "public/icons/dashboard.svg";
 import Transaction from "public/icons/transaction.svg";
 import Traffics from "public/icons/traffics.svg";
-import Referrals from "public/icons/referrals.svg";
-import Analytics from "public/icons/analytics.svg";
 import Tickets from "public/icons/ticket.svg";
 import Setting from "public/icons/settings.svg";
 import Orders from "public/icons/orders.svg";
@@ -52,13 +50,6 @@ const generalItems = [
   //   icon: Referrals,
   //   category: "general",
   // },
-  {
-    text: "Analytics",
-    key: "analytics",
-    href: "/analytics",
-    icon: Analytics,
-    category: "general",
-  },
   {
     text: "Coupons",
     key: "coupons",

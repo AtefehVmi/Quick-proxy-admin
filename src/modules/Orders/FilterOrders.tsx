@@ -65,7 +65,6 @@ const FilterOrders: React.FC<FilterOrdersProps> = ({
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  // ✅ Derive selectedFilter and selectedStatus reactively
   const selectedFilter = useMemo(() => {
     const productParam = searchParams.get("product");
     return (
