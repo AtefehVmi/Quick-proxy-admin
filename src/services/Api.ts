@@ -60,6 +60,17 @@ export async function getCoupons(): Promise<Coupon[]> {
   return await instance.get("coupons");
 }
 
+export async function createCoupon(payload: {
+  code?: string;
+  discount?: number;
+  discount_type?: string;
+  quantity: number;
+  starts_at: string;
+  expires_at: string;
+}): Promise<any> {
+  return await instance.post("coupons", payload);
+}
+
 // Orders
 export async function getOrders(params?: Record<string, any>): Promise<any> {
   return await instance.get("orders", { params });
