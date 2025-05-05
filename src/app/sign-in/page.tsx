@@ -1,10 +1,37 @@
+"use client";
+
 import EnterIcon from "public/icons/enter.svg";
 import ArrowRightICon from "public/icons/angle-double-small-right.svg";
 import InputText from "@/components/InputText";
 import Button from "@/components/Button";
 import cn from "@/utils/cn";
+import { useState } from "react";
+import { toast } from "react-toastify";
+import { supabase } from "@/services/supabaseClient";
+import { useRouter } from "next/navigation";
 
 const SignInPage = () => {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const router = useRouter();
+
+  const handleLogin = async () => {
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: email,
+      password: password,
+    });
+
+    if (error) {
+      toast.error(`Login error: ${error.message}`);
+    } else {
+      toast.success("Logged in!");
+      const accessToken = data.session.access_token;
+      localStorage.setItem("accessToken", accessToken);
+      router.replace("/");
+    }
+  };
+
   return (
     <div className="bg-login h-screen w-screen flex items-center justify-center">
       <div
@@ -18,9 +45,14 @@ const SignInPage = () => {
           </div>
           <p className="text-2xl font-bold text-white mt-6">Login with Email</p>
         </div>
-        <form className="mt-10">
-          <InputText label="Email" placeholder="Enter your email" />
+        <div className="mt-10">
           <InputText
+            onChange={(e) => setEmail(e.target.value)}
+            label="Email"
+            placeholder="Enter your email"
+          />
+          <InputText
+            onChange={(e) => setPassword(e.target.value)}
             className="mt-8"
             label="Password"
             placeholder="Enter your password"
@@ -29,10 +61,11 @@ const SignInPage = () => {
           <Button
             className="py-4 font-semibold w-full mt-10"
             RightIcon={ArrowRightICon}
+            onClick={handleLogin}
           >
             Continue
           </Button>
-        </form>
+        </div>
       </div>
     </div>
   );

@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { ScreenProvider } from "@/contexts/ScreenContext";
+import { ToastContainer } from "react-toastify";
+import { ReactQueryClientProvider } from "@/providers";
+import { Suspense } from "react";
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -15,7 +18,16 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`antialiased`}>
-        <ScreenProvider> {children}</ScreenProvider>
+        <ToastContainer
+          position="bottom-center"
+          autoClose={5000}
+          toastClassName="custom-toast"
+        />
+        <Suspense>
+          <ScreenProvider>
+            <ReactQueryClientProvider>{children}</ReactQueryClientProvider>
+          </ScreenProvider>
+        </Suspense>
       </body>
     </html>
   );
