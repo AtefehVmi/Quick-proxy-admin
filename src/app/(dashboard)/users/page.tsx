@@ -5,19 +5,7 @@ export const metadata = {
   title: "Users | FastProxy.gg Admin",
 };
 
-export interface SearchParams {
-  page: number;
-  pageSize: number;
-  is_superuser?: string;
-  ordering?: string;
-  search?: string;
-}
-
-interface UsersProps {
-  searchParams: SearchParams;
-}
-
-async function Users({ searchParams }: UsersProps) {
+async function Users({ searchParams }: any) {
   const res: any = await getUsers({
     params: {
       page: searchParams.page,

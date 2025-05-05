@@ -1,5 +1,7 @@
 "use client";
 
+export const dynamic = "force-dynamic";
+
 import EnterIcon from "public/icons/enter.svg";
 import ArrowRightICon from "public/icons/angle-double-small-right.svg";
 import InputText from "@/components/InputText";

@@ -7,11 +7,7 @@ export const metadata = {
   title: "Ad Code Analytic | FastProxy.gg Admin",
 };
 
-type TrafficsProps = {
-  searchParams: { code?: string };
-};
-
-async function Traffics({ searchParams }: TrafficsProps) {
+async function Traffics({ searchParams }: any) {
   const codes = await getReferrerCodes();
   const surveyAnswers = await getSurveyAnswers();
 

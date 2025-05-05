@@ -21,20 +21,7 @@ const choiceMap = {
 
 type ChoiceMapKey = keyof typeof choiceMap;
 
-interface UserProps {
-  params: { id: string };
-  searchParams: {
-    span?: string;
-    page?: string;
-    pageSize?: string;
-    ordering?: string;
-    product?: string;
-    status?: ChoiceMapKey;
-    search?: string;
-  };
-}
-
-const User: React.FC<UserProps> = async ({ params, searchParams }) => {
+export default async function User({ params, searchParams }: any) {
   const { id } = params;
 
   const user = await getUser(id);
@@ -44,17 +31,19 @@ const User: React.FC<UserProps> = async ({ params, searchParams }) => {
   }
 
   const [usage, userOrders] = await Promise.all([
-    getUserUsage(user.id, { params: { span: searchParams?.span } }),
+    getUserUsage(user.id, { params: { span: searchParams?.span as string } }),
     getOrders({
       params: {
         user: id,
         all: true,
-        page: searchParams?.page,
-        page_size: searchParams?.pageSize,
-        ordering: searchParams?.ordering ?? "",
-        name: searchParams?.product ?? "",
-        status: searchParams?.status ? choiceMap[searchParams.status] : "",
-        search: searchParams?.search ?? "",
+        page: searchParams?.page as string,
+        page_size: searchParams?.pageSize as string,
+        ordering: (searchParams?.ordering as string) ?? "",
+        name: (searchParams?.product as string) ?? "",
+        status: searchParams?.status
+          ? choiceMap[searchParams.status as ChoiceMapKey]
+          : "",
+        search: (searchParams?.search as string) ?? "",
       },
     }),
   ]);
@@ -88,6 +77,4 @@ const User: React.FC<UserProps> = async ({ params, searchParams }) => {
       </div>
     </div>
   );
-};
-
-export default User;
+}

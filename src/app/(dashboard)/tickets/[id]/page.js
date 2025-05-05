@@ -7,13 +7,7 @@ export const metadata = {
   title: "Ticket Details | FastProxy.gg Admin",
 };
 
-type TicketPageProps = {
-  params: {
-    id: string;
-  };
-};
-
-async function Ticket({ params }: TicketPageProps) {
+async function Page({ params }) {
   const { id } = params;
   const ticket = await getTicket(id);
 
@@ -28,4 +22,4 @@ async function Ticket({ params }: TicketPageProps) {
   );
 }
 
-export default Ticket;
+export default Page;

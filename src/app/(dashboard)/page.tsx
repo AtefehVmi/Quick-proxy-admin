@@ -18,7 +18,7 @@ export const metadata = {
 };
 
 type HomeProps = {
-  searchParams?: Record<string, string | string[] | undefined>;
+  searchParams?: any;
 };
 
 export default async function Home({ searchParams }: HomeProps) {

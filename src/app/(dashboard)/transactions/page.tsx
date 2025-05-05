@@ -12,16 +12,7 @@ const choiceMap: Record<string, number> = {
   rejected: 2,
 };
 
-interface SearchParams {
-  page?: string;
-  pageSize?: string;
-  status?: string;
-  method?: string;
-  ordering?: string;
-  search?: string;
-}
-
-async function Transactions({ searchParams }: { searchParams: SearchParams }) {
+async function Transactions({ searchParams }: { searchParams: any }) {
   const ordersResponse: any = await getOrders({
     params: {
       page: searchParams.page,

@@ -31,7 +31,8 @@
     ".next/types/**/*.ts",
     "src/components/Sidebar/Sidebar.jsx",
     "src/components/ColumnText/ColumnText.jsx",
-    "src/services/SSRApi.js"
+    "src/services/SSRApi.js",
+    "src/app/(dashboard)/tickets/[id]/page.js"
   ],
   "exclude": ["node_modules"]
 }
