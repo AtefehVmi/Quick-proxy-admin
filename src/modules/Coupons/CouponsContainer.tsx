@@ -110,6 +110,7 @@ function CouponsContainer({ coupons, pagination }: CouponsContainerProps) {
           return (
             <Button
               className={"!py-0"}
+              variant="text"
               onClick={() => handleEdit(props.row.original)}
             >
               <EditIcon />

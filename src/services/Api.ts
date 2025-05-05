@@ -71,6 +71,19 @@ export async function createCoupon(payload: {
   return await instance.post("coupons", payload);
 }
 
+export async function editCoupon(
+  id: string,
+  payload: {
+    code?: string;
+    discount?: number;
+    discount_type?: string;
+    quantity: number;
+    starts_at: string;
+    expires_at: string;
+  }
+): Promise<any> {
+  return await instance.patch(`coupons?id=eq.${id}`, payload);
+}
 // Orders
 export async function getOrders(params?: Record<string, any>): Promise<any> {
   return await instance.get("orders", { params });
@@ -169,24 +182,6 @@ export async function plansChart(span: any) {
 export async function createCoupons() {
   return instance
     .post("/payment/admin/coupons/", ...arguments)
-    .then((res) => res.data);
-}
-
-export async function editCoupon(
-  id: string,
-  data: {
-    code: string;
-    discount_type: string;
-    product: number | null;
-    valid_to: string | null;
-    valid_from: Date;
-    discount: string;
-    max_uses_per_user: string;
-    max_global_uses: string;
-  }
-) {
-  return instance
-    .patch(`/payment/admin/coupons/${id}/`, data)
     .then((res) => res.data);
 }
 

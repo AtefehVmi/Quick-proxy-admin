@@ -88,7 +88,6 @@ function NewCouponModal() {
       toast.success("Successfully created!");
     } catch (error) {
       console.log("failed", error);
-      setFormData(initialFormValue);
     }
   };
 
