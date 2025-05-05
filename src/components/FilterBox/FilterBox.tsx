@@ -12,7 +12,7 @@ interface Option {
 interface FilterBoxProps {
   title: string;
   options: Option[];
-  onSelect: (option: Option) => void;
+  onSelect: (option: any) => void;
   filterKey: string;
 }
 

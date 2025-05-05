@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React, { useState, useMemo } from "react";
 import OrdersTable from "./OrdersTable";
 import { FilterBox } from "@/components";
 import Image from "next/image";
@@ -59,17 +59,25 @@ const FilterOrders: React.FC<FilterOrdersProps> = ({
   pagination,
   initialParams,
 }) => {
-  const [selectedFilter, setSelectedFilter] = useState<FilterOption | null>(
-    null
-  );
-  const [selectedStatus, setSelectedStatus] = useState<StatusOption | null>(
-    null
-  );
   const [filterString, setFilter] = useState(initialParams?.search ?? "");
   const [loading, setLoading] = useState(false);
 
   const router = useRouter();
   const searchParams = useSearchParams();
+
+  // ✅ Derive selectedFilter and selectedStatus reactively
+  const selectedFilter = useMemo(() => {
+    const productParam = searchParams.get("product");
+    return (
+      filterOptions.find((option) => option.value === Number(productParam)) ??
+      null
+    );
+  }, [searchParams]);
+
+  const selectedStatus = useMemo(() => {
+    const statusParam = searchParams.get("status") as StatusValue | null;
+    return statusOptions.find((option) => option.value === statusParam) ?? null;
+  }, [searchParams]);
 
   const exportOrdersToCSV = () => {
     setLoading(true);
@@ -77,75 +85,46 @@ const FilterOrders: React.FC<FilterOrdersProps> = ({
     setLoading(false);
   };
 
-  useEffect(() => {
-    const params = new URLSearchParams(searchParams);
-    const statusParam = params.get("status") as StatusValue | null;
-    const productParam = params.get("product");
-
-    setSelectedStatus(
-      statusOptions.find((option) => option.value === statusParam) ?? null
-    );
-    setSelectedFilter(
-      filterOptions.find((option) => option.value === Number(productParam)) ??
-        null
-    );
-    setFilter(params.get("search") ?? "");
-  }, []);
-
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFilter(e.target.value);
   };
 
   const handleSearch = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {
-      const initialParams = searchParams.toString();
-      const params = new URLSearchParams(initialParams);
+      const params = new URLSearchParams(searchParams.toString());
       params.set("search", filterString);
-      // reset page param
       if (params.has("page")) params.delete("page");
-      router.push(`?${params.toString()}`);
+      router.push(`/orders?${params.toString()}`);
     }
   };
 
   const handleFilterSelect = (option: FilterOption) => {
-    setSelectedFilter(option);
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("product", option.value.toString());
+    if (params.has("page")) params.delete("page");
+    router.push(`/orders?${params.toString()}`);
   };
 
   const handleRemoveFilter = () => {
-    setSelectedFilter(null);
-    const params = new URLSearchParams(searchParams);
+    const params = new URLSearchParams(searchParams.toString());
     if (params.has("product")) params.delete("product");
     if (params.has("page")) params.delete("page");
     router.push(`/orders?${params.toString()}`);
   };
 
   const handleStatusSelect = (option: StatusOption) => {
-    setSelectedStatus(option);
-  };
-
-  const handleRemoveStatus = () => {
-    setSelectedStatus(null);
-    const params = new URLSearchParams(searchParams);
-    if (params.has("status")) params.delete("status");
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("status", option.value);
     if (params.has("page")) params.delete("page");
     router.push(`/orders?${params.toString()}`);
   };
 
-  useEffect(() => {
-    if (initialParams?.product !== undefined) {
-      setSelectedFilter(
-        filterOptions.find(
-          (option) => option.value === Number(initialParams.product)
-        ) ?? null
-      );
-    }
-    if (initialParams?.status) {
-      setSelectedStatus(
-        statusOptions.find((option) => option.value === initialParams.status) ??
-          null
-      );
-    }
-  }, [initialParams]);
+  const handleRemoveStatus = () => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (params.has("status")) params.delete("status");
+    if (params.has("page")) params.delete("page");
+    router.push(`/orders?${params.toString()}`);
+  };
 
   return (
     <div className="pt-6 flex w-full px-2.5 md:px-5 flex-col gap-5">

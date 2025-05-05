@@ -1,53 +1,42 @@
+"use client";
+
+import { QUERY_KEYS } from "@/constants/keys";
 import FilterOrders from "@/modules/Orders/FilterOrders";
-import { getOrders } from "@/services/SSRApi";
+import { getOrders } from "@/services/Api";
+import { useQuery } from "@tanstack/react-query";
 import React from "react";
+import { useSearchParams } from "next/navigation";
 
-export const metadata = {
-  title: "Orders | FastProxy.gg Admin",
-};
+function Orders() {
+  const searchParams = useSearchParams();
 
-const choiceMap = {
-  pending: 0,
-  completed: 1,
-  rejected: 2,
-};
+  const page = searchParams.get("page") ?? "1";
+  const pageSize = searchParams.get("pageSize") ?? "10";
+  const product = searchParams.get("product") ?? "";
+  const status = searchParams.get("status") ?? "";
+  const ordering = searchParams.get("ordering") ?? "";
+  const search = searchParams.get("search") ?? "";
 
-type ChoiceMapKey = keyof typeof choiceMap;
-
-interface OrdersPageProps {
-  searchParams: {
-    page?: string;
-    pageSize?: string;
-    product?: string;
-    status?: ChoiceMapKey;
-    ordering?: string;
-    search?: string;
-  };
-}
-
-async function Orders({ searchParams }: OrdersPageProps) {
-  const data = await getOrders({
-    params: {
-      page: searchParams.page,
-      page_size: searchParams.pageSize,
-      name: searchParams.product ?? "",
-      status: searchParams.status ? choiceMap[searchParams.status] : "",
-      ordering: searchParams.ordering ?? "",
-      search: searchParams.search ?? "",
-      topups: false,
-    },
+  const { data: orders } = useQuery({
+    queryKey: QUERY_KEYS.ORDERS,
+    queryFn: () => getOrders(),
   });
 
-  const pagination = {
-    count: data.count,
-  };
+  console.log(orders);
 
   return (
     <div className="bg-black h-full">
       <FilterOrders
-        pagination={pagination}
-        orders={data?.results ?? []}
-        initialParams={searchParams}
+        pagination={{ count: orders?.length ?? 0 }}
+        orders={orders ?? []}
+        initialParams={{
+          page,
+          pageSize,
+          product,
+          status: status as "pending" | "completed" | "rejected",
+          ordering,
+          search,
+        }}
       />
     </div>
   );

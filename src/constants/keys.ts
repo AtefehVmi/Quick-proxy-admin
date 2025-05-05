@@ -1,1 +1,1 @@
-export const QUERY_KEYS = { COUPONS: ["coupons"] };
+export const QUERY_KEYS = { COUPONS: ["coupons"], ORDERS: ["orders"] };

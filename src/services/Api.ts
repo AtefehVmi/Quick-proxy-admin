@@ -60,6 +60,11 @@ export async function getCoupons(): Promise<Coupon[]> {
   return await instance.get("coupons");
 }
 
+// Orders
+export async function getOrders(params?: Record<string, any>): Promise<any> {
+  return await instance.get("orders", { params });
+}
+
 export async function login(email: any, password: any, token: any) {
   const { data } = await instance.post(`/user/login/`, {
     email,
@@ -71,16 +76,6 @@ export async function login(email: any, password: any, token: any) {
 
 export async function logout() {
   const { data } = await instance.post(`/user/logout/`);
-  return data;
-}
-
-export async function getOrders(page = 1, pageSize = 20) {
-  const { data } = await instance.get("/payment/admin/orders/", {
-    params: {
-      page,
-      pageSize,
-    },
-  });
   return data;
 }
 
