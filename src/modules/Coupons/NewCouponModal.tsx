@@ -47,7 +47,7 @@ function NewCouponModal() {
   };
 
   const typeOptions: Option<string, string>[] = [
-    { value: "percent", label: "Percentage" },
+    { value: "percentage", label: "Percentage" },
     { value: "fixed", label: "Fixed" },
   ];
 
