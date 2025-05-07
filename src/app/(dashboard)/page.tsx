@@ -12,10 +12,14 @@ import {
 } from "@/services/SSRApi";
 import TotalDepositsChart from "@/modules/Dashboard/Chart/TotalDepositsChart";
 import Profits from "@/modules/Dashboard/Profits";
+import { useQuery } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/constants/keys";
+import { getAccount } from "@/services/Api";
+import { supabase } from "@/services/supabaseClient";
 
-export const metadata = {
-  title: "Dashboard | FastProxy.gg Admin",
-};
+// export const metadata = {
+//   title: "Dashboard | FastProxy.gg Admin",
+// };
 
 type HomeProps = {
   searchParams?: any;
@@ -33,6 +37,21 @@ export default async function Home({ searchParams }: HomeProps) {
   const residentialSales = Array.isArray(sales)
     ? sales.find((el) => el.product_name === "Residential Proxies")
     : null;
+
+  // const { data, isLoading } = useQuery({
+  //   queryKey: QUERY_KEYS.GET_USER,
+  //   queryFn: async () => {
+  //     const {
+  //       data: { user },
+  //       error,
+  //     } = await supabase.auth.getUser();
+
+  //     if (error || !user) throw error || new Error("No user found");
+
+  //     return getAccount(user.id);
+  //   },
+  // });
+  // console.log(data);
 
   const overviews = [
     {

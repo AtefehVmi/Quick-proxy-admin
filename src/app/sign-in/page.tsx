@@ -28,8 +28,6 @@ const SignInPage = () => {
       toast.error(`Login error: ${error.message}`);
     } else {
       toast.success("Logged in!");
-      const accessToken = data.session.access_token;
-      localStorage.setItem("accessToken", accessToken);
       router.replace("/");
     }
   };

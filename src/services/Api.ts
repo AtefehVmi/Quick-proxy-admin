@@ -22,11 +22,12 @@ instance.interceptors.request.use(
       const {
         data: { session },
       } = await supabase.auth.getSession();
-
       const token = session?.access_token;
 
       if (token) {
         config.headers["Authorization"] = `Bearer ${token}`;
+      } else {
+        config.headers["Authorization"] = `Bearer ${apiKey}`;
       }
     }
     return config;
@@ -41,7 +42,6 @@ instance.interceptors.response.use(
   function (error) {
     if (!isServer()) {
       if (error.response?.status === 401) {
-        localStorage.removeItem("accessToken");
         location.replace("/sign-in");
       }
       if (error.response?.status === 500) {
@@ -98,22 +98,13 @@ export async function getSold(): Promise<any> {
   return await instance.get("analytics_sold");
 }
 
-export async function login(email: any, password: any, token: any) {
-  const { data } = await instance.post(`/user/login/`, {
-    email,
-    password,
-    token,
-  });
-  return data;
+// Account
+export async function getAccount(id: string): Promise<any> {
+  return await instance.get(`accounts?user_id=eq.${id}`);
 }
 
 export async function logout() {
   const { data } = await instance.post(`/user/logout/`);
-  return data;
-}
-
-export async function getGoogleLoginUrl() {
-  const { data } = await instance.get(`/user/oauth2/register/`);
   return data;
 }
 

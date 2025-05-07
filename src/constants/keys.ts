@@ -2,4 +2,5 @@ export const QUERY_KEYS = {
   COUPONS: ["coupons"],
   ORDERS: ["orders"],
   SOLD: ["sold"],
+  GET_USER: ["get-user"],
 };

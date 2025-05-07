@@ -17,7 +17,7 @@ interface ProfitData {
 }
 
 interface ProfitsProps {
-  profits: ProfitData[];
+  profits?: ProfitData[];
 }
 
 const Profits: React.FC<ProfitsProps> = ({ profits }) => {
