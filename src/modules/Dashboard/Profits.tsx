@@ -10,14 +10,8 @@ const colors: { [key: string]: string } = {
   "Rotating Mobile": "#AFE2FF",
 };
 
-interface ProfitData {
-  name: string;
-  sales: number;
-  profit: number;
-}
-
 interface ProfitsProps {
-  profits?: ProfitData[];
+  profits?: any[];
 }
 
 const Profits: React.FC<ProfitsProps> = ({ profits }) => {

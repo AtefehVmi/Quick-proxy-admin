@@ -93,9 +93,17 @@ export async function getOrders(params?: Record<string, any>): Promise<any> {
   return await instance.get("orders", { params });
 }
 
-// Sold
+// Analytics
 export async function getSold(): Promise<any> {
   return await instance.get("analytics_sold");
+}
+
+export async function getSignUps(): Promise<any> {
+  return await instance.get("analytics_signups");
+}
+
+export async function getDeposits(): Promise<any> {
+  return await instance.get("analytics_deposits");
 }
 
 // Account

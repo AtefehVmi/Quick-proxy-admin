@@ -1,19 +1,18 @@
 "use client";
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState, useRef, useMemo } from "react";
 import {
   CartesianGrid,
   XAxis,
   YAxis,
   Tooltip,
   AreaChart,
-  ReferenceLine,
-  Legend,
   Area,
 } from "recharts";
 import Chart from "./ChartTemplate";
-import useFetch from "@/hooks/useFetch";
-import { salesChart } from "@/services/Api";
+import { getDeposits } from "@/services/Api";
 import { useSearchParams } from "next/navigation";
+import { useQuery } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/constants/keys";
 
 const months = [
   "January",
@@ -38,14 +37,15 @@ type ChartData = {
 
 const TotalDepositsChart = () => {
   const [width, setWidth] = useState<number>(0);
-  const [chartData, setChartData] = useState<ChartData[]>([]);
-  const [change, setChange] = useState<number | undefined>(undefined);
   const containerRef = useRef<HTMLDivElement | null>(null);
-
-  const { data, loading, error, fetch } = useFetch(salesChart, false);
 
   const searchParams = useSearchParams();
   const span = searchParams.get("span") || "month";
+
+  const { data: depositsData } = useQuery({
+    queryKey: QUERY_KEYS.DEPOSITS,
+    queryFn: getDeposits,
+  });
 
   useEffect(() => {
     const updateWidth = () => {
@@ -58,24 +58,39 @@ const TotalDepositsChart = () => {
     return () => window.removeEventListener("resize", updateWidth);
   }, []);
 
-  useEffect(() => {
-    fetch(span).then((res) => {
-      let data = res?.data?.reverse() ?? [];
-      if (span === "year" || span === "past_year") {
-        data = data?.map((v: { date: number }) => ({
+  const chartData: ChartData[] = useMemo(() => {
+    let raw = depositsData?.data?.reverse() ?? [];
+
+    let mapped = raw.map(
+      (v: { change_date: string; total_change: number }) => ({
+        date: v.change_date,
+        total_purchases: v.total_change,
+        total_quantity: 0,
+      })
+    );
+
+    if (span === "year" || span === "past_year") {
+      mapped = mapped.map((v: any) => {
+        const monthIndex = new Date(v.date).getMonth();
+        return {
           ...v,
-          date: months[v.date - 1],
-        }));
-      } else if (span === "past_day") {
-        data = data?.map((v: { date: number }) => ({
+          date: months[monthIndex],
+        };
+      });
+    } else if (span === "past_day") {
+      mapped = mapped.map((v: any) => {
+        const hour = new Date(v.date).getHours();
+        return {
           ...v,
-          date: v.date > 12 ? `${v.date - 12} PM` : `${v.date} AM`,
-        }));
-      }
-      setChartData(data);
-      setChange(res?.change);
-    });
-  }, [span]);
+          date: hour > 12 ? `${hour - 12} PM` : `${hour} AM`,
+        };
+      });
+    }
+
+    return mapped;
+  }, [depositsData, span]);
+
+  const change = depositsData?.change;
 
   return (
     <div ref={containerRef} className="w-full h-full">
@@ -86,7 +101,6 @@ const TotalDepositsChart = () => {
         yAxisKey={"total_purchases"}
         yAxisPreUnit={"$"}
         title={"Total Deposits"}
-        change={change}
         data={chartData}
         prevColor={"#00000"}
         currentColor={"#00000"}
@@ -95,12 +109,7 @@ const TotalDepositsChart = () => {
           width={width}
           height={480}
           data={chartData}
-          margin={{
-            top: 10,
-            right: 5,
-            left: 0,
-            bottom: 0,
-          }}
+          margin={{ top: 10, right: 5, left: 0, bottom: 0 }}
         >
           <CartesianGrid vertical={false} />
           <XAxis dataKey="date" />
@@ -111,15 +120,6 @@ const TotalDepositsChart = () => {
             axisLine={false}
             tickLine={true}
           />
-          <YAxis
-            yAxisId="right"
-            orientation="right"
-            tickCount={8}
-            domain={[0, "dataMax + 2"]}
-            axisLine={false}
-            tickLine={true}
-            tick={false}
-          />
           <Tooltip
             formatter={(value, name) => {
               if (name === "total_purchases") {
@@ -127,13 +127,6 @@ const TotalDepositsChart = () => {
               }
               return [`${value}`, "Deposit Count"];
             }}
-          />
-          <Area
-            yAxisId="right"
-            type="monotone"
-            dataKey="total_quantity"
-            stroke="#9BFEFD"
-            fill="none"
           />
           <Area
             yAxisId="left"
