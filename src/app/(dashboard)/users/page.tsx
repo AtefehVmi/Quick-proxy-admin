@@ -6,23 +6,13 @@ export const metadata = {
 };
 
 async function Users({ searchParams }: any) {
-  const res: any = await getUsers({
-    params: {
-      page: searchParams.page,
-      page_size: searchParams.pageSize,
-      is_superuser: searchParams?.is_superuser ?? "",
-      ordering: searchParams?.ordering ?? "",
-      search: searchParams?.search ?? "",
-    },
-  });
-
   const pagination = {
-    count: res.count,
+    count: 0,
   };
 
   return (
     <div className="bg-black">
-      <UsersTable data={res?.results || []} pagination={pagination} />
+      <UsersTable data={[]} pagination={pagination} />
     </div>
   );
 }

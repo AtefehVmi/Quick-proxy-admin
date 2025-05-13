@@ -13,24 +13,11 @@ const choiceMap: Record<string, number> = {
 };
 
 async function Transactions({ searchParams }: { searchParams: any }) {
-  const ordersResponse: any = await getOrders({
-    params: {
-      page: searchParams.page,
-      page_size: searchParams.pageSize,
-      product__name: "balance",
-      status: choiceMap[searchParams?.status ?? ""] ?? "",
-      transaction__payment_method: searchParams?.method,
-      ordering: searchParams?.ordering ?? "",
-      search: searchParams?.search ?? "",
-      all: "true",
-    },
-  });
-
   return (
     <div className="bg-black h-full">
       <TransactionsTable
-        pagination={{ count: ordersResponse.count }}
-        data={ordersResponse.results ?? []}
+        pagination={{ count: 0 }}
+        data={[]}
         status={searchParams?.status}
       />
     </div>

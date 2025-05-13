@@ -1,6 +1,5 @@
 import React from "react";
 import ProxyCard from "@/modules/Settings/ProxyCard";
-import { getProducts } from "@/services/SSRApi";
 
 export const metadata = {
   title: "Site Settings | Resi.gg Admin",
@@ -31,19 +30,10 @@ const productIcons: Record<number, string> = {
 };
 
 async function Settings() {
-  const data = await getProducts();
-
-  const products = data
-    .filter((product: any) => product.id !== 6)
-    .map((product: any) => {
-      product.icon = productIcons[product.id];
-      return product;
-    });
-
   return (
     <div className="flex w-full px-2.5 md:px-5 flex-col gap-5 my-5">
       <div className="flex flex-col gap-5">
-        {products.map((proxy: any, index: number) => (
+        {[].map((proxy: any, index: number) => (
           <ProxyCard key={index} proxy={proxy} />
         ))}
       </div>
