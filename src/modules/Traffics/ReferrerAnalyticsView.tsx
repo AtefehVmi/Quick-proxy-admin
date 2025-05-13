@@ -8,9 +8,16 @@ import OverviewCard from "@/modules/Dashboard/OverviewCard";
 import { useState, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import useFetch from "@/hooks/useFetch";
-import { getCodeAnalytics, getSurveyAnalytics } from "@/services/Api";
+import {
+  getCodeAnalytics,
+  getDeposits,
+  getSignUps,
+  getSurveyAnalytics,
+} from "@/services/Api";
 import Autocomplete from "@/components/Autocomplete";
 import cn from "@/utils/cn";
+import { useQuery } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/constants/keys";
 
 type ReferrerAnalyticsViewProps = {
   codes: string[];
@@ -34,6 +41,16 @@ const ReferrerAnalyticsView = ({
   const router = useRouter();
 
   const types: ("referrer" | "survey")[] = ["referrer", "survey"];
+
+  const { data: deposits } = useQuery({
+    queryKey: QUERY_KEYS.DEPOSITS,
+    queryFn: () => getDeposits(),
+  });
+
+  const { data: signups } = useQuery({
+    queryKey: QUERY_KEYS.SIGN_UPS,
+    queryFn: () => getSignUps(),
+  });
 
   useEffect(() => {
     setCode("");
@@ -62,12 +79,12 @@ const ReferrerAnalyticsView = ({
     {
       title: "Total Registers",
       icon: TotalUsersIcon,
-      amount: data?.total_signups ?? 0,
+      amount: signups?.total_change ?? 0,
     },
     {
       title: "Total Deposits",
       icon: TotalIncomIcon,
-      amount: `$${data?.total_orders ?? 0}`,
+      amount: `$${deposits?.total_change ?? 0}`,
     },
   ];
 
@@ -78,10 +95,10 @@ const ReferrerAnalyticsView = ({
   }));
 
   const chartPurchaseData = useMemo(() => {
-    if (data?.purchases_series) {
-      if (data.purchases_series.length === 1) {
+    if (deposits?.total_change) {
+      if (data.total_change.length === 1) {
         const temp = [];
-        const lastDate = new Date(data.purchases_series[0]?.date).getTime();
+        const lastDate = new Date(data.change_date[0]).getTime();
         for (let i = 7; i >= 1; --i) {
           temp.push({
             date: new Date(
@@ -91,17 +108,17 @@ const ReferrerAnalyticsView = ({
             total_amount: 0,
           });
         }
-        temp.push(data.purchases_series[0]);
+        temp.push(data.total_change[0]);
         return temp;
-      } else return [...data.purchases_series].reverse();
+      } else return [...data.total_change].reverse();
     } else return [];
-  }, [data?.purchases_series?.length]);
+  }, [data?.total_change?.length]);
 
   const chartSignUpData = useMemo(() => {
-    if (data?.signups_series) {
-      if (data.signups_series.length === 1) {
+    if (signups?.total_change) {
+      if (data.total_change.length === 1) {
         const temp = [];
-        const lastDate = new Date(data.signups_series[0]?.date).getTime();
+        const lastDate = new Date(data.change_date[0]).getTime();
         for (let i = 7; i >= 1; --i) {
           temp.push({
             date: new Date(
@@ -110,11 +127,11 @@ const ReferrerAnalyticsView = ({
             user_count: 0,
           });
         }
-        temp.push(data.signups_series[0]);
+        temp.push(data.total_change[0]);
         return temp;
-      } else return [...data.signups_series].reverse();
+      } else return [...data.total_change].reverse();
     } else return [];
-  }, [data?.signups_series?.length]);
+  }, [data?.total_change?.length]);
 
   return (
     <div className="w-full px-2.5 md:px-5 flex-col gap-5 my-5">
