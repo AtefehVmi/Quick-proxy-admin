@@ -8,14 +8,14 @@ type User = {
 };
 
 type UserWalletProps = {
-  user: User;
+  user: User[];
 };
 
 const UserWallet: React.FC<UserWalletProps> = ({ user }) => {
-  const [userDetails, setUserDetails] = useState<User>(user);
+  const [userDetails, setUserDetails] = useState<User>(user[0]);
 
   useEffect(() => {
-    setUserDetails(user);
+    setUserDetails(user[0]);
   }, [user]);
 
   const handleTopUpSuccess = (updatedUser: User) => {
@@ -29,7 +29,7 @@ const UserWallet: React.FC<UserWalletProps> = ({ user }) => {
     if (amount === undefined || amount === null) return "-";
     const formattedAmount = parseFloat(amount as string);
     return formattedAmount === 0
-      ? "-"
+      ? "$0.00"
       : `$${formattedAmount.toFixed(2)?.toLocaleString()}`;
   };
 

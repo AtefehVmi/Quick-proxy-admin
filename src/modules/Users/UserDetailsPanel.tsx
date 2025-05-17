@@ -27,7 +27,7 @@ export default function UserDetailsPanel({
   searchParams: { [key: string]: string | string[] | undefined };
 }) {
   const {
-    data: { user },
+    data: user,
     isLoading,
     isError,
   } = useQuery({
@@ -36,18 +36,8 @@ export default function UserDetailsPanel({
   });
 
   const queryParams = {
-    params: {
-      user: userId,
-      all: true,
-      page: searchParams?.page as string,
-      page_size: searchParams?.pageSize as string,
-      ordering: (searchParams?.ordering as string) ?? "",
-      name: (searchParams?.product as string) ?? "",
-      status: searchParams?.status
-        ? choiceMap[searchParams.status as ChoiceMapKey]
-        : "",
-      search: (searchParams?.search as string) ?? "",
-    },
+    user_id: `eq.${userId}`,
+    select: "*",
   };
 
   const { data: userOrders } = useQuery({
@@ -55,6 +45,7 @@ export default function UserDetailsPanel({
     queryFn: () => getOrders(queryParams),
   });
 
+  console.log(userOrders);
   //   if (user?.error && user?.status === 404) {
   //     redirect("/users");
   //   }

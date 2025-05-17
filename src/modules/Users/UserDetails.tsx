@@ -13,27 +13,31 @@ type UserAnalytics = {
 };
 
 type UserType = {
+  created_at: string;
+  balance: number;
   user_id: number | string;
   is_active: boolean;
   email_verified: boolean;
   analytics?: UserAnalytics;
   last_login?: string;
   date_joined: string;
+  updated_at: string;
 };
 
 interface UserDetailsProps {
-  user: UserType;
+  user: UserType[];
 }
 
 const UserDetails: React.FC<UserDetailsProps> = ({ user }) => {
   const router = useRouter();
-  const [userDetails, setUserDetails] = useState<UserType>(user);
+  const [userDetails, setUserDetails] = useState(user[0]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const [isActive, setIsActive] = useState<boolean>(user.is_active);
-  const [isVerified, setIsVerified] = useState<boolean>(user.email_verified);
+  const [isActive, setIsActive] = useState<boolean>(user[0].is_active);
+  const [isVerified, setIsVerified] = useState<boolean>(user[0].email_verified);
   const [pendingActiveStatus, setPendingActiveStatus] = useState(false);
 
+  console.log(user[0]);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
   const menuIconRef = useRef<HTMLDivElement | null>(null);
   const { data, loading, error, fetch } = useFetch(updateUser, false);
@@ -44,13 +48,13 @@ const UserDetails: React.FC<UserDetailsProps> = ({ user }) => {
   };
 
   useEffect(() => {
-    setIsActive(user.is_active);
-    setIsVerified(user.email_verified);
+    setIsActive(user[0].is_active);
+    setIsVerified(user[0].email_verified);
   }, [user]);
 
   const handleToggleVerified = (e: React.ChangeEvent<HTMLInputElement>) => {
     const updates = { email_verified: e.target.checked };
-    fetch(user.user_id, updates)
+    fetch(user[0].user_id, updates)
       .then((res: any) => {
         router.refresh();
       })
@@ -77,7 +81,7 @@ const UserDetails: React.FC<UserDetailsProps> = ({ user }) => {
       is_active: pendingActiveStatus,
     };
 
-    fetch(user.user_id, updates)
+    fetch(user[0].user_id, updates)
       .then(() => {
         router.refresh();
       })
@@ -141,8 +145,8 @@ const UserDetails: React.FC<UserDetailsProps> = ({ user }) => {
             <div className="w-full flex gap-16 justify-between items-center p-3.5 bg-black-3">
               <p className="text-grey-700 text-sm 2xl:text-base">Last Login:</p>
               <p className="text-white font-medium text-sm 2xl:text-base">
-                {userDetails?.last_login
-                  ? new Date(userDetails?.last_login).toLocaleString()
+                {userDetails?.created_at
+                  ? new Date(userDetails?.created_at).toLocaleString()
                   : "-"}
               </p>
             </div>
@@ -151,7 +155,7 @@ const UserDetails: React.FC<UserDetailsProps> = ({ user }) => {
                 Register Date:
               </p>
               <p className="text-white font-medium text-sm 2xl:text-base">
-                {new Date(userDetails?.date_joined).toLocaleString()}
+                {new Date(userDetails?.created_at).toLocaleString()}
               </p>
             </div>
           </div>

@@ -16,5 +16,5 @@ export default function UserPage() {
     searchParams[key] = value;
   });
 
-  return <UserDetailsPanel userId={id} searchParams={searchParams} />;
+  return <UserDetailsPanel userId={id!} searchParams={searchParams} />;
 }

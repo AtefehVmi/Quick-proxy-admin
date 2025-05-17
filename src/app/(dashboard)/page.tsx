@@ -47,9 +47,6 @@ export default async function Home({ searchParams }: HomeProps) {
         <div className="col-span-12 xl:col-span-6 order-3 xl:order-none overflow-auto">
           <FailedOrders />
         </div>
-        <div className="col-span-12 xl:col-span-6 order-3 xl:order-none overflow-auto">
-          <TopPayingCustomers />
-        </div>
       </div>
     </main>
   );

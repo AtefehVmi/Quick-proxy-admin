@@ -12,7 +12,14 @@ export const customInstance = axios.create({
 
 customInstance.interceptors.request.use(
   async (config) => {
-    if (!isServer()) {
+    if (isServer()) {
+      const cookies = await import("next/headers");
+      const headers = await cookies.headers();
+      const cookie = headers.get("cookie");
+      if (cookie) {
+        config.headers["Cookie"] = cookie;
+      }
+    } else {
       const token = localStorage.getItem("accessToken");
       if (token) {
         config.headers["Authorization"] = `Bearer ${token}`;
@@ -45,5 +52,20 @@ customInstance.interceptors.response.use(
 
 export async function getProducts() {
   const { data } = await customInstance.get(`pricing`);
+  return data;
+}
+
+export async function CreateOrder(payload: {
+  type: string;
+  product?: number;
+  plan?: number;
+  location?: number;
+  quantity?: number;
+  port?: string;
+  amount?: number;
+  provider?: string;
+  coupon?: string;
+}): Promise<any> {
+  const { data } = await customInstance.post("orders", payload);
   return data;
 }
