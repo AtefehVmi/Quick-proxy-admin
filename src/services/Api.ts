@@ -115,8 +115,13 @@ export async function getAccounts(): Promise<any> {
   return await instance.get(`accounts`);
 }
 
+export async function deleteUser(id: any) {
+  const { data } = await instance.delete(`accounts?user_id=eq.${id}`);
+  return data;
+}
+
 export async function logout() {
-  const { data } = await instance.post(`/user/logout/`);
+  const { data } = await instance.post(`user/logout/`);
   return data;
 }
 
@@ -134,10 +139,10 @@ export async function getUser(id: any) {
   return data;
 }
 
-export async function deleteUser(id: any) {
-  const { data } = await instance.delete(`/user/admin/users/${id}/`);
-  return data;
-}
+// export async function deleteUser(id: any) {
+//   const { data } = await instance.delete(`/user/admin/users/${id}/`);
+//   return data;
+// }
 
 export async function updateUser(id: any, payload: any) {
   const { data } = await instance.patch(`/user/admin/users/${id}/`, payload);

@@ -13,8 +13,7 @@ type UserAnalytics = {
 };
 
 type UserType = {
-  id: number | string;
-  email: string;
+  user_id: number | string;
   is_active: boolean;
   email_verified: boolean;
   analytics?: UserAnalytics;
@@ -51,7 +50,7 @@ const UserDetails: React.FC<UserDetailsProps> = ({ user }) => {
 
   const handleToggleVerified = (e: React.ChangeEvent<HTMLInputElement>) => {
     const updates = { email_verified: e.target.checked };
-    fetch(user.id, updates)
+    fetch(user.user_id, updates)
       .then((res: any) => {
         router.refresh();
       })
@@ -78,7 +77,7 @@ const UserDetails: React.FC<UserDetailsProps> = ({ user }) => {
       is_active: pendingActiveStatus,
     };
 
-    fetch(user.id, updates)
+    fetch(user.user_id, updates)
       .then(() => {
         router.refresh();
       })
@@ -120,11 +119,8 @@ const UserDetails: React.FC<UserDetailsProps> = ({ user }) => {
       <div className="px-4 flex lg:flex-row flex-col gap-4 lg:items-center lg:justify-between py-5">
         <div className="flex flex-col md:flex-row items-center gap-6">
           <div className="flex flex-col gap-1 flex-wrap">
-            <p className="text-grey-700 text-18 font-semibold leading-12">
-              {userDetails?.email}
-            </p>
             <p className="text-sm font-medium text-grey-700">
-              ID: <span className="text-white"> {userDetails?.id}</span>
+              ID: <span className="text-white"> {userDetails?.user_id}</span>
             </p>
             <p className="text-sm font-medium text-grey-700">
               Survey:{" "}

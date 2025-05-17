@@ -64,13 +64,6 @@ const generalItems = [
     icon: Setting,
     category: "general",
   },
-  {
-    text: "Tickets",
-    key: "tickets",
-    href: "/tickets",
-    icon: Tickets,
-    category: "general",
-  },
 ];
 
 export { generalItems };

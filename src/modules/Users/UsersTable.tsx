@@ -74,7 +74,7 @@ const UsersTable: React.FC<UsersTableProps> = ({ data, pagination }) => {
   const handleSearch = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {
       const params = new URLSearchParams(searchParams.toString());
-      params.set("search", emailSearch);
+      params.set("user_id", emailSearch);
       router.push(`?${params.toString()}`);
     }
   };

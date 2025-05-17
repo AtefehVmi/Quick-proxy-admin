@@ -4,7 +4,7 @@ export const metadata = {
   title: "Users | FastProxy.gg Admin",
 };
 
-async function Users({ searchParams }: any) {
+async function Users() {
   return <UserPanel />;
 }
 

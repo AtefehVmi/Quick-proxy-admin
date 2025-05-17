@@ -14,6 +14,7 @@ const UserPanel = () => {
     queryKey: QUERY_KEYS.GET_USERS,
     queryFn: () => getAccounts(),
   });
+
   return (
     <div className="bg-black">
       <UsersTable data={users ?? []} pagination={pagination} />

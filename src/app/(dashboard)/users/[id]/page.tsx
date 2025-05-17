@@ -1,17 +1,20 @@
+// app/users/[id]/page.tsx
+"use client";
+
 import React from "react";
 import UserDetailsPanel from "@/modules/Users/UserDetailsPanel";
+import { useParams, useSearchParams } from "next/navigation";
 
-export const metadata = {
-  title: "User Details | FastProxy.gg Admin",
-};
+export default function UserPage() {
+  const params = useParams();
+  const searchParamsObj = useSearchParams();
 
-export default async function User({
-  params,
-  searchParams,
-}: {
-  params: { id: string };
-  searchParams: { [key: string]: string | string[] | undefined };
-}) {
-  const { id } = await params;
+  const id = params?.id as string;
+  const searchParams: { [key: string]: string | string[] | undefined } = {};
+
+  searchParamsObj.forEach((value, key) => {
+    searchParams[key] = value;
+  });
+
   return <UserDetailsPanel userId={id} searchParams={searchParams} />;
 }
