@@ -4,6 +4,8 @@ import { getProfitsBreakdown } from "@/services/SSRApi";
 import TotalDepositsChart from "@/modules/Dashboard/Chart/TotalDepositsChart";
 import Profits from "@/modules/Dashboard/Profits";
 import OverviewPanel from "@/modules/Dashboard/OverviewPanel";
+import FailedOrders from "@/modules/Dashboard/FailedOrders";
+import TopPayingCustomers from "@/modules/Dashboard/TopPayingCustomers";
 
 // export const metadata = {
 //   title: "Dashboard | FastProxy.gg Admin",
@@ -41,6 +43,12 @@ export default async function Home({ searchParams }: HomeProps) {
         </div>
         <div className="col-span-12 xl:col-span-6 order-3 xl:order-none overflow-auto">
           <TotalUsersChart />
+        </div>
+        <div className="col-span-12 xl:col-span-6 order-3 xl:order-none overflow-auto">
+          <FailedOrders />
+        </div>
+        <div className="col-span-12 xl:col-span-6 order-3 xl:order-none overflow-auto">
+          <TopPayingCustomers />
         </div>
       </div>
     </main>
