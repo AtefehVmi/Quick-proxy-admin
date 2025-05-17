@@ -22,7 +22,8 @@ type Order = {
   type: string;
   created_at: string;
   location_id: number | null;
-  label: any;
+  label: string;
+  extra: any;
 };
 
 type Pagination = {

@@ -10,28 +10,41 @@ import { useSearchParams } from "next/navigation";
 function Orders() {
   const searchParams = useSearchParams();
 
-  const page = searchParams.get("page") ?? "1";
-  const pageSize = searchParams.get("pageSize") ?? "10";
   const product = searchParams.get("product") ?? "";
   const status = searchParams.get("status") ?? "";
   const ordering = searchParams.get("ordering") ?? "";
   const search = searchParams.get("search") ?? "";
+  const page = Number(searchParams.get("page") ?? "1");
+  const pageSize = Number(searchParams.get("pageSize") ?? "10");
 
-  const { data: orders } = useQuery({
-    queryKey: QUERY_KEYS.ORDERS,
-    queryFn: () => getOrders(),
+  const queryParams = {
+    limit: pageSize,
+    offset: (page - 1) * pageSize,
+    ...(product && { name: `eq.${product}` }),
+    ...(status && { status: `eq.${status}` }),
+    ...(ordering && { order: ordering }),
+    ...(search && { search: `ilike.*${search}*` }),
+  };
+
+  const { data: ordersData, isLoading } = useQuery({
+    queryKey: [...QUERY_KEYS.ORDERS, queryParams],
+    queryFn: () => getOrders(queryParams),
   });
 
-  console.log(orders);
+  console.log(ordersData);
+
+  const pagination = {
+    count: ordersData?.count,
+  };
 
   return (
     <div className="bg-black h-full">
       <FilterOrders
-        pagination={{ count: orders?.length ?? 0 }}
-        orders={orders ?? []}
+        pagination={pagination}
+        orders={ordersData ?? []}
         initialParams={{
-          page,
-          pageSize,
+          page: String(page),
+          pageSize: String(pageSize),
           product,
           status: status as "pending" | "completed" | "rejected",
           ordering,
