@@ -55,8 +55,8 @@ instance.interceptors.response.use(
 );
 
 // Coupon
-export async function getCoupons(): Promise<Coupon[]> {
-  return await instance.get("coupons");
+export async function getCoupons(params?: Record<string, any>): Promise<any> {
+  return await instance.get("coupons", { params });
 }
 
 export async function createCoupon(payload: {

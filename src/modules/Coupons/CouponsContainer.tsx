@@ -34,10 +34,13 @@ function CouponsContainer({ coupons, pagination }: CouponsContainerProps) {
     code: "code",
     discount_type: "discount_type",
     discount: "discount",
-    valid_from: "from",
-    valid_to: "to",
-    max_uses_per_user: "max_per_user",
-    max_global_uses: "usage_count",
+    starts_at: "from",
+    expires_at: "to",
+    quantity: "quantity",
+    usage: "usage",
+    active: "active",
+    created_at: "created_at",
+    updated_at: "updated_at",
   });
 
   const handleEdit = (row: any) => {
@@ -77,24 +80,24 @@ function CouponsContainer({ coupons, pagination }: CouponsContainerProps) {
           return <ColumnText value={text} />;
         },
       }),
-      columnHelper.accessor("valid_from", {
+      columnHelper.accessor("starts_at", {
         id: "from",
         header: "Valid from",
         cell: (props) => <ColumnText isDateFormat value={props.getValue()} />,
       }),
-      columnHelper.accessor("valid_to", {
+      columnHelper.accessor("expires_at", {
         id: "to",
         header: "Valid to",
         cell: (props) => <ColumnText isDateFormat value={props.getValue()} />,
       }),
-      columnHelper.accessor("max_uses_per_user", {
-        id: "max_per_user",
-        header: "Max use per user",
+      columnHelper.accessor("qunatity", {
+        id: "quantity",
+        header: "Quantity",
         cell: (props) => <ColumnText value={props.getValue()} />,
       }),
-      columnHelper.accessor("total_usage", {
-        id: "usage_count",
-        header: "Usage count",
+      columnHelper.accessor("usage", {
+        id: "usage",
+        header: "Usage",
         cell: (props) => {
           const content =
             parseInt(String(props.getValue())) !== -1
@@ -102,6 +105,21 @@ function CouponsContainer({ coupons, pagination }: CouponsContainerProps) {
               : "No usage";
           return <ColumnText value={content} />;
         },
+      }),
+      columnHelper.accessor("active", {
+        id: "active",
+        header: "Active",
+        cell: (props) => <ColumnText value={props.getValue()} />,
+      }),
+      columnHelper.accessor("created_at", {
+        id: "created_at",
+        header: "Created At",
+        cell: (props) => <ColumnText isDateFormat value={props.getValue()} />,
+      }),
+      columnHelper.accessor("updated_at", {
+        id: "updated_at",
+        header: "Updated At",
+        cell: (props) => <ColumnText isDateFormat value={props.getValue()} />,
       }),
       columnHelper.accessor("action", {
         id: "action",
