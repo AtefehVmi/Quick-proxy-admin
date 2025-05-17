@@ -7,18 +7,22 @@ import useParamSorting from "@/hooks/useParamSorting";
 import { ColumnDef } from "@tanstack/react-table";
 
 type Order = {
-  id: number;
-  user_id: number;
-  user_email: string;
-  product_name: string;
-  plan_name: string | null;
+  id: string;
+  user_id: string;
+  product_id: number;
+  plan_id: number | null;
   quantity: number;
-  total_amount: number;
-  coupon_code: string | null;
+  price: number;
+  final_price: number;
+  coupon_id: string | null;
   status: string;
-  updated: string;
-  extra?: any;
-  label?: string;
+  status_reason: string | null;
+  updated_at: string;
+  provider: string;
+  type: string;
+  created_at: string;
+  location_id: number | null;
+  label: any;
 };
 
 type Pagination = {
@@ -39,8 +43,8 @@ const OrdersTable: React.FC<OrdersTableProps> = ({ data, pagination }) => {
   const [sorting, setSorting] = useParamSorting({
     id: "id",
     quantity: "quantity",
-    total_amount: "total_amount",
-    updated: "updated",
+    price: "price",
+    updated_at: "updated_at",
   });
 
   const columns: ColumnDef<Order>[] = [
@@ -51,9 +55,9 @@ const OrdersTable: React.FC<OrdersTableProps> = ({ data, pagination }) => {
       cell: (props) => <ColumnText value={props.getValue<number>()} />,
     },
     {
-      id: "user_email",
-      header: "Email",
-      accessorKey: "user_email",
+      id: "user_id",
+      header: "User ID",
+      accessorKey: "user_id",
       cell: (props) => (
         <Link href={`/users/${props.row.original.user_id}`}>
           <ColumnText value={props.getValue<string>()} />
@@ -62,31 +66,31 @@ const OrdersTable: React.FC<OrdersTableProps> = ({ data, pagination }) => {
       enableSorting: false,
     },
     {
-      id: "product_name",
-      header: "Product",
-      accessorKey: "product_name",
+      id: "product_id",
+      header: "Product ID",
+      accessorKey: "product_id",
       cell: (props) => (
         <ColumnText value={props.getValue<string>()} className={"capitalize"} />
       ),
       enableSorting: false,
     },
     {
-      id: "plan_name",
-      header: "Plan",
-      accessorKey: "plan_name",
+      id: "plan_id",
+      header: "Plan ID",
+      accessorKey: "plan_id",
       cell: (props) => <ColumnText value={`${props.getValue() ?? "-"}`} />,
       enableSorting: false,
     },
     {
       id: "quantity",
-      header: "Amount",
+      header: "Quantity",
       accessorKey: "quantity",
       cell: (props) => <ColumnText value={`${props.getValue<number>()}`} />,
     },
     {
-      id: "total_amount",
+      id: "price",
       header: "Price($)",
-      accessorKey: "total_amount",
+      accessorKey: "price",
       cell: (props) => (
         <ColumnText
           value={`$${formatNumber(
@@ -96,9 +100,21 @@ const OrdersTable: React.FC<OrdersTableProps> = ({ data, pagination }) => {
       ),
     },
     {
-      id: "coupon",
-      header: "Coupon",
-      accessorKey: "coupon_code",
+      id: "final_price",
+      header: "Final Price($)",
+      accessorKey: "final_price",
+      cell: (props) => (
+        <ColumnText
+          value={`$${formatNumber(
+            parseFloat(props.getValue<number>().toFixed(2))
+          )}`}
+        />
+      ),
+    },
+    {
+      id: "coupon_id",
+      header: "Coupon ID",
+      accessorKey: "coupon_id",
       cell: (props) => {
         const couponValue = props.getValue<string | null>();
         return couponValue ? (
@@ -110,6 +126,24 @@ const OrdersTable: React.FC<OrdersTableProps> = ({ data, pagination }) => {
       enableSorting: false,
     },
     {
+      id: "location_id",
+      header: "Location ID",
+      accessorKey: "location_id",
+      cell: (props) => <ColumnText value={props.getValue<number>()} />,
+    },
+    {
+      id: "provider",
+      header: "Provider",
+      accessorKey: "provider",
+      cell: (props) => <ColumnText value={props.getValue<number>()} />,
+    },
+    {
+      id: "type",
+      header: "Type",
+      accessorKey: "type",
+      cell: (props) => <ColumnText value={props.getValue<number>()} />,
+    },
+    {
       id: "status",
       header: "Status",
       accessorKey: "status",
@@ -119,9 +153,26 @@ const OrdersTable: React.FC<OrdersTableProps> = ({ data, pagination }) => {
       enableSorting: false,
     },
     {
-      id: "updated",
-      header: "Date",
-      accessorKey: "updated",
+      id: "status_reason",
+      header: "Status Reason",
+      accessorKey: "status_reason",
+      cell: (props) => (
+        <ColumnText isStatusText={true} value={props.getValue<string>()} />
+      ),
+      enableSorting: false,
+    },
+    {
+      id: "updated_at",
+      header: "Updated At",
+      accessorKey: "updated_at",
+      cell: (props) => (
+        <ColumnText isDateFormat value={props.getValue<string>()} />
+      ),
+    },
+    {
+      id: "created_at",
+      header: "Created At",
+      accessorKey: "created_at",
       cell: (props) => (
         <ColumnText isDateFormat value={props.getValue<string>()} />
       ),

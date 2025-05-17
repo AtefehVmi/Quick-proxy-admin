@@ -9,7 +9,7 @@ const baseURL = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const apiKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
 
 export const instance = axios.create({
-  baseURL: `${baseURL}/rest/v1`,
+  baseURL: `${baseURL}/rest/v1/`,
   headers: {
     "Content-Type": "application/json",
     apikey: apiKey,
@@ -109,6 +109,10 @@ export async function getDeposits(): Promise<any> {
 // Account
 export async function getAccount(id: string): Promise<any> {
   return await instance.get(`accounts?user_id=eq.${id}`);
+}
+
+export async function getAccounts(): Promise<any> {
+  return await instance.get(`accounts`);
 }
 
 export async function logout() {

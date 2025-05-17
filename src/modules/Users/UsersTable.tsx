@@ -18,20 +18,12 @@ import { useRouter, useSearchParams } from "next/navigation";
 import useParamSorting from "@/hooks/useParamSorting";
 import Button from "@/components/Button";
 
-// ===== Types =====
-
 interface User {
-  id: number;
-  email: string;
+  user_id: string;
+  subuser: number;
   balance: number;
-  is_active: boolean;
-  is_superuser: boolean;
-  cpc_referrer: string | null;
-  analytics?: {
-    referred_survey?: string;
-  };
-  date_joined: string;
-  last_login: string;
+  created_at: string;
+  updated_at: string;
 }
 
 interface UsersTableProps {
@@ -44,8 +36,6 @@ interface Option {
   label: string;
 }
 
-// ===== Component =====
-
 const options: Option[] = [
   { value: true, label: "Admin" },
   { value: false, label: "Staff" },
@@ -57,15 +47,15 @@ const formatNumber = (number: number | null | undefined): string => {
 };
 
 const UsersTable: React.FC<UsersTableProps> = ({ data, pagination }) => {
-  const [selectedRowIds, setSelectedRowIds] = useState<number[]>([]);
+  const [selectedRowIds, setSelectedRowIds] = useState<string[]>([]);
   const [selectedFilter, setSelectedFilter] = useState<Option | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [emailSearch, setEmailSearch] = useState("");
   const [sorting, setSorting] = useParamSorting({
-    id: "id",
+    user_id: "id",
     balance: "balance",
-    date_joined: "date_joined",
-    last_login: "last_login",
+    created_at: "created_at",
+    updated_at: "updated_at",
   });
 
   const router = useRouter();
@@ -76,11 +66,6 @@ const UsersTable: React.FC<UsersTableProps> = ({ data, pagination }) => {
   }, [searchParams]);
 
   const { fetch: fetchDelete } = useFetch(deleteUser, false);
-
-  const statusMap: Record<string, string> = {
-    true: "Active",
-    false: "Inactive",
-  };
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setEmailSearch(e.target.value);
@@ -99,8 +84,8 @@ const UsersTable: React.FC<UsersTableProps> = ({ data, pagination }) => {
   };
 
   const handleDeleteSelectedUsers = () => {
-    selectedRowIds.forEach((id) => {
-      fetchDelete(id)
+    selectedRowIds.forEach((userId) => {
+      fetchDelete(userId)
         .then(() => {
           setIsModalOpen(false);
           setSelectedRowIds([]);
@@ -109,12 +94,12 @@ const UsersTable: React.FC<UsersTableProps> = ({ data, pagination }) => {
     });
   };
 
-  const handleRowSelect = (id: number) => {
-    if (selectedRowIds.includes(id)) {
-      setSelectedRowIds(selectedRowIds.filter((rowId) => rowId !== id));
-    } else {
-      setSelectedRowIds([...selectedRowIds, id]);
-    }
+  const handleRowSelect = (userId: string) => {
+    setSelectedRowIds((prev) =>
+      prev.includes(userId)
+        ? prev.filter((id) => id !== userId)
+        : [...prev, userId]
+    );
   };
 
   const handleCloseModal = () => {
@@ -122,7 +107,7 @@ const UsersTable: React.FC<UsersTableProps> = ({ data, pagination }) => {
   };
 
   const handleSelectAllRows = () => {
-    const allRowIds = data.map((row) => row.id);
+    const allRowIds = data.map((row) => row.user_id);
     if (selectedRowIds.length === allRowIds.length) {
       setSelectedRowIds([]);
     } else {
@@ -143,7 +128,7 @@ const UsersTable: React.FC<UsersTableProps> = ({ data, pagination }) => {
     </Button>,
   ];
 
-  const handleFilterSelect = (option: any) => {
+  const handleFilterSelect = (option: Option) => {
     setSelectedFilter(option);
   };
 
@@ -154,19 +139,22 @@ const UsersTable: React.FC<UsersTableProps> = ({ data, pagination }) => {
 
   const columns = [
     {
-      id: "id",
+      id: "user_id",
       header: "ID",
-      accessorKey: "id",
-      cell: (props: any) => (
-        <div className="flex gap-2.5">
-          <input
-            type="checkbox"
-            checked={selectedRowIds.includes(props.row.original.id)}
-            onChange={() => handleRowSelect(props.row.original.id)}
-          />
-          <ColumnText value={props.getValue()} />
-        </div>
-      ),
+      accessorKey: "user_id",
+      cell: (props: any) => {
+        const userId = props.row.original.user_id;
+        return (
+          <div className="flex gap-2.5">
+            <input
+              type="checkbox"
+              checked={selectedRowIds.includes(userId)}
+              onChange={() => handleRowSelect(userId)}
+            />
+            <ColumnText value={userId} />
+          </div>
+        );
+      },
       Header: () => (
         <div className="flex items-center justify-center">
           <input
@@ -178,20 +166,6 @@ const UsersTable: React.FC<UsersTableProps> = ({ data, pagination }) => {
       ),
     },
     {
-      id: "email",
-      header: "Email",
-      accessorKey: "email",
-      cell: (props: any) => (
-        <Link
-          href={`users/${props.row.original.id}`}
-          className="text-lightBlue"
-        >
-          <ColumnText value={props.getValue()} />
-        </Link>
-      ),
-      enableSorting: false,
-    },
-    {
       id: "balance",
       header: "Balance ($)",
       accessorKey: "balance",
@@ -201,50 +175,24 @@ const UsersTable: React.FC<UsersTableProps> = ({ data, pagination }) => {
       },
     },
     {
-      id: "is_active",
-      header: "Status",
-      accessorKey: "is_active",
-      cell: (props: any) => (
-        <ColumnText
-          isStatusText={true}
-          value={statusMap[String(props.getValue())]}
-        />
-      ),
-      enableSorting: false,
-    },
-    {
-      id: "is_superuser",
+      id: "subuser",
       header: "Admin",
-      accessorKey: "is_superuser",
+      accessorKey: "subuser",
       cell: (props: any) => <BooleanCell isAdmin={props.getValue()} />,
       enableSorting: false,
     },
     {
-      id: "cpc_referrer",
-      header: "Cpc Referrer",
-      accessorKey: "cpc_referrer",
-      cell: (props: any) => <ColumnText value={props.getValue()} />,
-      enableSorting: false,
-    },
-    {
-      id: "survey",
-      header: "Survey",
-      accessorKey: "analytics.referred_survey",
-      cell: (props: any) => <ColumnText value={props.getValue()} />,
-      enableSorting: false,
-    },
-    {
-      id: "date_joined",
+      id: "created_at",
       header: "Register Date",
-      accessorKey: "date_joined",
+      accessorKey: "created_at",
       cell: (props: any) => (
         <ColumnText isDateFormat value={props.getValue()} />
       ),
     },
     {
-      id: "last_login",
+      id: "updated_at",
       header: "Last Login",
-      accessorKey: "last_login",
+      accessorKey: "updated_at",
       cell: (props: any) => (
         <ColumnText isDateFormat value={props.getValue()} />
       ),
@@ -252,10 +200,9 @@ const UsersTable: React.FC<UsersTableProps> = ({ data, pagination }) => {
     {
       id: "actions",
       header: "",
-      accessorKey: "id",
       cell: (props: any) => (
         <div className="flex items-center gap-3">
-          <Link href={`users/${props.row.original.id}`}>
+          <Link href={`/users/${props.row.original.user_id}`}>
             <EditIcon />
           </Link>
         </div>
