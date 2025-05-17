@@ -11,6 +11,7 @@ import InputText from "@/components/InputText";
 import Button from "@/components/Button";
 
 type Plan = {
+  price: string | number | readonly string[] | undefined;
   name: string;
   ppu: string | number;
   active: boolean;
@@ -18,6 +19,7 @@ type Plan = {
 };
 
 type Proxy = {
+  productName: string;
   id: number | string;
   name: string;
   plans: Plan[];
@@ -106,7 +108,11 @@ const EditPlanModal: React.FC<EditPlanModalProps> = ({ proxy }) => {
         className={`bg-black-2 w-[520px]`}
         isOpen={isModalOpen}
         handleClose={handleCloseModal}
-        title={!showSuccessMessage ? proxy?.name : ""}
+        title={
+          !showSuccessMessage
+            ? proxy.name + " " + proxy.productName + " Pricing"
+            : ""
+        }
       >
         {showSuccessMessage ? (
           <div className="flex flex-col items-center">
@@ -124,34 +130,26 @@ const EditPlanModal: React.FC<EditPlanModalProps> = ({ proxy }) => {
           </div>
         ) : (
           <>
-            <div className="border">
+            <div className="">
               <div className="flex flex-col gap-9 pb-9">
-                <p className="py-4 pl-4">
-                  You can activate or deactivate each plan using the toggle
-                  switch and set the price for each of them.
-                </p>
                 {plans.map((plan, index) => (
                   <div
                     className="flex justify-center items-center gap-8"
                     key={index}
                   >
                     <div className="flex flex-col">
-                      <p className="text-textBlack">{plan.name}</p>
-                      <p className="text-15 text-textGrey">
-                        Price per Unit ($)
+                      <p className="text-white text-sm">{plan.name} plan</p>
+                      <p className="text-xs text-grey-700">
+                        Price per proxy ($)
                       </p>
                     </div>
                     <InputText
-                      className="border min-w-[192px] rounded-md py-4 pl-4"
+                      className="min-w-[302px] rounded-md py-4 pl-4"
                       name={String(index)}
-                      value={plan?.ppu}
+                      value={plan?.price}
                       onChange={handleChange}
                     />
                     <div className="flex w-[1px] h-[52px] bg-borderGray"></div>
-                    <ToggleButton
-                      checked={plan.active}
-                      onClick={() => handleChangeStatus(index)}
-                    />
                   </div>
                 ))}
               </div>

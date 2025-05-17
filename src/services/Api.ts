@@ -177,10 +177,6 @@ export async function createMessage(payload: any) {
   );
   return data;
 }
-export async function getProducts() {
-  const { data } = await instance.get("/core/admin/products/");
-  return data;
-}
 
 export async function updatePlan(id: any, newData: any) {
   const { data } = await instance.patch(`/core/admin/plans/${id}/`, newData);
