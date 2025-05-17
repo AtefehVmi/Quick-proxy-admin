@@ -2,7 +2,12 @@
 import React, { useState, useEffect } from "react";
 import BitcoinIcon from "public/img/common/bitcoin.svg";
 import CreditCardIcon from "public/img/common/credit-card.svg";
-import { ColumnText, TableDashboard, FilterBox } from "@/components";
+import {
+  ColumnText,
+  TableDashboard,
+  FilterBox,
+  BooleanCell,
+} from "@/components";
 import ResolveOrdersModal from "../Orders/ResolveOrdersModal";
 import SearchInput from "@/components/SearchInput/SearchInput";
 
@@ -51,8 +56,8 @@ const methodOptions: MethodOption[] = [
 ];
 
 const paymentMethods: Record<string, string> = {
-  1: "Stripe",
-  2: "Cryptomus",
+  1: "lemon",
+  2: "heleket",
 };
 
 const formatNumber = (number: number | null | undefined): string => {
@@ -153,15 +158,21 @@ const TransactionsTable: React.FC<TransactionsTableProps> = ({
       cell: (props: any) => <ColumnText value={props.getValue()} />,
     },
     {
-      id: "email",
-      header: "Email",
-      accessorKey: "user_email",
+      id: "user_id",
+      header: "User ID",
+      accessorKey: "user_id",
       cell: (props: any) => (
         <Link href={`/users/${props.row.original.user_id}`}>
           <ColumnText value={props.getValue()} />
         </Link>
       ),
       enableSorting: false,
+    },
+    {
+      id: "provider",
+      header: "Provider",
+      accessorKey: "provider",
+      cell: (props: any) => <ColumnText value={props.getValue()} />,
     },
     {
       id: "price",
@@ -177,11 +188,90 @@ const TransactionsTable: React.FC<TransactionsTableProps> = ({
         );
       },
     },
-
     {
-      id: "paymentMethod",
+      id: "quantity",
+      header: "Quantity",
+      accessorKey: "quantity",
+      cell: (props: any) => <ColumnText value={`${props.getValue()}`} />,
+    },
+    {
+      id: "price",
+      header: "Price($)",
+      accessorKey: "price",
+      cell: (props: any) => (
+        <ColumnText
+          value={`$${formatNumber(parseFloat(props.getValue().toFixed(2)))}`}
+        />
+      ),
+    },
+    {
+      id: "final_price",
+      header: "Final Price($)",
+      accessorKey: "final_price",
+      cell: (props: any) => (
+        <ColumnText
+          value={`$${formatNumber(parseFloat(props.getValue().toFixed(2)))}`}
+        />
+      ),
+    },
+    {
+      id: "coupon_id",
+      header: "Coupon ID",
+      accessorKey: "coupon_id",
+      cell: (props: any) => {
+        const couponValue = props.getValue();
+        return couponValue ? (
+          <ColumnText value={couponValue} />
+        ) : (
+          <BooleanCell isAdmin={false} />
+        );
+      },
+      enableSorting: false,
+    },
+    {
+      id: "type",
+      header: "Type",
+      accessorKey: "type",
+      cell: (props: any) => <ColumnText value={props.getValue()} />,
+    },
+    {
+      id: "status",
+      header: "Status",
+      accessorKey: "status",
+      cell: (props: any) => (
+        <ColumnText isStatusText={true} value={props.getValue()} />
+      ),
+      enableSorting: false,
+    },
+    {
+      id: "status_reason",
+      header: "Status Reason",
+      accessorKey: "status_reason",
+      cell: (props: any) => (
+        <ColumnText isStatusText={true} value={props.getValue()} />
+      ),
+      enableSorting: false,
+    },
+    {
+      id: "updated_at",
+      header: "Updated At",
+      accessorKey: "updated_at",
+      cell: (props: any) => (
+        <ColumnText isDateFormat value={props.getValue()} />
+      ),
+    },
+    {
+      id: "created_at",
+      header: "Created At",
+      accessorKey: "created_at",
+      cell: (props: any) => (
+        <ColumnText isDateFormat value={props.getValue()} />
+      ),
+    },
+    {
+      id: "provider",
       header: "Payment Method",
-      accessorKey: "payment_method",
+      accessorKey: "provider",
       cell: (props: any) => (
         <div className="flex gap-2.5">
           {props.getValue() === "2" ? <BitcoinIcon /> : <CloseFilterIcon />}
@@ -189,25 +279,6 @@ const TransactionsTable: React.FC<TransactionsTableProps> = ({
             value={`${paymentMethods[props.getValue()] ?? "Not Paid Yet"}`}
           />
         </div>
-      ),
-      enableSorting: false,
-    },
-    {
-      id: "date",
-      header: "Date",
-      accessorKey: "created",
-      cell: (props: any) => (
-        <div className="flex gap-2.5">
-          <ColumnText isDateFormat value={props.getValue()} />
-        </div>
-      ),
-    },
-    {
-      id: "status",
-      header: "Status",
-      accessorKey: "status",
-      cell: (props: any) => (
-        <ColumnText isStatusText value={props.getValue()} />
       ),
       enableSorting: false,
     },

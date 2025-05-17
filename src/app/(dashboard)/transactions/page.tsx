@@ -1,6 +1,4 @@
-import TransactionsTable from "@/modules/Transactions/TransactionsTable";
-import { getOrders } from "@/services/SSRApi";
-import React from "react";
+import TransactionsPanel from "@/modules/Transactions/TransactionsPanel";
 
 export const metadata = {
   title: "Deposits | FastProxy.gg Admin",
@@ -13,15 +11,7 @@ const choiceMap: Record<string, number> = {
 };
 
 async function Transactions({ searchParams }: { searchParams: any }) {
-  return (
-    <div className="bg-black h-full">
-      <TransactionsTable
-        pagination={{ count: 0 }}
-        data={[]}
-        status={searchParams?.status}
-      />
-    </div>
-  );
+  return <TransactionsPanel searchParams={searchParams} />;
 }
 
 export default Transactions;

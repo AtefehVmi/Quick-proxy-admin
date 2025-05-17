@@ -24,6 +24,7 @@ function Orders() {
     ...(status && { status: `eq.${status}` }),
     ...(ordering && { order: ordering }),
     ...(search && { search: `ilike.*${search}*` }),
+    type: "eq.proxy",
   };
 
   const { data: ordersData, isLoading } = useQuery({
@@ -34,7 +35,7 @@ function Orders() {
   console.log(ordersData);
 
   const pagination = {
-    count: ordersData?.count,
+    count: ordersData?.length,
   };
 
   return (
