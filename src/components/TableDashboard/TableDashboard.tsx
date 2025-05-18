@@ -39,6 +39,7 @@ const TableDashboard: React.FC<TableDashboardProps> = ({
       }`}
     >
       <div className="">
+        {title && <p className="text-grey-600 py-6 px-5">{title}</p>}
         {isLoading ? (
           <table className="w-full mt-1">{/* <TableSkeleton /> */}</table>
         ) : (

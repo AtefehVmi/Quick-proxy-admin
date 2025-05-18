@@ -70,13 +70,13 @@ export default function UserDetailsPanel({ userId }: { userId: string }) {
       <div className="col-span-1 lg:col-span-6">
         <UserWallet user={user ?? 0} />
       </div>
-      <div className="col-span-1 lg:col-span-10">
+      {/* <div className="col-span-1 lg:col-span-10">
         <UsageChart usage={undefined} />
-      </div>
+      </div> */}
       <div className="col-span-1 lg:col-span-10">
         <ResidentialInfo user={user ?? 0} />
       </div>
-      <div className="col-span-1 lg:col-span-20">
+      <div className="col-span-1 lg:col-span-10">
         <UserPlansTable
           userEmail={user?.email ?? 0}
           pagination={pagination}

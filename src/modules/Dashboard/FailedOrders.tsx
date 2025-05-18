@@ -32,6 +32,12 @@ const FailedOrders = () => {
   const pagination = {
     count: ordersData?.length,
   };
-  return <OrdersTable data={ordersData ?? []} pagination={pagination} />;
+  return (
+    <OrdersTable
+      title="Failed Orders"
+      data={ordersData ?? []}
+      pagination={pagination}
+    />
+  );
 };
 export default FailedOrders;

@@ -105,7 +105,7 @@ function TotalUsersChart() {
       <Chart
         setWidth={setWidth}
         width={width}
-        title="Total Registers"
+        title="Total Signups"
         yAxisKey="user_count"
         yAxisPostUnit=" users"
         data={chartData}

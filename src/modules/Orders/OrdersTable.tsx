@@ -33,6 +33,7 @@ type Pagination = {
 type OrdersTableProps = {
   data: any[];
   pagination: Pagination;
+  title?: string;
 };
 
 const formatNumber = (number: number | null | undefined) => {
@@ -40,7 +41,11 @@ const formatNumber = (number: number | null | undefined) => {
   return Number(number).toLocaleString();
 };
 
-const OrdersTable: React.FC<OrdersTableProps> = ({ data, pagination }) => {
+const OrdersTable: React.FC<OrdersTableProps> = ({
+  data,
+  pagination,
+  title,
+}) => {
   const [sorting, setSorting] = useParamSorting({
     id: "id",
     quantity: "quantity",
@@ -192,6 +197,7 @@ const OrdersTable: React.FC<OrdersTableProps> = ({ data, pagination }) => {
 
   return (
     <TableDashboard
+      title={title ?? ""}
       data={data}
       columns={columns}
       isLoading={false}

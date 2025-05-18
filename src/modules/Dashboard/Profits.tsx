@@ -1,13 +1,12 @@
 import React from "react";
 
 const colors: { [key: string]: string } = {
-  "Residential Proxies": "#003367",
-  "Residential Proxies (Legacy)": "#003367",
-  "Static Residential": "#0274E7",
-  "Static Datacenter": "#2FB4FF",
-  "LTE Mobile": "#75CDFF",
-  "Rotating Datacenter": "#AFE2FF",
-  "Rotating Mobile": "#AFE2FF",
+  Residential: "#026564",
+  "Static Residential": "#029895",
+  "Static Datacenter": "#03CAC7",
+  "LTE Mobile": "#68FEFB",
+  "Rotating Datacenter": "#04FDF9",
+  "Rotating Mobile": "#36FDFA",
 };
 
 interface ProfitsProps {
@@ -15,7 +14,6 @@ interface ProfitsProps {
 }
 
 const Profits: React.FC<ProfitsProps> = ({ profits }) => {
-  // Always fallback to an empty array
   const safeProfits = Array.isArray(profits) ? profits : [];
 
   const totals = safeProfits.reduce(
@@ -27,7 +25,6 @@ const Profits: React.FC<ProfitsProps> = ({ profits }) => {
     { sales: 0, profit: 0 }
   );
 
-  // Clone and sort (avoid mutating original profits)
   const orderedProfits = [...safeProfits].sort((a, b) => b.sales - a.sales);
 
   const calcPercent = (first: number, second: number): string => {
@@ -37,7 +34,7 @@ const Profits: React.FC<ProfitsProps> = ({ profits }) => {
   return (
     <div className="w-full h-full bg-black-2 grow">
       <div className="border-b border-black-border flex items-center justify-between py-6 px-4">
-        <h2 className="text-grey-600 font-medium">Profit Breakdown</h2>
+        <h2 className="text-grey-600 font-medium">Payments</h2>
       </div>
       <div className="p-5">
         <div className="flex w-full gap-0.5">
