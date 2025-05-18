@@ -6,10 +6,10 @@ export function middleware(request: any) {
   const pathname = request.nextUrl.pathname;
   if (
     !session &&
-    !pathname.startsWith("/login") &&
+    !pathname.startsWith("/sign-in") &&
     !pathname.startsWith("/sign-up")
   ) {
-    return Response.redirect(new URL("/login", request.url));
+    return Response.redirect(new URL("/sign-in", request.url));
   }
 }
 
