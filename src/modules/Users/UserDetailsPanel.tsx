@@ -10,6 +10,7 @@ import UserAnalytics from "./UserAnalytics";
 import UserPlansTable from "./UserPlansTable";
 import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
+import { useSearchParams } from "next/navigation";
 
 const choiceMap = {
   pending: 0,
@@ -19,13 +20,16 @@ const choiceMap = {
 
 type ChoiceMapKey = keyof typeof choiceMap;
 
-export default function UserDetailsPanel({
-  searchParams,
-  userId,
-}: {
-  userId: string;
-  searchParams: { [key: string]: string | string[] | undefined };
-}) {
+export default function UserDetailsPanel({ userId }: { userId: string }) {
+  const searchParams = useSearchParams();
+
+  const product = searchParams.get("product") ?? "";
+  const status = searchParams.get("status") ?? "";
+  const ordering = searchParams.get("ordering") ?? "";
+  const search = searchParams.get("search") ?? "";
+  const page = Number(searchParams.get("page") ?? "1");
+  const pageSize = Number(searchParams.get("pageSize") ?? "10");
+
   const {
     data: user,
     isLoading,
@@ -38,6 +42,12 @@ export default function UserDetailsPanel({
   const queryParams = {
     user_id: `eq.${userId}`,
     select: "*",
+    limit: pageSize,
+    offset: (page - 1) * pageSize,
+    ...(product && { name: `eq.${product}` }),
+    ...(status && { status: `eq.${status}` }),
+    ...(ordering && { order: ordering }),
+    ...(search && { search: `ilike.*${search}*` }),
   };
 
   const { data: userOrders } = useQuery({
@@ -45,57 +55,32 @@ export default function UserDetailsPanel({
     queryFn: () => getOrders(queryParams),
   });
 
-  console.log(userOrders);
-  //   if (user?.error && user?.status === 404) {
-  //     redirect("/users");
-  //   }
+  const pagination = {
+    count: userOrders?.length,
+  };
 
-  // const [usage, userOrders] = await Promise.all([
-  //   getUserUsage(user.id, { params: { span: searchParams?.span as string } }),
-  //   getOrders({
-  //     params: {
-  //       user: userId,
-  //       all: true,
-  //       page: searchParams?.page as string,
-  //       page_size: searchParams?.pageSize as string,
-  //       ordering: (searchParams?.ordering as string) ?? "",
-  //       name: (searchParams?.product as string) ?? "",
-  //       status: searchParams?.status
-  //         ? choiceMap[searchParams.status as ChoiceMapKey]
-  //         : "",
-  //       search: (searchParams?.search as string) ?? "",
-  //     },
-  //   }),
-  // ]);
   if (isLoading) return "Loading...";
   if (isError || !user)
     return <p className="text-red-500">User not found or error:</p>;
   return (
     <div className="grid px-2.5 md:px-5 py-5 grid-cols-1 lg:grid-cols-20 gap-4">
-      <div className="col-span-1 lg:col-span-11">
+      <div className="col-span-1 lg:col-span-14">
         <UserDetails user={user ?? 0} />
       </div>
-      <div className="col-span-1 lg:col-span-5">
-        <UserNote user={user ?? 0} />
-      </div>
-      <div className="col-span-1 lg:col-span-4">
+      <div className="col-span-1 lg:col-span-6">
         <UserWallet user={user ?? 0} />
       </div>
-      <div className="col-span-1 lg:col-span-8">
+      <div className="col-span-1 lg:col-span-10">
         <UsageChart usage={undefined} />
       </div>
-      <div className="col-span-1 lg:col-span-8">
+      <div className="col-span-1 lg:col-span-10">
         <ResidentialInfo user={user ?? 0} />
       </div>
-      <div className="col-span-1 lg:col-span-4 row-span-2">
-        <UserAnalytics user={user ?? 0} />
-      </div>
-      <div className="col-span-1 lg:col-span-16">
+      <div className="col-span-1 lg:col-span-20">
         <UserPlansTable
           userEmail={user?.email ?? 0}
-          // pagination={{ count: userOrders?.count }}
-          data={user ?? []}
-          pagination={0}
+          pagination={pagination}
+          data={userOrders ?? []}
         />
       </div>
     </div>

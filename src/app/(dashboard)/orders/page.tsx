@@ -27,7 +27,7 @@ function Orders() {
     type: "eq.proxy",
   };
 
-  const { data: ordersData, isLoading } = useQuery({
+  const { data: ordersData } = useQuery({
     queryKey: [...QUERY_KEYS.ORDERS, queryParams],
     queryFn: () => getOrders(queryParams),
   });

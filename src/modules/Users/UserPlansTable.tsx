@@ -37,6 +37,7 @@ function UserPlansTable({ pagination, data, userEmail }: UserPlansTableProps) {
   const [selectedFilter, setSelectedFilter] = useState<Option | null>(null);
   const router = useRouter();
   const searchParams = useSearchParams();
+  console.log(data);
 
   const hasPlan = (name: string): boolean => {
     return [
@@ -88,9 +89,9 @@ function UserPlansTable({ pagination, data, userEmail }: UserPlansTableProps) {
       ),
     },
     {
-      id: "product_name",
+      id: "product_id",
       header: "Product",
-      accessorKey: "product_name",
+      accessorKey: "product_id",
       cell: (props: any) => (
         <ColumnText
           value={
@@ -110,32 +111,58 @@ function UserPlansTable({ pagination, data, userEmail }: UserPlansTableProps) {
       ),
     },
     {
-      id: "ref_id",
-      header: "Ref ID",
-      accessorKey: "reference_id",
+      id: "plan_id",
+      header: "Plan ID",
+      accessorKey: "plan_id",
       cell: (props: any) => <ColumnText value={props.getValue()} />,
     },
     {
       id: "quantity",
-      header: "Amount",
+      header: "Quantity",
       accessorKey: "quantity",
       cell: (props: any) => <ColumnText value={`${props.getValue()}`} />,
     },
     {
-      id: "total_amount",
+      id: "provider",
+      header: "Provider",
+      accessorKey: "provider",
+      cell: (props: any) => <ColumnText value={props.getValue()} />,
+    },
+    {
+      id: "type",
+      header: "Type",
+      accessorKey: "type",
+      cell: (props: any) => <ColumnText value={props.getValue()} />,
+    },
+    {
+      id: "price",
       header: "Price($)",
-      accessorKey: "total_amount",
+      accessorKey: "price",
       cell: (props: any) => (
         <ColumnText value={`$${+parseFloat(props.getValue()).toFixed(2)}`} />
       ),
     },
     {
-      id: "coupon",
-      header: "Coupon",
-      accessorKey: "coupon_code",
+      id: "final_price",
+      header: "Final Price($)",
+      accessorKey: "final_price",
+      cell: (props: any) => (
+        <ColumnText value={`$${+parseFloat(props.getValue()).toFixed(2)}`} />
+      ),
+    },
+    {
+      id: "coupon_id",
+      header: "Coupon ID",
+      accessorKey: "coupon_id",
       cell: (props: any) =>
         props.getValue() ?? <BooleanCell isAdmin={props.getValue()} />,
       enableSorting: false,
+    },
+    {
+      id: "location_id",
+      header: "Location ID",
+      accessorKey: "location_id",
+      cell: (props: any) => <ColumnText value={props.getValue()} />,
     },
     {
       id: "status",
@@ -146,17 +173,23 @@ function UserPlansTable({ pagination, data, userEmail }: UserPlansTableProps) {
       ),
     },
     {
-      id: "created",
-      header: "Created",
-      accessorKey: "created",
+      id: "status_reason",
+      header: "Status Reason",
+      accessorKey: "status_reason",
+      cell: (props: any) => <ColumnText value={props.getValue()} />,
+    },
+    {
+      id: "created_at",
+      header: "Created At",
+      accessorKey: "created_at",
       cell: (props: any) => (
         <ColumnText isDateFormat value={props.getValue()} />
       ),
     },
     {
-      id: "updated",
-      header: "Updated",
-      accessorKey: "updated",
+      id: "updated_at",
+      header: "Updated At",
+      accessorKey: "updated_at",
       cell: (props: any) => (
         <ColumnText isDateFormat value={props.getValue()} />
       ),
