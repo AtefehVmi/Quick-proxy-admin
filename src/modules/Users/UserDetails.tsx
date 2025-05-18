@@ -125,18 +125,6 @@ const UserDetails: React.FC<UserDetailsProps> = ({ user }) => {
             <p className="text-sm font-medium text-grey-700">
               ID: <span className="text-white"> {userDetails?.user_id}</span>
             </p>
-            <p className="text-sm font-medium text-grey-700">
-              Survey:{" "}
-              <span className="text-white">
-                {userDetails?.analytics?.referred_survey ?? "-"}
-              </span>
-            </p>
-            <p className="text-sm font-medium text-grey-700">
-              CPC referrer:{" "}
-              <span className="text-white">
-                {userDetails?.analytics?.cpc_referrer ?? "-"}
-              </span>
-            </p>
           </div>
         </div>
         <div className="flex items-center gap-10">

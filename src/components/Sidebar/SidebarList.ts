@@ -16,13 +16,6 @@ const generalItems = [
     category: "general",
   },
   {
-    text: "Traffics",
-    key: "traffics",
-    href: "/traffics",
-    icon: Traffics,
-    category: "general",
-  },
-  {
     text: "Users",
     key: "users",
     href: "/users",

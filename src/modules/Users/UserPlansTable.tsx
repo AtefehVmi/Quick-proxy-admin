@@ -46,22 +46,6 @@ function UserPlansTable({ pagination, data, userEmail }: UserPlansTableProps) {
     ].includes(name);
   };
 
-  const handleFilterSelect = (option: Option): void => {
-    setSelectedFilter(option);
-    const params = new URLSearchParams(searchParams);
-    params.set("product", option.value.toString());
-    if (params.has("page")) params.delete("page");
-    router.push(`?${params.toString()}`);
-  };
-
-  const handleRemoveFilter = (): void => {
-    setSelectedFilter(null);
-    const params = new URLSearchParams(searchParams);
-    if (params.has("product")) params.delete("product");
-    if (params.has("page")) params.delete("page");
-    router.push(`?${params.toString()}`);
-  };
-
   const getIcon = (method: string) => {
     return method === "2" ? <BitcoinIcon /> : <CreditCardIcon />;
   };
@@ -200,6 +184,7 @@ function UserPlansTable({ pagination, data, userEmail }: UserPlansTableProps) {
       <p className="p-5 text-grey-600">Transactions</p>{" "}
       {data?.length ? (
         <TableDashboard
+          tableHeight="h-[300px]"
           data={data}
           columns={columns}
           isLoading={false}

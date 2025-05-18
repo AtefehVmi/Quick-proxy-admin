@@ -46,7 +46,7 @@ function Table({
   return (
     <div
       style={{ height: tableHeight }}
-      className={`flex flex-col gap-4 overflow-y-auto max-w-full h-full ${style.scrollbar}`}
+      className={`flex flex-col gap-4 overflow-y-auto max-w-full ${tableHeight} ${style.scrollbar}`}
     >
       <div>
         <table

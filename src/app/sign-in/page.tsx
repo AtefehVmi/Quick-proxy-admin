@@ -15,21 +15,35 @@ import { useRouter } from "next/navigation";
 const SignInPage = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const router = useRouter();
 
   const handleLogin = async () => {
+    setLoading(true);
     const { data, error } = await supabase.auth.signInWithPassword({
       email: email,
       password: password,
     });
+    setLoading(false);
 
     if (error) {
-      toast.error(`Login error: ${error.message}`);
-    } else {
-      toast.success("Logged in!");
-      router.replace("/");
+      if (error.message.toLowerCase().includes("email not confirmed")) {
+        toast.info("Please verify your email before signing in.");
+        router.replace("/activate/check-email");
+      } else {
+        toast.error(`Login error: ${error.message}`);
+      }
+      return;
     }
+
+    const user = data.user;
+    toast.success("Logged in!");
+    const accessToken = data.session?.access_token;
+    if (accessToken) {
+      localStorage.setItem("accessToken", accessToken);
+    }
+    router.replace("/");
   };
 
   return (

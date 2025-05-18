@@ -12,12 +12,15 @@ import { getUserDetails } from "@/services/customApi";
 const ResidentialInfo = ({ user }: { user: any }) => {
   console.log(user);
   const { data: userDetails } = useQuery({
-    queryKey: [QUERY_KEYS.USER_DETAILS, user[0]?.user_id],
-    queryFn: () => getUserDetails(user[0]?.user_id),
-    enabled: !!user[0]?.user_id,
+    queryKey: [QUERY_KEYS.USER_DETAILS, user[0]?.subuser],
+    queryFn: () => getUserDetails(user[0]?.subuser),
+    enabled: !!user[0]?.subuser,
   });
-
-  console.log(userDetails);
+  const username = userDetails?.username;
+  const password = userDetails?.password;
+  const availTraffic = userDetails?.availableTraffic;
+  const usedTraffic = userDetails?.usedTraffic;
+  const id = userDetails?.id;
 
   return (
     <div className="w-full h-full rounded-10 bg-black-2 grow flex flex-col pb-7">
@@ -30,10 +33,8 @@ const ResidentialInfo = ({ user }: { user: any }) => {
             <Image src={AvailGBImage} alt="" />
             <div className="flex items-center gap-2">
               <p className="text-primary-400 font-bold text-2xl my-1.5">
-                {user?.residential_usage?.availableTraffic
-                  ? +parseFloat(
-                      user?.residential_usage?.availableTraffic.toString()
-                    ).toFixed(2)
+                {availTraffic
+                  ? +parseFloat(availTraffic.toString()).toFixed(2)
                   : 0}{" "}
                 GB
               </p>
@@ -45,11 +46,7 @@ const ResidentialInfo = ({ user }: { user: any }) => {
           <div>
             <Image src={SubuserImage} alt="" />
             <p className="text-primary-400 font-bold text-2xl my-1.5">
-              {user?.residential_usage?.usedTraffic
-                ? +parseFloat(
-                    user?.residential_usage?.usedTraffic.toString()
-                  ).toFixed(2)
-                : 0}{" "}
+              {usedTraffic ? +parseFloat(usedTraffic.toString()).toFixed(2) : 0}{" "}
               GB
             </p>
             <p className="text-sm text-grey-600">Used Traffic</p>
@@ -58,7 +55,7 @@ const ResidentialInfo = ({ user }: { user: any }) => {
           <div className="pr-6">
             <Image src={IDIcon} alt="" />
             <p className="text-primary-400 font-bold text-2xl my-1.5">
-              {user?.residentials?.[0]?.subuser_id ?? "-"}
+              {id ?? "-"}
             </p>
             <p className="text-sm text-grey-600">Subuser ID</p>
           </div>
@@ -67,15 +64,11 @@ const ResidentialInfo = ({ user }: { user: any }) => {
       <div className="flex flex-col lg:flex-row justify-between px-4 w-full gap-5 *:p-3 *:gap-1">
         <div className="grow flex justify-between text-sm bg-black-3">
           <p className="text-grey-600">Username:</p>
-          <p className="font-semibold text-white">
-            {user?.residentials?.[0]?.username}
-          </p>
+          <p className="font-semibold text-white">{username}</p>
         </div>
         <div className="grow flex justify-between text-sm bg-black-3">
           <p className="text-grey-600">Password:</p>
-          <p className="font-semibold text-white">
-            {user?.residentials?.[0]?.password}
-          </p>
+          <p className="font-semibold text-white">{password}</p>
         </div>
         <EditResidentialModal user={user} />
       </div>
