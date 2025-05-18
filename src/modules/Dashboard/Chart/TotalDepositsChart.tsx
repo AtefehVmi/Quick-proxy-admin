@@ -1,13 +1,6 @@
 "use client";
 import React, { useEffect, useState, useRef, useMemo } from "react";
-import {
-  CartesianGrid,
-  XAxis,
-  YAxis,
-  Tooltip,
-  AreaChart,
-  Area,
-} from "recharts";
+import { CartesianGrid, XAxis, YAxis, Tooltip, BarChart, Bar } from "recharts";
 import Chart from "./ChartTemplate";
 import { getDeposits } from "@/services/Api";
 import { useSearchParams } from "next/navigation";
@@ -35,10 +28,32 @@ type ChartData = {
   total_quantity: number;
 };
 
+const CustomTooltip = ({
+  active,
+  payload,
+  label,
+}: {
+  active?: boolean;
+  payload?: any;
+  label?: string;
+}) => {
+  if (active && payload && payload.length) {
+    return (
+      <div className="bg-black-border px-4 py-2 shadow-lg text-sm">
+        <p className="font-semibold text-gray-100">{label}</p>
+        <p className="text-primary-400">
+          {payload[0].value} <span className="text-gray-100">Deposits</span>
+        </p>
+      </div>
+    );
+  }
+
+  return null;
+};
+
 const TotalDepositsChart = () => {
   const [width, setWidth] = useState<number>(0);
   const containerRef = useRef<HTMLDivElement | null>(null);
-
   const searchParams = useSearchParams();
   const span = searchParams.get("span") || "month";
 
@@ -59,7 +74,7 @@ const TotalDepositsChart = () => {
   }, []);
 
   const chartData: ChartData[] = useMemo(() => {
-    let raw = depositsData?.data?.reverse() ?? [];
+    let raw = depositsData?.reverse() ?? [];
 
     let mapped = raw.map(
       (v: { change_date: string; total_change: number }) => ({
@@ -72,25 +87,21 @@ const TotalDepositsChart = () => {
     if (span === "year" || span === "past_year") {
       mapped = mapped.map((v: any) => {
         const monthIndex = new Date(v.date).getMonth();
-        return {
-          ...v,
-          date: months[monthIndex],
-        };
+        return { ...v, date: months[monthIndex] };
       });
     } else if (span === "past_day") {
       mapped = mapped.map((v: any) => {
         const hour = new Date(v.date).getHours();
         return {
           ...v,
-          date: hour > 12 ? `${hour - 12} PM` : `${hour} AM`,
+          date:
+            hour === 0 ? "12 AM" : hour > 12 ? `${hour - 12} PM` : `${hour} AM`,
         };
       });
     }
 
     return mapped;
   }, [depositsData, span]);
-
-  const change = depositsData?.change;
 
   return (
     <div ref={containerRef} className="w-full h-full">
@@ -105,7 +116,7 @@ const TotalDepositsChart = () => {
         prevColor={"#00000"}
         currentColor={"#00000"}
       >
-        <AreaChart
+        <BarChart
           width={width}
           height={480}
           data={chartData}
@@ -121,21 +132,22 @@ const TotalDepositsChart = () => {
             tickLine={true}
           />
           <Tooltip
+            content={<CustomTooltip />}
             formatter={(value, name) => {
               if (name === "total_purchases") {
-                return [`${value}`, "Deposits($)"];
+                return [`$${value}`, "Deposits"];
               }
               return [`${value}`, "Deposit Count"];
             }}
           />
-          <Area
+          <Bar
             yAxisId="left"
-            type="monotone"
             dataKey="total_purchases"
-            stroke="#029895"
-            fill="none"
+            fill="#04FDF9"
+            barSize={40}
+            radius={[8, 8, 0, 0]}
           />
-        </AreaChart>
+        </BarChart>
       </Chart>
     </div>
   );
