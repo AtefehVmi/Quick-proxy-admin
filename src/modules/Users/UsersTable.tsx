@@ -29,6 +29,7 @@ interface User {
 interface UsersTableProps {
   data: User[];
   pagination: any;
+  isLoading?: boolean;
 }
 
 interface Option {
@@ -46,7 +47,11 @@ const formatNumber = (number: number | null | undefined): string => {
   return Number(number).toLocaleString();
 };
 
-const UsersTable: React.FC<UsersTableProps> = ({ data, pagination }) => {
+const UsersTable: React.FC<UsersTableProps> = ({
+  data,
+  pagination,
+  isLoading,
+}) => {
   const [selectedRowIds, setSelectedRowIds] = useState<string[]>([]);
   const [selectedFilter, setSelectedFilter] = useState<Option | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -255,9 +260,9 @@ const UsersTable: React.FC<UsersTableProps> = ({ data, pagination }) => {
         </div>
       </Modal>
       <TableDashboard
+        isLoading={isLoading}
         data={filteredData}
         columns={columns}
-        isLoading={false}
         sorting={sorting}
         setSorting={setSorting}
         className=""

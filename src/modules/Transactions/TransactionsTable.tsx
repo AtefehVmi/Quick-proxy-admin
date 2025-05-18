@@ -24,6 +24,7 @@ interface TransactionsTableProps {
   pagination: any;
   data: any[];
   status?: string;
+  isLoading?: boolean;
 }
 
 const statusOptions: StatusOption[] = [
@@ -65,6 +66,7 @@ const TransactionsTable: React.FC<TransactionsTableProps> = ({
   pagination,
   data,
   status,
+  isLoading,
 }) => {
   const [selectedStatus, setSelectedStatus] = useState<StatusOption | null>(
     null
@@ -75,8 +77,6 @@ const TransactionsTable: React.FC<TransactionsTableProps> = ({
   const [filterString, setFilter] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(false);
 
-  const router = useRouter();
-  const pathname = usePathname();
   const searchParams = useSearchParams();
 
   const exportOrdersToCSV = () => {
@@ -122,7 +122,6 @@ const TransactionsTable: React.FC<TransactionsTableProps> = ({
     if (params.has("search")) setFilter(params.get("search") || "");
   }, [searchParams.toString()]);
 
-  // Filter logic
   const filteredData = useMemo(() => {
     return data.filter((item) => {
       const matchesStatus =
@@ -167,18 +166,6 @@ const TransactionsTable: React.FC<TransactionsTableProps> = ({
       header: "Provider",
       accessorKey: "provider",
       cell: (props: any) => <ColumnText value={props.getValue()} />,
-    },
-    {
-      id: "price",
-      header: "Amount",
-      accessorKey: "total_amount",
-      cell: (props: any) => {
-        const amount = parseFloat(props.getValue());
-        const formattedAmount = !isNaN(amount) ? amount.toFixed(2) : "0.00";
-        return (
-          <ColumnText value={`$${formatNumber(parseFloat(formattedAmount))}`} />
-        );
-      },
     },
     {
       id: "quantity",
@@ -346,7 +333,7 @@ const TransactionsTable: React.FC<TransactionsTableProps> = ({
         data={filteredData}
         options={pagination}
         columns={columns}
-        isLoading={false}
+        isLoading={isLoading}
       />
     </div>
   );

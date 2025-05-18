@@ -33,6 +33,7 @@ type FilterOrdersProps = {
   orders: any[];
   pagination: { count: number };
   initialParams: InitialParams;
+  isLoading?: boolean;
 };
 
 const filterOptions: FilterOption[] = [
@@ -56,6 +57,7 @@ const FilterOrders: React.FC<FilterOrdersProps> = ({
   orders,
   pagination,
   initialParams,
+  isLoading,
 }) => {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -203,7 +205,11 @@ const FilterOrders: React.FC<FilterOrdersProps> = ({
           </Button>
         </div>
       </div>
-      <OrdersTable data={filteredOrders} pagination={pagination} />
+      <OrdersTable
+        isLoading={isLoading}
+        data={filteredOrders}
+        pagination={pagination}
+      />
     </div>
   );
 };

@@ -27,7 +27,7 @@ function Orders() {
     type: "eq.proxy",
   };
 
-  const { data: ordersData } = useQuery({
+  const { data: ordersData, isLoading } = useQuery({
     queryKey: [...QUERY_KEYS.ORDERS, queryParams],
     queryFn: () => getOrders(queryParams),
   });
@@ -41,6 +41,7 @@ function Orders() {
   return (
     <div className="bg-black h-full">
       <FilterOrders
+        isLoading={isLoading}
         pagination={pagination}
         orders={ordersData ?? []}
         initialParams={{

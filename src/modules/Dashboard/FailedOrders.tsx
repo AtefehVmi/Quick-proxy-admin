@@ -34,6 +34,7 @@ const FailedOrders = () => {
   };
   return (
     <OrdersTable
+      isLoading={isLoading}
       title="Failed Orders"
       data={ordersData ?? []}
       pagination={pagination}

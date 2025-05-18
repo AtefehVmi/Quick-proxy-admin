@@ -21,11 +21,16 @@ type CouponsContainerProps = {
     results: any[];
   };
   pagination: Pagination;
+  isLoading?: boolean;
 };
 
 const columnHelper = createColumnHelper<any>();
 
-function CouponsContainer({ coupons, pagination }: CouponsContainerProps) {
+function CouponsContainer({
+  coupons,
+  pagination,
+  isLoading,
+}: CouponsContainerProps) {
   const [selectedCoupon, setSelectedCoupon] = useState<any | undefined>(
     undefined
   );
@@ -152,6 +157,7 @@ function CouponsContainer({ coupons, pagination }: CouponsContainerProps) {
         initialData={selectedCoupon}
       />
       <TableDashboard
+        isLoading={isLoading}
         data={coupons?.results ?? []}
         columns={couponsColumnDef}
         sorting={sorting}

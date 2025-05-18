@@ -1,5 +1,7 @@
 import React from "react";
 import { Table, Pagination } from "..";
+import Loader from "../Loader";
+import TableSkeleton from "../TableSkeleton";
 
 interface TableDashboardProps {
   data: any[];
@@ -41,7 +43,9 @@ const TableDashboard: React.FC<TableDashboardProps> = ({
       <div className="">
         {title && <p className="text-grey-600 py-6 px-5">{title}</p>}
         {isLoading ? (
-          <table className="w-full mt-1">{/* <TableSkeleton /> */}</table>
+          <table className="w-full mt-1">
+            <TableSkeleton />
+          </table>
         ) : (
           <Table
             data={data}

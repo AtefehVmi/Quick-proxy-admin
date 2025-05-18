@@ -26,20 +26,22 @@ function Coupons() {
     ...(search && { search: `ilike.*${search}*` }),
   };
 
-  const { data: coupons } = useQuery({
+  const { data: coupons, isLoading } = useQuery({
     queryKey: [...QUERY_KEYS.COUPONS, queryParams],
     queryFn: () => getCoupons(queryParams),
   });
 
   const pagination = {
-    count: coupons?.count,
+    count: coupons?.length,
   };
-
-  console.log(coupons);
 
   return (
     <div>
-      <CouponsContainer coupons={coupons ?? []} pagination={pagination} />
+      <CouponsContainer
+        isLoading={isLoading}
+        coupons={coupons ?? []}
+        pagination={pagination}
+      />
     </div>
   );
 }

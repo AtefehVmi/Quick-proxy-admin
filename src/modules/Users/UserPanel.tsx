@@ -10,7 +10,7 @@ const UserPanel = () => {
     count: 0,
   };
 
-  const { data: users } = useQuery({
+  const { data: users, isLoading } = useQuery({
     queryKey: QUERY_KEYS.GET_USERS,
     queryFn: () => getAccounts(),
   });
@@ -18,7 +18,11 @@ const UserPanel = () => {
 
   return (
     <div className="bg-black">
-      <UsersTable data={users ?? []} pagination={pagination} />
+      <UsersTable
+        isLoading={isLoading}
+        data={users ?? []}
+        pagination={pagination}
+      />
     </div>
   );
 };

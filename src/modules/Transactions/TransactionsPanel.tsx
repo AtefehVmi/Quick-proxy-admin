@@ -29,7 +29,7 @@ const TransactionsPanel = () => {
     type: "eq.balance",
   };
 
-  const { data: transactions } = useQuery({
+  const { data: transactions, isLoading } = useQuery({
     queryKey: [...QUERY_KEYS.TRANSACTIONS, queryParams],
     queryFn: () => getOrders(queryParams),
   });
@@ -41,6 +41,7 @@ const TransactionsPanel = () => {
   return (
     <div className="bg-black h-full">
       <TransactionsTable
+        isLoading={isLoading}
         status={rawStatus}
         pagination={pagination}
         data={transactions ?? []}
