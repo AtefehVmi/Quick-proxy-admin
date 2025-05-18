@@ -9,4 +9,5 @@ export const QUERY_KEYS = {
   TRANSACTIONS: ["transactions"],
   PRODUCTS: ["products"],
   USER_DETAILS: ["user_details"],
+  TOTAL_USERS: ["total_users"],
 };

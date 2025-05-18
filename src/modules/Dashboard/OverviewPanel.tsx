@@ -3,62 +3,68 @@
 import TotalIncomIcon from "public/images/wallet-income.png";
 import TotalSalesIcon from "public/images/money-income.png";
 import TotalUsersIcon from "public/images/users.png";
-import ResidentialSoldIcon from "public/images/wallet.png";
+import UserIcon from "public/images/user.png";
 import OverviewCard from "./OverviewCard";
 import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
-import { getDeposits, getSignUps, getSold } from "@/services/Api";
+import {
+  getDeposits,
+  getSignUps,
+  getSold,
+  getTotalUsers,
+} from "@/services/Api";
 
 const OverviewPanel = () => {
-  const { data: signups } = useQuery({
-    queryKey: QUERY_KEYS.SIGN_UPS,
-    queryFn: () => getSignUps(),
-  });
-  const totalRegisters = signups?.reduce(
-    (sum: any, item: any) => sum + item.total_change,
-    0
-  );
-
-  const { data: sold } = useQuery({
-    queryKey: QUERY_KEYS.SOLD,
-    queryFn: () => getSold(),
+  const { data: totalUsers } = useQuery({
+    queryKey: QUERY_KEYS.TOTAL_USERS,
+    queryFn: () => getTotalUsers(),
   });
 
-  const allTimeSales = sold?.reduce(
-    (sum: any, item: any) => sum + item.total_change,
-    0
-  );
+  console.log(totalUsers);
+  const totalUsersCount =
+    totalUsers?.find(
+      (item: { metric_name: string; value: number }) =>
+        item.metric_name === "total_users"
+    )?.value ?? 0;
 
-  const { data: deposits } = useQuery({
-    queryKey: QUERY_KEYS.DEPOSITS,
-    queryFn: () => getDeposits(),
-  });
+  const totalRegisters =
+    totalUsers?.find(
+      (item: { metric_name: string; value: number }) =>
+        item.metric_name === "total_signups_today"
+    )?.value ?? 0;
 
-  const todaysIncome = deposits?.reduce(
-    (sum: any, item: any) => sum + item.total_change,
-    0
-  );
+  const allTimeSales =
+    totalUsers?.find(
+      (item: { metric_name: string; value: number }) =>
+        item.metric_name === "total_sold_today"
+    )?.value ?? 0;
+
+  const todaysIncome =
+    totalUsers?.find(
+      (item: { metric_name: string; value: number }) =>
+        item.metric_name === "total_deposits_today"
+    )?.value ?? 0;
 
   const overviews = [
     {
-      title: "Total Registers",
+      title: "Total Signups Today",
       icon: TotalUsersIcon,
       amount: `${totalRegisters ?? 0}`,
     },
     {
-      title: "Today's income",
+      title: "Total Deposits Today",
       icon: TotalIncomIcon,
       amount: `$${todaysIncome ?? 0}`,
     },
     {
-      title: "All Time Sales",
+      title: "Total Sold Today",
       icon: TotalSalesIcon,
       amount: `$${allTimeSales ?? 0}`,
     },
     {
-      title: "Residential Sold",
-      icon: ResidentialSoldIcon,
-      amount: `${0} GB`,
+      title: "Total Users",
+      icon: UserIcon,
+      amount: `${totalUsersCount ?? 0}`,
     },
   ];
 

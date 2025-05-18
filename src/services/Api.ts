@@ -106,6 +106,10 @@ export async function getDeposits(): Promise<any> {
   return await instance.get("analytics_deposits");
 }
 
+export async function getTotalUsers(): Promise<any> {
+  return await instance.get("metrics");
+}
+
 // Account
 export async function getAccount(id: string): Promise<any> {
   return await instance.get(`accounts?user_id=eq.${id}`);
