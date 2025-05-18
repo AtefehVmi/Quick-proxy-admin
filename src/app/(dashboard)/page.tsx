@@ -1,10 +1,7 @@
 import ProductSalesChart from "@/modules/Dashboard/Chart/ProductSalesChart";
 import TotalUsersChart from "@/modules/Dashboard/Chart/TotalUsersChart";
-import { getProfitsBreakdown } from "@/services/SSRApi";
 import TotalDepositsChart from "@/modules/Dashboard/Chart/TotalDepositsChart";
-import Profits from "@/modules/Dashboard/Profits";
 import OverviewPanel from "@/modules/Dashboard/OverviewPanel";
-import FailedOrders from "@/modules/Dashboard/FailedOrders";
 
 // export const metadata = {
 //   title: "Dashboard | FastProxy.gg Admin",
@@ -15,10 +12,6 @@ type HomeProps = {
 };
 
 export default async function Home({ searchParams }: HomeProps) {
-  const profits = await getProfitsBreakdown({
-    params: { span: searchParams?.span },
-  });
-
   return (
     <main className="w-full px-2.5 md:px-5 flex-col gap-3 2xl:gap-5 my-5">
       <div className="grid grid-cols-12 gap-3 2xl:gap-5">

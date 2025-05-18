@@ -1,4 +1,4 @@
-export function middleware(request) {
+export function middleware(request: any) {
   if (process.env.NODE_ENV === "development") {
     return;
   }
