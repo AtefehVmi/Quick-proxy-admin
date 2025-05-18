@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import TopUpButton from "./TopUpButton";
 
 type User = {
-  user_id: string | number;
+  subuser: string | number;
   balance?: number | string | null;
 };
 
@@ -45,7 +45,7 @@ const UserWallet: React.FC<UserWalletProps> = ({ user }) => {
           </p>{" "}
         </div>
         <TopUpButton
-          id={userDetails.user_id}
+          id={userDetails.subuser}
           onTopUpSuccess={handleTopUpSuccess}
         />
       </div>

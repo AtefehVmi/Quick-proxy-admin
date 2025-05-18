@@ -41,13 +41,13 @@ function ProxyCard({ proxy }: ProxyCardProps) {
             </h3>
           </div>
         </div>
-        <div className="flex flex-wrap md:flex-nowrap justify-center lg:justify-start items-center gap-4 md:gap-0 w-full md:w-auto">
+        <div className="flex flex-wrap md:flex-wrap justify-center lg:justify-start items-center gap-4 md:gap-0 w-full md:w-auto">
           {proxy.plans.map((plan: any) => (
             <div
               className="px-5 lg:border-r border-black last:border-0"
               key={plan.id}
             >
-              <div className="min-w-[210px] w-full">
+              <div className="min-w-[160px] w-full">
                 <div className="flex justify-between">
                   {plan.name}
                   <ToggleButton

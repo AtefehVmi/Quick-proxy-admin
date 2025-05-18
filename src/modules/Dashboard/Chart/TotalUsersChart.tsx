@@ -9,6 +9,8 @@ import {
   CartesianGrid,
   Tooltip,
   Legend,
+  LineChart,
+  Line,
 } from "recharts";
 import Chart from "./ChartTemplate";
 import { getSignUps } from "@/services/Api";
@@ -112,7 +114,7 @@ function TotalUsersChart() {
         prevColor="#00000"
         currentColor="#00000"
       >
-        <BarChart
+        <LineChart
           width={width}
           height={480}
           data={chartData}
@@ -131,8 +133,16 @@ function TotalUsersChart() {
             formatter={(value) => [`${value}`, "Registers"]}
           />
           <Legend formatter={() => "Registers"} />
-          <Bar dataKey="user_count" fill="#04FDF9" />
-        </BarChart>
+          <Line
+            type="monotone"
+            strokeWidth={2}
+            dot={{ r: 4 }}
+            activeDot={{ r: 6 }}
+            dataKey="user_count"
+            fill="#36FDFA"
+            stroke="#36FDFA"
+          />
+        </LineChart>
       </Chart>
     </div>
   );

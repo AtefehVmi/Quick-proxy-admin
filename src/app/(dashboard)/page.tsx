@@ -31,16 +31,10 @@ export default async function Home({ searchParams }: HomeProps) {
           </div>
         </div>
         <div className="col-span-12 xl:col-span-6 order-3 xl:order-none overflow-auto">
-          <Profits profits={profits} />
-        </div>
-        <div className="col-span-12 xl:col-span-6 order-3 xl:order-none overflow-auto">
           <TotalDepositsChart />
         </div>
         <div className="col-span-12 xl:col-span-6 order-3 xl:order-none overflow-auto">
           <TotalUsersChart />
-        </div>
-        <div className="col-span-12 xl:col-span-6 order-3 xl:order-none overflow-auto">
-          <FailedOrders />
         </div>
       </div>
     </main>
