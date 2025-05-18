@@ -115,8 +115,8 @@ export async function getAccount(id: string): Promise<any> {
   return await instance.get(`accounts?user_id=eq.${id}`);
 }
 
-export async function getAccounts(): Promise<any> {
-  return await instance.get(`accounts`);
+export async function getAccounts(params?: Record<string, any>): Promise<any> {
+  return await instance.get(`accounts`, { params });
 }
 
 export async function deleteUser(id: any) {
