@@ -47,10 +47,20 @@ const ReferrerAnalyticsView = ({
     queryFn: () => getDeposits(),
   });
 
+  const totalDeposits = deposits?.reduce(
+    (acc: number, cur: { total_change: number }) => acc + cur.total_change,
+    0
+  );
+
   const { data: signups } = useQuery({
     queryKey: QUERY_KEYS.SIGN_UPS,
     queryFn: () => getSignUps(),
   });
+
+  const totalSignups = signups?.reduce(
+    (acc: number, cur: { total_change: number }) => acc + cur.total_change,
+    0
+  );
 
   useEffect(() => {
     setCode("");
@@ -79,12 +89,12 @@ const ReferrerAnalyticsView = ({
     {
       title: "Total Registers",
       icon: TotalUsersIcon,
-      amount: signups?.total_change ?? 0,
+      amount: totalSignups ?? 0,
     },
     {
       title: "Total Deposits",
       icon: TotalIncomIcon,
-      amount: `$${deposits?.total_change ?? 0}`,
+      amount: `$${totalDeposits ?? 0}`,
     },
   ];
 
@@ -93,45 +103,6 @@ const ReferrerAnalyticsView = ({
     value: answer,
     label: answer,
   }));
-
-  const chartPurchaseData = useMemo(() => {
-    if (deposits?.total_change) {
-      if (data.total_change.length === 1) {
-        const temp = [];
-        const lastDate = new Date(data.change_date[0]).getTime();
-        for (let i = 7; i >= 1; --i) {
-          temp.push({
-            date: new Date(
-              lastDate - i * 24 * 60 * 60 * 1000
-            ).toLocaleDateString(),
-            order_count: 0,
-            total_amount: 0,
-          });
-        }
-        temp.push(data.total_change[0]);
-        return temp;
-      } else return [...data.total_change].reverse();
-    } else return [];
-  }, [data?.total_change?.length]);
-
-  const chartSignUpData = useMemo(() => {
-    if (signups?.total_change) {
-      if (data.total_change.length === 1) {
-        const temp = [];
-        const lastDate = new Date(data.change_date[0]).getTime();
-        for (let i = 7; i >= 1; --i) {
-          temp.push({
-            date: new Date(
-              lastDate - i * 24 * 60 * 60 * 1000
-            ).toLocaleDateString(),
-            user_count: 0,
-          });
-        }
-        temp.push(data.total_change[0]);
-        return temp;
-      } else return [...data.total_change].reverse();
-    } else return [];
-  }, [data?.total_change?.length]);
 
   return (
     <div className="w-full px-2.5 md:px-5 flex-col gap-5 my-5">
@@ -180,8 +151,8 @@ const ReferrerAnalyticsView = ({
           ))}
         </div>
         <div className="col-span-12 flex gap-5 xl:flex-row flex-col">
-          <TotalRegisterChart data={chartSignUpData} />
-          <TotalSalesChart data={chartPurchaseData} />
+          <TotalRegisterChart data={signups ?? []} />
+          <TotalSalesChart data={deposits ?? []} />
         </div>
       </div>
     </div>

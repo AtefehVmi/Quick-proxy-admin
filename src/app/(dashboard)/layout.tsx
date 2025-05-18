@@ -14,9 +14,9 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
   return (
     <div id="modal" className="flex bg-backgroundWhite justify-start h-screen">
       <Sidebar isSidebarOpen={isSidebarOpen} toggleSidebar={toggleSidebar} />
-      <div className="flex flex-col grow">
+      <div className="flex flex-col grow max-w-screen overflow-x-hidden">
         <Navbar toggleSidebar={toggleSidebar} isSidebarOpen={isSidebarOpen} />
-        <div className="max-w-[100vw] overflow-x-hidden grow">{children}</div>
+        <div className="grow">{children}</div>
       </div>
     </div>
   );
