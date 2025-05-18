@@ -8,4 +8,5 @@ export const QUERY_KEYS = {
   GET_USERS: ["accounts"],
   TRANSACTIONS: ["transactions"],
   PRODUCTS: ["products"],
+  USER_DETAILS: ["user_details"],
 };

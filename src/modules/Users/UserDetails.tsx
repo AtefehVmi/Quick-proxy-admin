@@ -37,7 +37,6 @@ const UserDetails: React.FC<UserDetailsProps> = ({ user }) => {
   const [isVerified, setIsVerified] = useState<boolean>(user[0].email_verified);
   const [pendingActiveStatus, setPendingActiveStatus] = useState(false);
 
-  console.log(user[0]);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
   const menuIconRef = useRef<HTMLDivElement | null>(null);
   const { data, loading, error, fetch } = useFetch(updateUser, false);

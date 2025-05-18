@@ -2,8 +2,8 @@
 
 import React, { useEffect, useState, useRef } from "react";
 import {
-  AreaChart,
-  Area,
+  BarChart,
+  Bar,
   XAxis,
   YAxis,
   CartesianGrid,
@@ -31,6 +31,29 @@ const months = [
   "December",
 ];
 
+const CustomTooltip = ({
+  active,
+  payload,
+  label,
+}: {
+  active?: boolean;
+  payload?: any;
+  label?: string;
+}) => {
+  if (active && payload && payload.length) {
+    return (
+      <div className="bg-black-border px-4 py-2 shadow-lg text-sm">
+        <p className="font-semibold text-gray-100">{label}</p>
+        <p className="text-primary-400">
+          {payload[0].value} <span className="text-gray-100">Registers</span>
+        </p>
+      </div>
+    );
+  }
+
+  return null;
+};
+
 function TotalUsersChart() {
   const [width, setWidth] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -46,22 +69,25 @@ function TotalUsersChart() {
     queryFn: () => getSignUps(),
   });
 
-  const chartData = (totalSignups?.data || []).map((entry: any) => {
-    if (span === "year" || span === "past_year") {
-      return {
-        ...entry,
-        date: months[entry.date - 1],
-      };
-    } else if (span === "past_day") {
-      return {
-        ...entry,
-        date: entry.date > 12 ? `${entry.date - 12} PM` : `${entry.date} AM`,
-      };
-    }
-    return entry;
-  });
+  const chartData = (totalSignups || []).map((entry: any) => {
+    const date = new Date(entry.change_date);
+    let label;
 
-  const change = totalSignups?.change;
+    if (span === "year" || span === "past_year") {
+      label = months[date.getMonth()];
+    } else if (span === "past_day") {
+      const hour = date.getHours();
+      label =
+        hour === 0 ? "12 AM" : hour > 12 ? `${hour - 12} PM` : `${hour} AM`;
+    } else {
+      label = date.toLocaleDateString();
+    }
+
+    return {
+      date: label,
+      user_count: entry.total_change,
+    };
+  });
 
   useEffect(() => {
     const updateWidth = () => {
@@ -83,11 +109,10 @@ function TotalUsersChart() {
         yAxisKey="user_count"
         yAxisPostUnit=" users"
         data={chartData}
-        change={change}
         prevColor="#00000"
         currentColor="#00000"
       >
-        <AreaChart
+        <BarChart
           width={width}
           height={480}
           data={chartData}
@@ -101,21 +126,13 @@ function TotalUsersChart() {
             axisLine={true}
             tickLine={true}
           />
-          <Tooltip formatter={(value) => [`${value}`, "Registers"]} />
-          <defs>
-            <linearGradient id="purpleGradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="rgba(86, 111, 248, 0.1)" />
-              <stop offset="100%" stopColor="rgba(86, 111, 248, 0)" />
-            </linearGradient>
-          </defs>
-          <Area
-            type="monotone"
-            dataKey="user_count"
-            stroke="#566FF8"
-            fill="none"
+          <Tooltip
+            content={<CustomTooltip />}
+            formatter={(value) => [`${value}`, "Registers"]}
           />
           <Legend formatter={() => "Registers"} />
-        </AreaChart>
+          <Bar dataKey="user_count" fill="#04FDF9" />
+        </BarChart>
       </Chart>
     </div>
   );

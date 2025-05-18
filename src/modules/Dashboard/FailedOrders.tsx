@@ -29,8 +29,6 @@ const FailedOrders = () => {
     queryFn: () => getOrders(queryParams),
   });
 
-  console.log(ordersData);
-
   const pagination = {
     count: ordersData?.length,
   };

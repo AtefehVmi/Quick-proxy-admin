@@ -69,3 +69,8 @@ export async function CreateOrder(payload: {
   const { data } = await customInstance.post("orders", payload);
   return data;
 }
+
+export async function getUserDetails(id: number) {
+  const { data } = await customInstance.get(`subusers/${id}`);
+  return data;
+}

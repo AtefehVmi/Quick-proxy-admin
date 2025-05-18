@@ -37,7 +37,6 @@ function UserPlansTable({ pagination, data, userEmail }: UserPlansTableProps) {
   const [selectedFilter, setSelectedFilter] = useState<Option | null>(null);
   const router = useRouter();
   const searchParams = useSearchParams();
-  console.log(data);
 
   const hasPlan = (name: string): boolean => {
     return [

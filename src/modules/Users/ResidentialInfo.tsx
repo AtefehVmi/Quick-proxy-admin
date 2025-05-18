@@ -5,28 +5,20 @@ import IDIcon from "public/images/used-gb.png";
 import EditResidentialModal from "./EditResidentialModal";
 import AddGBButton from "./AddGBButton";
 import Image from "next/image";
+import { useQuery } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/constants/keys";
+import { getUserDetails } from "@/services/customApi";
 
-type Residential = {
-  subuser_id?: string | number;
-  username?: string;
-  password?: string;
-};
+const ResidentialInfo = ({ user }: { user: any }) => {
+  console.log(user);
+  const { data: userDetails } = useQuery({
+    queryKey: [QUERY_KEYS.USER_DETAILS, user[0]?.user_id],
+    queryFn: () => getUserDetails(user[0]?.user_id),
+    enabled: !!user[0]?.user_id,
+  });
 
-type ResidentialUsage = {
-  availableTraffic?: number;
-  usedTraffic?: number;
-};
+  console.log(userDetails);
 
-type User = {
-  residential_usage?: ResidentialUsage;
-  residentials?: Residential[];
-};
-
-type Props = {
-  user?: User;
-};
-
-const ResidentialInfo: React.FC<Props> = ({ user }) => {
   return (
     <div className="w-full h-full rounded-10 bg-black-2 grow flex flex-col pb-7">
       <div className="border-b border-black-border flex items-center py-6 px-4">

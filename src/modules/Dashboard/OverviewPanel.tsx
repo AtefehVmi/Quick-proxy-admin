@@ -14,32 +14,46 @@ const OverviewPanel = () => {
     queryKey: QUERY_KEYS.SIGN_UPS,
     queryFn: () => getSignUps(),
   });
+  const totalRegisters = signups?.reduce(
+    (sum: any, item: any) => sum + item.total_change,
+    0
+  );
 
   const { data: sold } = useQuery({
     queryKey: QUERY_KEYS.SOLD,
     queryFn: () => getSold(),
   });
 
+  const allTimeSales = sold?.reduce(
+    (sum: any, item: any) => sum + item.total_change,
+    0
+  );
+
   const { data: deposits } = useQuery({
     queryKey: QUERY_KEYS.DEPOSITS,
     queryFn: () => getDeposits(),
   });
 
+  const todaysIncome = deposits?.reduce(
+    (sum: any, item: any) => sum + item.total_change,
+    0
+  );
+
   const overviews = [
     {
       title: "Total Registers",
       icon: TotalUsersIcon,
-      amount: `${signups?.total_change ?? 0}`,
+      amount: `${totalRegisters ?? 0}`,
     },
     {
       title: "Today's income",
       icon: TotalIncomIcon,
-      amount: `$${deposits?.total_change ?? 0}`,
+      amount: `$${todaysIncome ?? 0}`,
     },
     {
       title: "All Time Sales",
       icon: TotalSalesIcon,
-      amount: `$${sold?.total_change ?? 0}`,
+      amount: `$${allTimeSales ?? 0}`,
     },
     {
       title: "Residential Sold",
