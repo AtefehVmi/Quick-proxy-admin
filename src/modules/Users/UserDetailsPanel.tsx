@@ -9,14 +9,6 @@ import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
 import { useSearchParams } from "next/navigation";
 
-const choiceMap = {
-  pending: 0,
-  completed: 1,
-  rejected: 2,
-};
-
-type ChoiceMapKey = keyof typeof choiceMap;
-
 export default function UserDetailsPanel({ userId }: { userId: string }) {
   const searchParams = useSearchParams();
 

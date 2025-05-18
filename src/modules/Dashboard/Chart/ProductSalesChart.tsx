@@ -67,7 +67,7 @@ const ProductSalesChart = () => {
   const searchParams = useSearchParams();
   const span = searchParams.get("span") ?? "month";
 
-  const { data: totalSales } = useQuery({
+  const { data: totalSales, isLoading } = useQuery({
     queryKey: QUERY_KEYS.SOLD,
     queryFn: () => getSold(),
   });

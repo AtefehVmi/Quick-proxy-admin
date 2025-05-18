@@ -66,7 +66,7 @@ const TotalDepositsChart = () => {
   const searchParams = useSearchParams();
   const span = searchParams.get("span") || "month";
 
-  const { data: depositsData } = useQuery({
+  const { data: depositsData, isLoading } = useQuery({
     queryKey: QUERY_KEYS.DEPOSITS,
     queryFn: getDeposits,
   });

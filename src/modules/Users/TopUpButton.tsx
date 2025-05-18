@@ -11,48 +11,40 @@ import Autocomplete from "@/components/Autocomplete";
 import Loader from "@/components/Loader";
 import { toast } from "react-toastify";
 import { CreateOrder } from "@/services/customApi";
+import { supabase } from "@/services/supabaseClient";
 
 interface TopUpButtonProps {
   id: string | number;
   onTopUpSuccess: (res: any) => void;
 }
 
-const paymentOptions = [
-  { label: "Credit Card", value: "lemon" },
-  { label: "Crypto Currency", value: "heleket" },
-];
-
 const TopUpButton = ({ id, onTopUpSuccess }: TopUpButtonProps) => {
-  const { fetch: createOrder, loading } = useFetch(CreateOrder, false, {
-    toastOnError: true,
-  });
-
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [amount, setAmount] = useState("");
-  const [payment, setPayment] = useState("");
 
   const handleOpenModal = () => setIsModalOpen(true);
   const handleCloseModal = () => setIsModalOpen(false);
 
   const handleTopUp = async () => {
     try {
-      const payload = {
-        type: "balance",
-        amount: Number(amount),
-        provider: payment,
-      };
+      const newBalance = Number(amount);
 
-      const res = await createOrder(payload);
+      const { data, error } = await supabase
+        .from("accounts")
+        .insert({
+          balance: newBalance,
+          updated_at: new Date().toISOString(),
+        })
+        .eq("user_id", id);
 
-      if (res?.url) {
-        toast.success("Redirecting...");
-        onTopUpSuccess(res);
-        window.location.href = res.url;
-      } else {
-        toast.error("No redirect URL found.");
-      }
+      if (error) throw error;
+
+      toast.success("Balance updated successfully");
+      onTopUpSuccess(data);
+      setIsModalOpen(false);
     } catch (err) {
-      console.log("Top-up error:", err);
+      console.error("Top-up error:", err);
+      toast.error("Failed to update balance");
     }
   };
 
@@ -70,15 +62,9 @@ const TopUpButton = ({ id, onTopUpSuccess }: TopUpButtonProps) => {
       className="px-5 py-4 font-normal"
       variant="primary"
       onClick={handleTopUp}
-      disabled={loading || !amount || !payment}
+      disabled={!amount}
     >
-      {loading ? (
-        <>
-          Top Up <Loader />
-        </>
-      ) : (
-        "Top Up"
-      )}
+      Top Up
     </Button>,
   ];
 
@@ -107,15 +93,6 @@ const TopUpButton = ({ id, onTopUpSuccess }: TopUpButtonProps) => {
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
             labelBg="bg-black-2"
-          />
-          <Autocomplete
-            labelBg="bg-black-2"
-            className="w-full"
-            options={paymentOptions}
-            value={payment}
-            onChange={({ value }) => setPayment(value)}
-            label="Payment Method"
-            placeholder="Select payment method"
           />
         </div>
       </Modal>

@@ -2,7 +2,6 @@ import { createAppErrorMessage } from "@/utils/createAppErrorMessage";
 import { isServer } from "@/utils/isServer";
 import axios, { AxiosRequestConfig } from "axios";
 import { toast } from "react-toastify";
-import { Coupon } from "./models";
 import { supabase } from "./supabaseClient";
 
 const baseURL = process.env.NEXT_PUBLIC_SUPABASE_URL;
