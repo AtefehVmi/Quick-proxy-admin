@@ -47,7 +47,7 @@ function Orders() {
           page: String(page),
           pageSize: String(pageSize),
           product,
-          status: status as "pending" | "completed" | "rejected",
+          status: status as "pending" | "completed" | "failed",
           ordering,
           search,
         }}

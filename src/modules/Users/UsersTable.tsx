@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect, KeyboardEvent } from "react";
+import React, { useState, useEffect, KeyboardEvent, useMemo } from "react";
 import Link from "next/link";
 import {
   ColumnText,
@@ -52,7 +52,7 @@ const UsersTable: React.FC<UsersTableProps> = ({ data, pagination }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [emailSearch, setEmailSearch] = useState("");
   const [sorting, setSorting] = useParamSorting({
-    user_id: "id",
+    user_id: "user_id",
     balance: "balance",
     created_at: "created_at",
     updated_at: "updated_at",
@@ -74,7 +74,13 @@ const UsersTable: React.FC<UsersTableProps> = ({ data, pagination }) => {
   const handleSearch = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {
       const params = new URLSearchParams(searchParams.toString());
-      params.set("user_id", emailSearch);
+
+      if (emailSearch.trim()) {
+        params.set("search", emailSearch.trim());
+      } else {
+        params.delete("search");
+      }
+
       router.push(`?${params.toString()}`);
     }
   };
@@ -114,6 +120,12 @@ const UsersTable: React.FC<UsersTableProps> = ({ data, pagination }) => {
       setSelectedRowIds(allRowIds);
     }
   };
+  const filteredData = useMemo(() => {
+    if (!emailSearch.trim()) return data;
+    return data.filter((user) =>
+      user.user_id.toLowerCase().includes(emailSearch.trim().toLowerCase())
+    );
+  }, [data, emailSearch]);
 
   const buttons = [
     <Button key="cancel" onClick={handleCloseModal}>
@@ -176,9 +188,9 @@ const UsersTable: React.FC<UsersTableProps> = ({ data, pagination }) => {
     },
     {
       id: "subuser",
-      header: "Admin",
+      header: "Subuser",
       accessorKey: "subuser",
-      cell: (props: any) => <BooleanCell isAdmin={props.getValue()} />,
+      cell: (props: any) => <ColumnText value={props.getValue()} />,
       enableSorting: false,
     },
     {
@@ -219,27 +231,9 @@ const UsersTable: React.FC<UsersTableProps> = ({ data, pagination }) => {
           <WhiteDeleteIcon />
         </div>
       ) : (
-        <div className="flex md:flex-row flex-col items-center justify-between">
-          <div className="justify-start rounded-md my-6 flex items-center gap-4">
-            <FilterBox
-              title="Status"
-              options={options}
-              onSelect={handleFilterSelect}
-              filterKey="is_superuser"
-            />
-            {selectedFilter && (
-              <div className="flex items-center gap-3 bg-primaryBlue/5 border border-primary-400 p-3">
-                <span className="text-primary-400 text-sm">
-                  {selectedFilter.label}
-                </span>
-                <button onClick={handleRemoveFilter}>
-                  <CloseFilterIcon className="text-primary-400" />
-                </button>
-              </div>
-            )}
-          </div>
+        <div className="flex md:flex-row flex-col items-center justify-between my-6">
           <SearchInput
-            placeholder="Search"
+            placeholder="Search by ID"
             value={emailSearch}
             onChange={handleSearchChange}
             onKeyDown={handleSearch}
@@ -261,7 +255,7 @@ const UsersTable: React.FC<UsersTableProps> = ({ data, pagination }) => {
         </div>
       </Modal>
       <TableDashboard
-        data={data}
+        data={filteredData}
         columns={columns}
         isLoading={false}
         sorting={sorting}

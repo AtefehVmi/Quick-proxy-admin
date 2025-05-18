@@ -1,16 +1,14 @@
 "use client";
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import OrdersTable from "./OrdersTable";
 import { FilterBox } from "@/components";
-import Image from "next/image";
 import CloseFilterIcon from "public/img/common/close-filter.svg";
 import SearchInput from "@/components/SearchInput/SearchInput";
 import { useRouter, useSearchParams } from "next/navigation";
 import exportArrayToCSV from "@/utils/exportToCSV";
 import Button from "@/components/Button";
 
-// ✅ Types
-type StatusValue = "pending" | "completed" | "rejected";
+type StatusValue = "pending" | "completed" | "failed";
 
 type StatusOption = {
   value: StatusValue;
@@ -51,7 +49,7 @@ const filterOptions: FilterOption[] = [
 const statusOptions: StatusOption[] = [
   { value: "pending", label: "Pending" },
   { value: "completed", label: "Completed" },
-  { value: "rejected", label: "Rejected" },
+  { value: "failed", label: "failed" },
 ];
 
 const FilterOrders: React.FC<FilterOrdersProps> = ({
@@ -59,11 +57,17 @@ const FilterOrders: React.FC<FilterOrdersProps> = ({
   pagination,
   initialParams,
 }) => {
-  const [filterString, setFilter] = useState(initialParams?.search ?? "");
-  const [loading, setLoading] = useState(false);
-
   const router = useRouter();
   const searchParams = useSearchParams();
+
+  const [filterString, setFilter] = useState(
+    () => searchParams.get("search") ?? ""
+  );
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    setFilter(searchParams.get("search") ?? "");
+  }, [searchParams]);
 
   const selectedFilter = useMemo(() => {
     const productParam = searchParams.get("product");
@@ -80,7 +84,7 @@ const FilterOrders: React.FC<FilterOrdersProps> = ({
 
   const exportOrdersToCSV = () => {
     setLoading(true);
-    exportArrayToCSV(orders, "orders");
+    exportArrayToCSV(filteredOrders, "orders");
     setLoading(false);
   };
 
@@ -91,8 +95,15 @@ const FilterOrders: React.FC<FilterOrdersProps> = ({
   const handleSearch = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {
       const params = new URLSearchParams(searchParams.toString());
-      params.set("search", filterString);
+
+      if (filterString.trim()) {
+        params.set("search", filterString.trim());
+      } else {
+        params.delete("search");
+      }
+
       if (params.has("page")) params.delete("page");
+
       router.push(`/orders?${params.toString()}`);
     }
   };
@@ -106,24 +117,38 @@ const FilterOrders: React.FC<FilterOrdersProps> = ({
 
   const handleRemoveFilter = () => {
     const params = new URLSearchParams(searchParams.toString());
-    if (params.has("product")) params.delete("product");
-    if (params.has("page")) params.delete("page");
+    params.delete("product");
+    params.delete("page");
     router.push(`/orders?${params.toString()}`);
   };
 
   const handleStatusSelect = (option: StatusOption) => {
     const params = new URLSearchParams(searchParams.toString());
     params.set("status", option.value);
-    if (params.has("page")) params.delete("page");
+    params.delete("page");
     router.push(`/orders?${params.toString()}`);
   };
 
   const handleRemoveStatus = () => {
     const params = new URLSearchParams(searchParams.toString());
-    if (params.has("status")) params.delete("status");
-    if (params.has("page")) params.delete("page");
+    params.delete("status");
+    params.delete("page");
     router.push(`/orders?${params.toString()}`);
   };
+
+  const filteredOrders = useMemo(() => {
+    return orders.filter((order) => {
+      const matchesSearch =
+        !filterString ||
+        order.user_id?.toString().includes(filterString.trim());
+      const matchesProduct =
+        !selectedFilter || order.product === selectedFilter.value;
+      const matchesStatus =
+        !selectedStatus || order.status === selectedStatus.value;
+
+      return matchesSearch && matchesProduct && matchesStatus;
+    });
+  }, [orders, filterString, selectedFilter, selectedStatus]);
 
   return (
     <div className="pt-6 flex w-full px-2.5 md:px-5 flex-col gap-5">
@@ -132,8 +157,8 @@ const FilterOrders: React.FC<FilterOrdersProps> = ({
           <FilterBox
             onSelect={handleFilterSelect}
             options={filterOptions}
-            title={"Filter"}
-            filterKey={"product"}
+            title="Filter"
+            filterKey="product"
           />
           {selectedFilter && (
             <div className="flex items-center gap-3 justify-between border border-primary-400 p-3">
@@ -148,29 +173,29 @@ const FilterOrders: React.FC<FilterOrdersProps> = ({
           <FilterBox
             onSelect={handleStatusSelect}
             options={statusOptions}
-            title={"Status"}
-            filterKey={"status"}
+            title="Status"
+            filterKey="status"
           />
           {selectedStatus && (
-            <div className="flex justify-between items-center gap-3 bg-primaryBlue/5 border border-primaryBlue p-3 rounded-md">
-              <span className="text-primaryBlue text-sm">
+            <div className="flex justify-between items-center gap-3 bg-transparent border border-primary-400 p-3">
+              <span className="text-primary-400 text-sm">
                 {selectedStatus.label}
               </span>
               <button onClick={handleRemoveStatus}>
-                <CloseFilterIcon />
+                <CloseFilterIcon className="text-primary-400" />
               </button>
             </div>
           )}
         </div>
         <div className="flex gap-4">
           <SearchInput
-            placeholder={"Search"}
+            placeholder="Search by User ID"
             value={filterString}
             onChange={handleSearchChange}
             onKeyDown={handleSearch}
           />
           <Button
-            className={"!py-2 px-4 font-normal"}
+            className="!py-2 px-4 font-normal"
             onClick={exportOrdersToCSV}
             loading={loading}
           >
@@ -178,7 +203,7 @@ const FilterOrders: React.FC<FilterOrdersProps> = ({
           </Button>
         </div>
       </div>
-      <OrdersTable data={orders} pagination={pagination} />
+      <OrdersTable data={filteredOrders} pagination={pagination} />
     </div>
   );
 };

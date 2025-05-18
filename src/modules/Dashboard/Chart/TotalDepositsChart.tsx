@@ -1,6 +1,15 @@
 "use client";
 import React, { useEffect, useState, useRef, useMemo } from "react";
-import { CartesianGrid, XAxis, YAxis, Tooltip, BarChart, Bar } from "recharts";
+import {
+  CartesianGrid,
+  XAxis,
+  YAxis,
+  Tooltip,
+  BarChart,
+  Bar,
+  LineChart,
+  Line,
+} from "recharts";
 import Chart from "./ChartTemplate";
 import { getDeposits } from "@/services/Api";
 import { useSearchParams } from "next/navigation";
@@ -116,7 +125,7 @@ const TotalDepositsChart = () => {
         prevColor={"#00000"}
         currentColor={"#00000"}
       >
-        <BarChart
+        <LineChart
           width={width}
           height={480}
           data={chartData}
@@ -140,14 +149,16 @@ const TotalDepositsChart = () => {
               return [`${value}`, "Deposit Count"];
             }}
           />
-          <Bar
+          <Line
+            type="monotone"
+            strokeWidth={2}
+            dot={{ r: 4 }}
+            activeDot={{ r: 6 }}
             yAxisId="left"
             dataKey="total_purchases"
             fill="#04FDF9"
-            barSize={40}
-            radius={[8, 8, 0, 0]}
           />
-        </BarChart>
+        </LineChart>
       </Chart>
     </div>
   );

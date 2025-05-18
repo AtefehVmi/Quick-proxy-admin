@@ -14,6 +14,7 @@ const UserPanel = () => {
     queryKey: QUERY_KEYS.GET_USERS,
     queryFn: () => getAccounts(),
   });
+  console.log(users);
 
   return (
     <div className="bg-black">

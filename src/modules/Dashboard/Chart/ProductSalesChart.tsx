@@ -9,6 +9,8 @@ import {
   Area,
   LineChart,
   Line,
+  BarChart,
+  Bar,
 } from "recharts";
 import Chart from "./ChartTemplate";
 import { getSignUps, getSold } from "@/services/Api";
@@ -121,7 +123,7 @@ const ProductSalesChart = () => {
         prevColor="#000"
         currentColor="#029895"
       >
-        <LineChart
+        <BarChart
           width={width}
           height={400}
           data={chartData}
@@ -135,17 +137,15 @@ const ProductSalesChart = () => {
             formatter={(value) => [`${value}`, "Total Sales"]}
             cursor={{ stroke: "#029895", strokeWidth: 2 }}
           />
-          <Line
-            type="monotone"
+          <Bar
+            barSize={40}
+            radius={[8, 8, 0, 0]}
             dataKey="total_sales"
             name="Total Sales"
             stroke="#04FDF9"
-            strokeWidth={2}
-            activeDot={{ r: 6 }}
             unit="$"
-            dot={{ r: 4 }}
           />
-        </LineChart>
+        </BarChart>
       </Chart>
     </div>
   );

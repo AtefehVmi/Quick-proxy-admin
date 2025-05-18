@@ -2,11 +2,8 @@
 
 import { getAccount, getOrders } from "@/services/Api";
 import UserDetails from "./UserDetails";
-import UserNote from "./UserNote";
 import UserWallet from "./UserWallet";
-import UsageChart from "./UsageChart";
 import ResidentialInfo from "./ResidentialInfo";
-import UserAnalytics from "./UserAnalytics";
 import UserPlansTable from "./UserPlansTable";
 import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
