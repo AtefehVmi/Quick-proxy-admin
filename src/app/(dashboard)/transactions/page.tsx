@@ -10,8 +10,8 @@ const choiceMap: Record<string, number> = {
   rejected: 2,
 };
 
-async function Transactions({ searchParams }: { searchParams: any }) {
-  return <TransactionsPanel searchParams={searchParams} />;
+async function Transactions() {
+  return <TransactionsPanel />;
 }
 
 export default Transactions;

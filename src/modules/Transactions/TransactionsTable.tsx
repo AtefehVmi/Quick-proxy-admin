@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import BitcoinIcon from "public/img/common/bitcoin.svg";
 import CreditCardIcon from "public/img/common/credit-card.svg";
 import {
@@ -10,7 +10,6 @@ import {
 } from "@/components";
 import ResolveOrdersModal from "../Orders/ResolveOrdersModal";
 import SearchInput from "@/components/SearchInput/SearchInput";
-
 import CloseFilterIcon from "public/img/common/close-filter.svg";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import useParamSorting from "@/hooks/useParamSorting";
@@ -18,21 +17,18 @@ import Link from "next/link";
 import exportArrayToCSV from "@/utils/exportToCSV";
 import Button from "@/components/Button";
 
-// Define the types for options
 type StatusOption = { value: string; label: string };
 type MethodOption = { value: string; label: React.ReactNode | string };
 
-// Props for TransactionsTable component
 interface TransactionsTableProps {
   pagination: any;
   data: any[];
   status?: string;
 }
 
-// For status and method options
 const statusOptions: StatusOption[] = [
   { value: "completed", label: "Completed" },
-  { value: "rejected", label: "Rejected" },
+  { value: "failed", label: "Failed" },
   { value: "pending", label: "Pending" },
 ];
 
@@ -85,22 +81,12 @@ const TransactionsTable: React.FC<TransactionsTableProps> = ({
 
   const exportOrdersToCSV = () => {
     setLoading(true);
-    exportArrayToCSV(data, "transactions");
+    exportArrayToCSV(filteredData, "transactions");
     setLoading(false);
   };
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFilter(e.target.value);
-  };
-
-  const handleSearch = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") {
-      const initialParams = searchParams.toString();
-      const params = new URLSearchParams(initialParams);
-      if (params.has("page")) params.delete("page");
-      params.set("search", filterString);
-      router.push(`?${params.toString()}`);
-    }
   };
 
   const [sorting, setSorting] = useParamSorting({
@@ -109,34 +95,20 @@ const TransactionsTable: React.FC<TransactionsTableProps> = ({
     id: "id",
   });
 
-  const handleStatusSelect = (option: any) => {
+  const handleStatusSelect = (option: StatusOption) => {
     setSelectedStatus(option);
-    const params = new URLSearchParams(searchParams);
-    params.set("status", option.value);
-    if (params.has("page")) params.delete("page");
-    router.push(`?${params.toString()}`);
   };
 
   const handleMethodSelect = (option: MethodOption) => {
     setSelectedMethod(option);
-    const params = new URLSearchParams(searchParams);
-    params.set("method", option.value);
-    if (params.has("page")) params.delete("page");
-    router.push(`?${params.toString()}`);
   };
 
   const handleRemoveStatus = () => {
     setSelectedStatus(null);
-    const params = new URLSearchParams(searchParams);
-    params.delete("status");
-    router.push(`?${params.toString()}`);
   };
 
   const handleRemoveMethod = () => {
     setSelectedMethod(null);
-    const params = new URLSearchParams(searchParams);
-    params.delete("method");
-    router.push(`?${params.toString()}`);
   };
 
   useEffect(() => {
@@ -149,6 +121,28 @@ const TransactionsTable: React.FC<TransactionsTableProps> = ({
     const params = new URLSearchParams(searchParams);
     if (params.has("search")) setFilter(params.get("search") || "");
   }, [searchParams.toString()]);
+
+  // Filter logic
+  const filteredData = useMemo(() => {
+    return data.filter((item) => {
+      const matchesStatus =
+        !selectedStatus || item.status?.toLowerCase() === selectedStatus.value;
+
+      const matchesMethod =
+        !selectedMethod || item.provider?.toString() === selectedMethod.value;
+
+      const searchText = filterString.toLowerCase();
+      const matchesSearch =
+        !searchText ||
+        Object.values(item).some((val) =>
+          String(val ?? "")
+            .toLowerCase()
+            .includes(searchText)
+        );
+
+      return matchesStatus && matchesMethod && matchesSearch;
+    });
+  }, [data, selectedStatus, selectedMethod, filterString]);
 
   const columns = [
     {
@@ -180,11 +174,9 @@ const TransactionsTable: React.FC<TransactionsTableProps> = ({
       accessorKey: "total_amount",
       cell: (props: any) => {
         const amount = parseFloat(props.getValue());
-        const formattedAmount = !isNaN(amount) ? amount.toFixed(2) : "0.00"; // Ensure valid number
+        const formattedAmount = !isNaN(amount) ? amount.toFixed(2) : "0.00";
         return (
-          <ColumnText
-            value={`$${formatNumber(parseFloat(formattedAmount))}`} // Pass a number to formatNumber
-          />
+          <ColumnText value={`$${formatNumber(parseFloat(formattedAmount))}`} />
         );
       },
     },
@@ -297,21 +289,22 @@ const TransactionsTable: React.FC<TransactionsTableProps> = ({
   return (
     <div className="pt-6 flex w-full px-2.5 md:px-5 flex-col gap-5">
       <div className="justify-between rounded-md flex items-center gap-4 flex-col md:flex-row">
-        <div className="gap-2.5 flex items-center">
+        <div className="gap-2.5 flex items-center flex-wrap">
           <FilterBox
-            title={"Status"}
+            title="Status"
             options={statusOptions}
             onSelect={handleStatusSelect}
-            filterKey={"status"}
+            filterKey="status"
           />
           <FilterBox
-            title={"Method"}
+            title="Method"
             options={methodOptions}
             onSelect={handleMethodSelect}
-            filterKey={"method"}
+            filterKey="method"
           />
+
           {selectedStatus && (
-            <div className="flex items-center gap-3 border border-primary-400 p-3">
+            <div className="flex items-center gap-3 border border-primary-400 p-3 rounded-md">
               <span className="text-primary-400 text-sm">
                 {selectedStatus.label}
               </span>
@@ -333,13 +326,12 @@ const TransactionsTable: React.FC<TransactionsTableProps> = ({
         </div>
         <div className="flex gap-4">
           <SearchInput
-            placeholder={"Search"}
+            placeholder="Search"
             value={filterString}
             onChange={handleSearchChange}
-            onKeyDown={handleSearch}
           />
           <Button
-            className={"!py-2 px-4 font-normal"}
+            className="!py-2 px-4 font-normal"
             onClick={exportOrdersToCSV}
             loading={loading}
           >
@@ -347,10 +339,11 @@ const TransactionsTable: React.FC<TransactionsTableProps> = ({
           </Button>
         </div>
       </div>
+
       <TableDashboard
         sorting={sorting}
         setSorting={setSorting}
-        data={data}
+        data={filteredData}
         options={pagination}
         columns={columns}
         isLoading={false}
