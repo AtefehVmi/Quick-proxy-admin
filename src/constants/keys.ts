@@ -10,4 +10,5 @@ export const QUERY_KEYS = {
   PRODUCTS: ["products"],
   USER_DETAILS: ["user_details"],
   TOTAL_USERS: ["total_users"],
+  ACCOUNT: ["account"],
 };

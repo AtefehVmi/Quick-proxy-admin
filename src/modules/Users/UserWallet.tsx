@@ -1,9 +1,12 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import TopUpButton from "./TopUpButton";
+import { useQuery } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/constants/keys";
+import { getAccountDetails } from "@/services/customApi";
 
 type User = {
-  subuser: string | number;
+  user_id: string | number;
   balance?: number | string | null;
 };
 
@@ -13,6 +16,13 @@ type UserWalletProps = {
 
 const UserWallet: React.FC<UserWalletProps> = ({ user }) => {
   const [userDetails, setUserDetails] = useState<User>(user[0]);
+
+  const { data } = useQuery({
+    queryKey: QUERY_KEYS.ACCOUNT,
+    queryFn: () => getAccountDetails(),
+  });
+
+  console.log(data);
 
   useEffect(() => {
     setUserDetails(user[0]);
@@ -45,7 +55,7 @@ const UserWallet: React.FC<UserWalletProps> = ({ user }) => {
           </p>{" "}
         </div>
         <TopUpButton
-          id={userDetails.subuser}
+          id={userDetails.user_id}
           onTopUpSuccess={handleTopUpSuccess}
         />
       </div>

@@ -10,7 +10,7 @@ import InputText from "@/components/InputText";
 import Autocomplete from "@/components/Autocomplete";
 import Loader from "@/components/Loader";
 import { toast } from "react-toastify";
-import { CreateOrder } from "@/services/customApi";
+import { CreateOrder, TopupBalance } from "@/services/customApi";
 import { supabase } from "@/services/supabaseClient";
 
 interface TopUpButtonProps {
@@ -21,26 +21,20 @@ interface TopUpButtonProps {
 const TopUpButton = ({ id, onTopUpSuccess }: TopUpButtonProps) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [amount, setAmount] = useState("");
+  const { fetch: TopupFetch } = useFetch(TopupBalance, false, {
+    toastOnError: true,
+  });
 
   const handleOpenModal = () => setIsModalOpen(true);
   const handleCloseModal = () => setIsModalOpen(false);
 
   const handleTopUp = async () => {
     try {
-      const newBalance = Number(amount);
-
-      const { data, error } = await supabase
-        .from("accounts")
-        .insert({
-          balance: newBalance,
-          updated_at: new Date().toISOString(),
-        })
-        .eq("user_id", id);
-
-      if (error) throw error;
+      const payload = { amount: amount, user_id: id };
+      const res = await TopupFetch(payload);
 
       toast.success("Balance updated successfully");
-      onTopUpSuccess(data);
+      onTopUpSuccess(res);
       setIsModalOpen(false);
     } catch (err) {
       console.error("Top-up error:", err);

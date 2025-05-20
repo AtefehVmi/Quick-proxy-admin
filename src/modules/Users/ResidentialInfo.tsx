@@ -16,6 +16,7 @@ const ResidentialInfo = ({ user }: { user: any }) => {
     queryFn: () => getUserDetails(user[0]?.subuser),
     enabled: !!user[0]?.subuser,
   });
+
   const username = userDetails?.username;
   const password = userDetails?.password;
   const availTraffic = userDetails?.availableTraffic;

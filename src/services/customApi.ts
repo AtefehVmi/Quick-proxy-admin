@@ -74,3 +74,14 @@ export async function getUserDetails(id: number) {
   const { data } = await customInstance.get(`subusers/${id}`);
   return data;
 }
+
+export async function getAccountDetails() {
+  return await customInstance.get("admin/account");
+}
+
+export async function TopupBalance(payload: {
+  amount: number;
+  user_id: string;
+}) {
+  return await customInstance.post("admin/top-up-balance", { payload });
+}
