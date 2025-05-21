@@ -35,7 +35,6 @@ const UserDetails: React.FC<UserDetailsProps> = ({ user }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isActive, setIsActive] = useState<boolean>(false);
-  const [isVerified, setIsVerified] = useState<boolean>(user[0].email_verified);
   const [pendingActiveStatus, setPendingActiveStatus] = useState(false);
 
   const dropdownRef = useRef<HTMLDivElement | null>(null);
@@ -50,11 +49,6 @@ const UserDetails: React.FC<UserDetailsProps> = ({ user }) => {
     setPendingActiveStatus(e.target.checked);
     setIsModalOpen(true);
   };
-
-  useEffect(() => {
-    setIsActive(user[0].is_active);
-    setIsVerified(user[0].email_verified);
-  }, [user]);
 
   const handleToggleVerified = (e: React.ChangeEvent<HTMLInputElement>) => {
     const updates = { email_verified: e.target.checked };
@@ -155,14 +149,6 @@ const UserDetails: React.FC<UserDetailsProps> = ({ user }) => {
             <ToggleButton
               onClick={handleToggleActive}
               checked={isActive}
-              loading={loading}
-            />
-          </div>
-          <div className="p-3.5 flex gap-8 justify-between bg-black-3 mt-2">
-            <p className="text-grey-700">Is Verified</p>
-            <ToggleButton
-              onClick={handleToggleVerified}
-              checked={isVerified}
               loading={loading}
             />
           </div>

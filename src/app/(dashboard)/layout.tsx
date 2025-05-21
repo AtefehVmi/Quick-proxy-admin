@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import { Sidebar } from "@/components";
 import Navbar from "@/modules/Navbar/Navbar";
+import ProtectedRoute from "@/components/ProtectedRoute";
 
 export const dynamic = "force-dynamic";
 
@@ -16,7 +17,9 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
       <Sidebar isSidebarOpen={isSidebarOpen} toggleSidebar={toggleSidebar} />
       <div className="flex flex-col grow max-w-screen overflow-x-hidden">
         <Navbar toggleSidebar={toggleSidebar} isSidebarOpen={isSidebarOpen} />
-        <div className="grow">{children}</div>
+        <ProtectedRoute>
+          <div className="grow">{children}</div>
+        </ProtectedRoute>
       </div>
     </div>
   );
