@@ -98,5 +98,5 @@ export async function TopupBandwidth(payload: {
   quantity: number;
   user_id: string;
 }) {
-  return await customInstance.post("admin/top-up-bandwith", payload);
+  return await customInstance.post("admin/top-up-bandwidth", payload);
 }

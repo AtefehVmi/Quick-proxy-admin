@@ -28,7 +28,7 @@ const AddGBButton = ({ userId }: { userId: string }) => {
     try {
       const payload = {
         quantity: count,
-        user_id: userId,
+        user_id: userId!,
       };
 
       await bandwidthFetch(payload);
