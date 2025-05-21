@@ -3,21 +3,18 @@ import React, { useState } from "react";
 import AddIcon from "public/img/common/add.svg";
 import { Modal } from "@/components";
 import Button from "@/components/Button";
+import InputText from "@/components/InputText";
+import useFetch from "@/hooks/useFetch";
+import { TopupBandwidth } from "@/services/customApi";
+import { toast } from "react-toastify";
 
-const AddGBButton = () => {
+const AddGBButton = ({ userId }: { userId: string }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [count, setCount] = useState(1);
 
-  const handleIncreaseCount = () => {
-    setCount((prev) => ++prev);
-  };
-
-  const handleDecreaseCount = () => {
-    if (count === 0) {
-      return;
-    }
-    setCount((prev) => --prev);
-  };
+  const { fetch: bandwidthFetch } = useFetch(TopupBandwidth, false, {
+    toastOnError: true,
+  });
 
   const handleOpenModal = () => {
     setIsModalOpen(true);
@@ -27,53 +24,58 @@ const AddGBButton = () => {
     setIsModalOpen(false);
   };
 
+  const handleAddGb = async () => {
+    try {
+      const payload = {
+        quantity: count,
+        user_id: userId,
+      };
+
+      await bandwidthFetch(payload);
+      toast.success("Successfully created!");
+    } catch (error) {
+      console.log("failed", error);
+    }
+  };
+
   const buttons = [
-    <Button key={"cancel"} onClick={handleCloseModal}>
+    <Button key={"cancel"} variant="text" onClick={handleCloseModal}>
       Cancel
     </Button>,
     <Button
       key={"continue"}
       className={"px-5 py-4"}
       variant={"primary"}
-      onClick={handleCloseModal}
+      onClick={handleAddGb}
     >
-      Save Changes
+      Top Up
     </Button>,
   ];
 
   return (
     <>
-      <Button
-        onClick={handleOpenModal}
-        variant={"text"}
-        className={`!p-1.5 rounded-lg bg-primaryBlue h-fit`}
-      >
-        <AddIcon className={"text-white"} />
+      <Button variant="primary" onClick={handleOpenModal} className={`p-1`}>
+        <AddIcon />
       </Button>
       <Modal
         buttons={buttons}
-        className={`bg-white rounded-2xl`}
+        className={`bg-black-2`}
         isOpen={isModalOpen}
         handleClose={handleCloseModal}
-        title={"Add to Current GB"}
+        title={"Top up GB"}
       >
-        <label htmlFor="amount" className="mt-8 text-sm mx-8 mb-2.5">
-          Amount (GB)
-        </label>
-        <div className="flex items-center rounded-10 border border-borderGray mx-8">
-          <button className="px-4" onClick={handleDecreaseCount}>
-            -
-          </button>
-          <input
-            id="amount"
-            className="w-full py-4 outline-none text-center"
+        <div className="px-5">
+          <p className="text-sm text-grey-700 mt-6 mb-12">
+            You are topping up this users account. This action will become
+            unchangeable.
+          </p>
+          <InputText
+            labelBg="bg-black-2"
+            label="Amount (GB)"
             value={count}
-            placeholder="10"
-            readOnly
+            onChange={(e) => setCount(Number(e.target.value))}
+            type="number"
           />
-          <button onClick={handleIncreaseCount} className="px-4">
-            +
-          </button>
         </div>
       </Modal>
     </>

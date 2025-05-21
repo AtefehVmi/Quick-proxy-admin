@@ -39,9 +39,9 @@ const ResidentialInfo = ({ user }: { user: any }) => {
                   : 0}{" "}
                 GB
               </p>
-              <AddGBButton />
+              <AddGBButton userId={id} />
             </div>
-            <p className="text-sm text-grey-600">Available Traffic</p>
+            <p className="text-sm text-grey-600">Available Gigabyte</p>
           </div>
           <div className="hidden lg:block border-r border-black"></div>
           <div>

@@ -42,12 +42,12 @@ const Modal: React.FC<ModalProps> = ({
                 className={`bg-black-2 ${className ?? ""}`}
               >
                 <div
-                  className={`flex justify-between px-4 md:pt-7 md:pb-2 md:p-6 ${
+                  className={`flex justify-between px-4 md:pt-7 md:pb-2 md:p-6 border-b border-black-border ${
                     title ? "flex-row" : "flex-row-reverse"
                   }`}
                 >
                   {title && (
-                    <p className="text-lg text-grey-100 font-normal">{title}</p>
+                    <p className="text-lg text-grey-700 font-normal">{title}</p>
                   )}
                   <Button
                     Icon={CloseIcon}
