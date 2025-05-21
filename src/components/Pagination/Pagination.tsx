@@ -3,8 +3,6 @@ import { useState, useEffect, JSX } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 import style from "./pagination.module.css";
-
-// import nextIcon from "public/icons/next.svg";
 import NextIcon from "public/icons/next.svg";
 import PrevIcon from "public/icons/prev.svg";
 import LastPage from "public/icons/last-page.svg";
@@ -17,7 +15,7 @@ interface PaginationOptions {
 }
 
 interface PaginationProps {
-  value?: any; // Adjust based on the actual type for 'value' if you know
+  value?: any;
   options: PaginationOptions;
   isDataAvailable: boolean;
 }
@@ -29,16 +27,11 @@ const Pagination: React.FC<PaginationProps> = ({
 }) => {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const pathname = usePathname();
 
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [pageSize, setPageSize] = useState<number>(20);
   const [totalPages, setTotalPages] = useState<number>(1);
-
-  const pathname = usePathname();
-
-  useEffect(() => {
-    setTotalPages(Math.ceil(options?.count / pageSize));
-  }, [options, pageSize]);
 
   useEffect(() => {
     const params = new URLSearchParams(searchParams);
@@ -48,24 +41,24 @@ const Pagination: React.FC<PaginationProps> = ({
     setPageSize(newPageSize);
   }, [searchParams.toString()]);
 
+  useEffect(() => {
+    const total = Math.ceil(options.count / pageSize);
+    setTotalPages(total);
+  }, [options.count, pageSize]);
+
   const handlePageChange = (pageNumber: number) => {
     const params = new URLSearchParams(searchParams);
-
-    params.has("page")
-      ? params.set("page", pageNumber.toString())
-      : params.append("page", pageNumber.toString());
-
-    setCurrentPage(pageNumber);
+    params.set("page", pageNumber.toString());
     const url = `${pathname}?${params.toString()}`;
+    setCurrentPage(pageNumber);
     router.push(url);
   };
 
   const handleSetLimit = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const newLimit = Number(e.target.value);
-
     const params = new URLSearchParams(searchParams);
     params.set("pageSize", newLimit.toString());
-
+    params.set("page", "1"); // Reset to page 1 when pageSize changes
     setPageSize(newLimit);
     setCurrentPage(1);
     const url = `${pathname}?${params.toString()}`;
@@ -82,75 +75,79 @@ const Pagination: React.FC<PaginationProps> = ({
           onClick={handlePageChange}
         />
       ));
-    } else {
-      const pages: JSX.Element[] = [];
-      if (currentPage > 2) {
-        pages.push(
-          <PaginationButton
-            key={1}
-            pageNumber={1}
-            currentPage={currentPage}
-            onClick={handlePageChange}
-          />
-        );
-        pages.push(
-          <span
-            key="start-ellipsis"
-            className="px-3.5 py-2 h-full text-sm font-medium"
-          >
-            ...
-          </span>
-        );
-      }
-      if (currentPage > 1) {
-        pages.push(
-          <PaginationButton
-            key={currentPage - 1}
-            pageNumber={currentPage - 1}
-            currentPage={currentPage}
-            onClick={handlePageChange}
-          />
-        );
-      }
+    }
+
+    const pages: JSX.Element[] = [];
+
+    if (currentPage > 2) {
       pages.push(
         <PaginationButton
-          key={currentPage}
-          pageNumber={currentPage}
+          key={1}
+          pageNumber={1}
+          currentPage={currentPage}
+          onClick={handlePageChange}
+        />,
+        <span
+          key="start-ellipsis"
+          className="px-3.5 py-2 h-full text-sm font-medium"
+        >
+          ...
+        </span>
+      );
+    }
+
+    if (currentPage > 1) {
+      pages.push(
+        <PaginationButton
+          key={currentPage - 1}
+          pageNumber={currentPage - 1}
           currentPage={currentPage}
           onClick={handlePageChange}
         />
       );
-      if (currentPage < totalPages) {
-        pages.push(
-          <PaginationButton
-            key={currentPage + 1}
-            pageNumber={currentPage + 1}
-            currentPage={currentPage}
-            onClick={handlePageChange}
-          />
-        );
-      }
-      if (currentPage < totalPages - 1) {
-        pages.push(
-          <span
-            key="end-ellipsis"
-            className="px-3.5 py-2 h-full text-sm font-medium"
-          >
-            ...
-          </span>
-        );
-        pages.push(
-          <PaginationButton
-            key={totalPages}
-            pageNumber={totalPages}
-            currentPage={currentPage}
-            onClick={handlePageChange}
-          />
-        );
-      }
-      return pages;
     }
+
+    pages.push(
+      <PaginationButton
+        key={currentPage}
+        pageNumber={currentPage}
+        currentPage={currentPage}
+        onClick={handlePageChange}
+      />
+    );
+
+    if (currentPage < totalPages) {
+      pages.push(
+        <PaginationButton
+          key={currentPage + 1}
+          pageNumber={currentPage + 1}
+          currentPage={currentPage}
+          onClick={handlePageChange}
+        />
+      );
+    }
+
+    if (currentPage < totalPages - 1) {
+      pages.push(
+        <span
+          key="end-ellipsis"
+          className="px-3.5 py-2 h-full text-sm font-medium"
+        >
+          ...
+        </span>,
+        <PaginationButton
+          key={totalPages}
+          pageNumber={totalPages}
+          currentPage={currentPage}
+          onClick={handlePageChange}
+        />
+      );
+    }
+
+    return pages;
   };
+
+  if (totalPages <= 1 || !isDataAvailable) return null;
 
   return (
     <div className="flex flex-col-reverse lg:flex-row-reverse gap-5 lg:gap-12 px-5 lg:px-12 pt-6 pb-5 -mt-12">
@@ -159,37 +156,36 @@ const Pagination: React.FC<PaginationProps> = ({
         style={{ borderRadius: "3px" }}
       >
         <button
-          className="h-full pr-3"
+          className="h-full pr-3 cursor-pointer"
           onClick={() => handlePageChange(1)}
           disabled={currentPage === 1}
         >
           <FirstPage />
         </button>
         <button
-          className="px-3 h-full"
+          className="px-3 h-full cursor-pointer"
           onClick={() => handlePageChange(currentPage - 1)}
           disabled={currentPage === 1}
         >
           <PrevIcon />
         </button>
-        <span className="flex items-center text-sm ">
-          {pageNumberButtons()}
-        </span>
+        <span className="flex items-center text-sm">{pageNumberButtons()}</span>
         <button
-          className="px-3"
+          className="px-3 cursor-pointer"
           onClick={() => handlePageChange(currentPage + 1)}
           disabled={currentPage === totalPages}
         >
           <NextIcon />
         </button>
         <button
-          className="h-full pl-3"
+          className="h-full pl-3 cursor-pointer"
           onClick={() => handlePageChange(totalPages)}
           disabled={currentPage === totalPages}
         >
           <LastPage />
         </button>
       </div>
+
       <div className="flex gap-2.5 items-center">
         <select
           value={pageSize}

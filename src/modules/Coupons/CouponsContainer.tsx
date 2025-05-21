@@ -17,9 +17,7 @@ type Pagination = {
 };
 
 type CouponsContainerProps = {
-  coupons: {
-    results: any[];
-  };
+  coupons: any[];
   pagination: Pagination;
   isLoading?: boolean;
 };
@@ -157,8 +155,9 @@ function CouponsContainer({
         initialData={selectedCoupon}
       />
       <TableDashboard
+        tableHeight="max-h-[400px] min-h-[400px]"
         isLoading={isLoading}
-        data={coupons?.results ?? []}
+        data={coupons ?? []}
         columns={couponsColumnDef}
         sorting={sorting}
         setSorting={setSorting}

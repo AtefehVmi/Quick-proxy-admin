@@ -35,6 +35,7 @@ type OrdersTableProps = {
   pagination: Pagination;
   title?: string;
   isLoading?: boolean;
+  tableHeight?: string;
 };
 
 const formatNumber = (number: number | null | undefined) => {
@@ -47,6 +48,7 @@ const OrdersTable: React.FC<OrdersTableProps> = ({
   pagination,
   title,
   isLoading,
+  tableHeight,
 }) => {
   const [sorting, setSorting] = useParamSorting({
     id: "id",
@@ -199,6 +201,7 @@ const OrdersTable: React.FC<OrdersTableProps> = ({
 
   return (
     <TableDashboard
+      tableHeight={tableHeight}
       title={title ?? ""}
       data={data}
       columns={columns}

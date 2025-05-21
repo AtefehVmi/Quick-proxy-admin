@@ -5,37 +5,43 @@ import TransactionsTable from "./TransactionsTable";
 import { QUERY_KEYS } from "@/constants/keys";
 import { getOrders } from "@/services/Api";
 import { useSearchParams } from "next/navigation";
+import { supabase } from "@/services/supabaseClient";
 
 const allowedStatus: string[] = ["pending", "failed"];
 
 const TransactionsPanel = () => {
   const searchParams = useSearchParams();
 
-  const product = searchParams.get("product") ?? "";
   const rawStatus = searchParams.get("status") ?? "";
-  const status = allowedStatus.includes(rawStatus) ? rawStatus : ""; // only use valid enums
-  const ordering = searchParams.get("ordering") ?? "";
-  const search = searchParams.get("search") ?? "";
+  const status = allowedStatus.includes(rawStatus) ? rawStatus : "";
   const page = Number(searchParams.get("page") ?? "1");
   const pageSize = Number(searchParams.get("pageSize") ?? "10");
 
-  const queryParams = {
-    limit: pageSize,
-    offset: (page - 1) * pageSize,
-    ...(product && { name: `eq.${product}` }),
-    ...(status && { status: `eq.${status}` }),
-    ...(ordering && { order: ordering }),
-    ...(search && { search: `ilike.*${search}*` }),
-    type: "eq.balance",
+  const offset = (page - 1) * pageSize;
+  const from = offset;
+  const to = offset + pageSize - 1;
+
+  const fetchPaginatedAccounts = async (from: number, to: number) => {
+    const { data, error, count } = await supabase
+      .from("orders")
+      .select("*", { count: "exact" })
+      .range(from, to)
+      .eq("type", "balance");
+
+    if (error) throw new Error(error.message);
+    return { data, count };
   };
 
   const { data: transactions, isLoading } = useQuery({
-    queryKey: [...QUERY_KEYS.TRANSACTIONS, queryParams],
-    queryFn: () => getOrders(queryParams),
+    queryKey: [...QUERY_KEYS.TRANSACTIONS, page, pageSize, rawStatus],
+    queryFn: () => fetchPaginatedAccounts(from, to),
   });
 
   const pagination = {
-    count: transactions?.length,
+    totalCount: transactions?.count ?? 0,
+    pageSize,
+    currentPage: page,
+    count: transactions?.count ?? 0,
   };
 
   return (
@@ -44,7 +50,7 @@ const TransactionsPanel = () => {
         isLoading={isLoading}
         status={rawStatus}
         pagination={pagination}
-        data={transactions ?? []}
+        data={transactions?.data ?? []}
       />
     </div>
   );

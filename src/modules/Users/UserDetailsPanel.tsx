@@ -1,6 +1,6 @@
 "use client";
 
-import { getAccount, getOrders } from "@/services/Api";
+import { getAccount } from "@/services/Api";
 import UserDetails from "./UserDetails";
 import UserWallet from "./UserWallet";
 import ResidentialInfo from "./ResidentialInfo";
@@ -8,68 +8,77 @@ import UserPlansTable from "./UserPlansTable";
 import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
 import { useSearchParams } from "next/navigation";
+import { supabase } from "@/services/supabaseClient";
 
 export default function UserDetailsPanel({ userId }: { userId: string }) {
   const searchParams = useSearchParams();
 
-  const product = searchParams.get("product") ?? "";
-  const status = searchParams.get("status") ?? "";
-  const ordering = searchParams.get("ordering") ?? "";
-  const search = searchParams.get("search") ?? "";
   const page = Number(searchParams.get("page") ?? "1");
   const pageSize = Number(searchParams.get("pageSize") ?? "10");
 
+  const offset = (page - 1) * pageSize;
+  const from = offset;
+  const to = offset + pageSize - 1;
+
   const {
     data: user,
-    isLoading,
-    isError,
+    isLoading: isUserLoading,
+    isError: isUserError,
   } = useQuery({
     queryKey: [...QUERY_KEYS.GET_USER, userId],
-    queryFn: () => getAccount(userId!),
+    queryFn: () => getAccount(userId),
   });
 
-  const queryParams = {
-    user_id: `eq.${userId}`,
-    select: "*",
-    limit: pageSize,
-    offset: (page - 1) * pageSize,
-    ...(product && { name: `eq.${product}` }),
-    ...(status && { status: `eq.${status}` }),
-    ...(ordering && { order: ordering }),
-    ...(search && { search: `ilike.*${search}*` }),
+  const fetchPaginatedOrders = async (from: number, to: number) => {
+    const { data, error, count } = await supabase
+      .from("orders")
+      .select("*", { count: "exact" })
+      .eq("user_id", userId)
+      .range(from, to);
+
+    if (error) throw new Error(error.message);
+    return { data, count };
   };
 
-  const { data: userOrders } = useQuery({
-    queryKey: [...QUERY_KEYS.ORDERS, queryParams],
-    queryFn: () => getOrders(queryParams),
+  const {
+    data: userOrders,
+    isLoading: isOrdersLoading,
+    isError: isOrdersError,
+  } = useQuery({
+    queryKey: [...QUERY_KEYS.ORDERS, userId, page, pageSize],
+    queryFn: () => fetchPaginatedOrders(from, to),
   });
 
   const pagination = {
-    count: userOrders?.length,
+    totalCount: userOrders?.count ?? 0,
+    pageSize,
+    currentPage: page,
   };
 
-  if (isLoading) return "Loading...";
-  if (isError || !user)
-    return <p className="text-red-500">User not found or error:</p>;
+  if (isUserLoading || isOrdersLoading) return "Loading...";
+
+  if (isUserError || !user)
+    return <p className="text-red-500">User not found or error.</p>;
+
+  if (isOrdersError)
+    return <p className="text-red-500">Failed to load user orders.</p>;
+
   return (
     <div className="grid px-2.5 md:px-5 py-5 grid-cols-1 lg:grid-cols-20 gap-4">
       <div className="col-span-1 lg:col-span-14">
-        <UserDetails user={user ?? 0} />
+        <UserDetails user={user} />
       </div>
       <div className="col-span-1 lg:col-span-6">
-        <UserWallet user={user ?? 0} />
+        <UserWallet user={user} />
       </div>
-      {/* <div className="col-span-1 lg:col-span-10">
-        <UsageChart usage={undefined} />
-      </div> */}
       <div className="col-span-1 lg:col-span-10">
-        <ResidentialInfo user={user ?? 0} />
+        <ResidentialInfo user={user} />
       </div>
       <div className="col-span-1 lg:col-span-10">
         <UserPlansTable
-          userEmail={user?.email ?? 0}
+          userEmail={user.email}
           pagination={pagination}
-          data={userOrders ?? []}
+          data={userOrders?.data ?? []}
         />
       </div>
     </div>
