@@ -85,3 +85,11 @@ export async function TopupBalance(payload: {
 }) {
   return await customInstance.post("admin/top-up-balance", { payload });
 }
+
+export async function banUser(payload: { user_id: string[] }) {
+  return await customInstance.post("admin/ban", payload);
+}
+
+export async function unBanUser(payload: { user_id: string[] }) {
+  return await customInstance.post("admin/unban", payload);
+}

@@ -17,13 +17,6 @@ type UserWalletProps = {
 const UserWallet: React.FC<UserWalletProps> = ({ user }) => {
   const [userDetails, setUserDetails] = useState<User>(user[0]);
 
-  const { data } = useQuery({
-    queryKey: QUERY_KEYS.ACCOUNT,
-    queryFn: () => getAccountDetails(),
-  });
-
-  console.log(data);
-
   useEffect(() => {
     setUserDetails(user[0]);
   }, [user]);

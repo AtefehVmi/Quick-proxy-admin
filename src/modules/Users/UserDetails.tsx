@@ -6,6 +6,7 @@ import { updateUser } from "@/services/Api";
 import useFetch from "@/hooks/useFetch";
 import { useRouter } from "next/navigation";
 import Button from "@/components/Button";
+import { banUser, unBanUser } from "@/services/customApi";
 
 type UserAnalytics = {
   referred_survey?: string;
@@ -33,13 +34,17 @@ const UserDetails: React.FC<UserDetailsProps> = ({ user }) => {
   const [userDetails, setUserDetails] = useState(user[0]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const [isActive, setIsActive] = useState<boolean>(user[0].is_active);
+  const [isActive, setIsActive] = useState<boolean>(false);
   const [isVerified, setIsVerified] = useState<boolean>(user[0].email_verified);
   const [pendingActiveStatus, setPendingActiveStatus] = useState(false);
 
   const dropdownRef = useRef<HTMLDivElement | null>(null);
   const menuIconRef = useRef<HTMLDivElement | null>(null);
   const { data, loading, error, fetch } = useFetch(updateUser, false);
+  const { fetch: banFetch } = useFetch(banUser, false, { toastOnError: true });
+  const { fetch: unBanFetch } = useFetch(unBanUser, false, {
+    toastOnError: true,
+  });
 
   const handleToggleActive = (e: React.ChangeEvent<HTMLInputElement>) => {
     setPendingActiveStatus(e.target.checked);
@@ -54,7 +59,7 @@ const UserDetails: React.FC<UserDetailsProps> = ({ user }) => {
   const handleToggleVerified = (e: React.ChangeEvent<HTMLInputElement>) => {
     const updates = { email_verified: e.target.checked };
     fetch(user[0].user_id, updates)
-      .then((res: any) => {
+      .then(() => {
         router.refresh();
       })
       .catch((err: any) => console.log("Error updating status", err));
@@ -75,16 +80,13 @@ const UserDetails: React.FC<UserDetailsProps> = ({ user }) => {
     setIsModalOpen(false);
   };
 
-  const handleConfirmActive = () => {
-    const updates = {
-      is_active: pendingActiveStatus,
-    };
+  const handleConfirmActive = async () => {
+    if (pendingActiveStatus) {
+      await unBanFetch({ user_id: [user[0].user_id.toString()] });
+    } else {
+      await banFetch({ user_id: [user[0].user_id.toString()] });
+    }
 
-    fetch(user[0].user_id, updates)
-      .then(() => {
-        router.refresh();
-      })
-      .catch((err: any) => console.log("Error updating status", err));
     setIsModalOpen(false);
   };
 
@@ -101,7 +103,7 @@ const UserDetails: React.FC<UserDetailsProps> = ({ user }) => {
   }, [isDropdownOpen]);
 
   const buttons = [
-    <Button key="cancel" onClick={handleCancelActive}>
+    <Button variant="text" key="cancel" onClick={handleCancelActive}>
       Cancel
     </Button>,
     <Button
@@ -173,8 +175,8 @@ const UserDetails: React.FC<UserDetailsProps> = ({ user }) => {
         className={`bg-black-2 rounded-2xl`}
       >
         <p className="px-8 pb-2.5 text-18 font-medium w-full">
-          Are you sure you want to {pendingActiveStatus ? "active" : "deactive"}{" "}
-          user account?
+          Are you sure you want to{" "}
+          {pendingActiveStatus ? "activate" : "deactivate"} user account?
         </p>
         <div className="px-8 pb-5 gap-6 flex-col w-full flex">
           <p>

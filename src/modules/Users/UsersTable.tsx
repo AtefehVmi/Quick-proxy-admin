@@ -199,6 +199,26 @@ const UsersTable: React.FC<UsersTableProps> = ({
       enableSorting: false,
     },
     {
+      id: "total_spending",
+      header: "Total Spending",
+      accessorKey: "total_spending",
+      cell: (props: any) => {
+        const value = Number(props.getValue() || 0).toFixed(2);
+        return <ColumnText value={`$${formatNumber(Number(value))}`} />;
+      },
+      enableSorting: false,
+    },
+    {
+      id: "total_orders",
+      header: "Total Orders",
+      accessorKey: "total_orders",
+      cell: (props: any) => {
+        const value = Number(props.getValue() || 0).toFixed(2);
+        return <ColumnText value={`$${formatNumber(Number(value))}`} />;
+      },
+      enableSorting: false,
+    },
+    {
       id: "created_at",
       header: "Register Date",
       accessorKey: "created_at",
