@@ -5,12 +5,14 @@ import EditIcon from "public/icons/pencil.svg";
 import UpdateIcon from "public/icons/update.svg";
 import Image from "next/image";
 import useFetch from "@/hooks/useFetch";
-// import { updateProduct } from "@/services/Api";
 import { useRouter } from "next/navigation";
 import InputText from "@/components/InputText";
 import Button from "@/components/Button";
+import { updateProducts } from "@/services/Api";
 
 type Plan = {
+  plan_id: any;
+  id: any;
   plan_name: string;
   price: string | number | readonly string[] | undefined;
   name: string;
@@ -37,9 +39,9 @@ const EditPlanModal: React.FC<EditPlanModalProps> = ({ proxy }) => {
 
   const router = useRouter();
 
-  // const { data, loading, fetch } = useFetch(updateProduct, false, {
-  //   toastOnError: true,
-  // });
+  const { fetch } = useFetch(updateProducts, false, {
+    toastOnError: true,
+  });
 
   const handleOpenModal = () => {
     setIsModalOpen(true);
@@ -50,17 +52,11 @@ const EditPlanModal: React.FC<EditPlanModalProps> = ({ proxy }) => {
     setShowSuccessMessage(false);
   };
 
-  const handleChangeStatus = (index: number) => {
-    const updatedPlans = [...plans];
-    updatedPlans[index].enabled = !updatedPlans[index].enabled;
-    setPlans(updatedPlans);
-  };
-
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     const updatedPlans = [...plans];
     const index = Number(e.target.name);
     if (!isNaN(index)) {
-      updatedPlans[index].ppu = e.target.value;
+      updatedPlans[index].price = e.target.value;
       setPlans(updatedPlans);
     }
   };
@@ -70,11 +66,16 @@ const EditPlanModal: React.FC<EditPlanModalProps> = ({ proxy }) => {
     handleCloseModal();
   };
 
-  // const handleConfirm = () => {
-  //   fetch(proxy.id, { plans: plans }).then(() => {
-  //     setShowSuccessMessage(true);
-  //   });
-  // };
+  const handleConfirm = () => {
+    const payload = plans.map((plan) => ({
+      plan_id: Number(plan.id ?? plan.plan_id),
+      price: Number(plan.price),
+    }));
+
+    fetch(proxy.id, payload).then(() => {
+      setShowSuccessMessage(true);
+    });
+  };
 
   const initialButtons = [
     <Button
@@ -89,7 +90,7 @@ const EditPlanModal: React.FC<EditPlanModalProps> = ({ proxy }) => {
       key={"continue"}
       className={"px-4 py-3 font-normal"}
       variant={"primary"}
-      // onClick={handleConfirm}
+      onClick={handleConfirm}
     >
       Save
     </Button>,
@@ -113,7 +114,7 @@ const EditPlanModal: React.FC<EditPlanModalProps> = ({ proxy }) => {
       >
         {showSuccessMessage ? (
           <div className="flex flex-col items-center">
-            <UpdateIcon />
+            <UpdateIcon className="mt-5" />
             <p className="text-18 font-medium mt-5 mb-1.5">Update Complete</p>
             <p className="text-base text-grey-700">
               Prices has been updated on the website.

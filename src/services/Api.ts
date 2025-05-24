@@ -130,3 +130,7 @@ export async function banUser(payload: { banned_until: string }, id: string) {
 export async function getProducts(): Promise<any> {
   return await instance.get(`pricing`);
 }
+
+export async function updateProducts(payload: any) {
+  return await instance.patch(`pricing`, payload);
+}
