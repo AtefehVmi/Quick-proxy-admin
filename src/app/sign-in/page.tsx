@@ -11,6 +11,7 @@ import { useState } from "react";
 import { toast } from "react-toastify";
 import { supabase } from "@/services/supabaseClient";
 import { useRouter } from "next/navigation";
+import Loader from "@/components/Loader";
 
 const SignInPage = () => {
   const [email, setEmail] = useState("");
@@ -77,7 +78,13 @@ const SignInPage = () => {
             RightIcon={ArrowRightICon}
             onClick={handleLogin}
           >
-            Continue
+            {loading ? (
+              <>
+                <Loader /> Continue
+              </>
+            ) : (
+              "Continue"
+            )}
           </Button>
         </div>
       </div>
