@@ -17,6 +17,8 @@ const ResidentialInfo = ({ user }: { user: any }) => {
     enabled: !!user[0]?.subuser,
   });
 
+  console.log(userDetails);
+
   const username = userDetails?.username;
   const password = userDetails?.password;
   const availTraffic = userDetails?.availableTraffic;

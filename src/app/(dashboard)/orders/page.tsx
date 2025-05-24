@@ -34,6 +34,8 @@ function Orders() {
     queryFn: () => fetchPaginatedAccounts(from, to),
   });
 
+  console.log(ordersData);
+
   const pagination = {
     totalCount: ordersData?.count ?? 0,
     pageSize,
