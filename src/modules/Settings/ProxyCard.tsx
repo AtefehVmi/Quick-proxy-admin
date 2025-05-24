@@ -36,20 +36,18 @@ function ProxyCard({ proxy }: ProxyCardProps) {
         <div className="flex items-center gap-5 lg:basis-1/5 lg:border-r border-black">
           <proxy.icon className="text-primary-400" />
           <div className="flex flex-col items-center md:items-start pl-0 md:pl-6 pr-0 md:pr-8 mb-4 md:mb-0">
-            <h3 className="md:text-lg text-sm text-grey-100">
-              {proxy.name + " " + proxy.productName}
-            </h3>
+            <h3 className="md:text-lg text-sm text-grey-100">{proxy.name}</h3>
           </div>
         </div>
         <div className="flex flex-wrap md:flex-wrap justify-center lg:justify-start items-center gap-4 md:gap-0 w-full md:w-auto">
-          {proxy.plans.map((plan: any) => (
+          {proxy?.plans.map((plan: any) => (
             <div
               className="px-5 lg:border-r border-black last:border-0"
               key={plan.id}
             >
               <div className="min-w-[160px] w-full">
                 <div className="flex justify-between">
-                  {plan.name}
+                  {plan.plan_name}
                   <ToggleButton
                     checked={plan.active}
                     onClick={() => handleChangeStatus(plan.id)}

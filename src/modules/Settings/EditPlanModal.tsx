@@ -1,16 +1,17 @@
 "use client";
-import React, { useState, ChangeEvent } from "react";
+import React, { useState, ChangeEvent, ReactNode } from "react";
 import { Modal, ToggleButton } from "@/components";
 import EditIcon from "public/icons/pencil.svg";
 import UpdateIcon from "public/icons/update.svg";
 import Image from "next/image";
 import useFetch from "@/hooks/useFetch";
-import { updateProduct } from "@/services/Api";
+// import { updateProduct } from "@/services/Api";
 import { useRouter } from "next/navigation";
 import InputText from "@/components/InputText";
 import Button from "@/components/Button";
 
 type Plan = {
+  plan_name: string;
   price: string | number | readonly string[] | undefined;
   name: string;
   ppu: string | number;
@@ -36,9 +37,9 @@ const EditPlanModal: React.FC<EditPlanModalProps> = ({ proxy }) => {
 
   const router = useRouter();
 
-  const { data, loading, fetch } = useFetch(updateProduct, false, {
-    toastOnError: true,
-  });
+  // const { data, loading, fetch } = useFetch(updateProduct, false, {
+  //   toastOnError: true,
+  // });
 
   const handleOpenModal = () => {
     setIsModalOpen(true);
@@ -69,11 +70,11 @@ const EditPlanModal: React.FC<EditPlanModalProps> = ({ proxy }) => {
     handleCloseModal();
   };
 
-  const handleConfirm = () => {
-    fetch(proxy.id, { plans: plans }).then(() => {
-      setShowSuccessMessage(true);
-    });
-  };
+  // const handleConfirm = () => {
+  //   fetch(proxy.id, { plans: plans }).then(() => {
+  //     setShowSuccessMessage(true);
+  //   });
+  // };
 
   const initialButtons = [
     <Button
@@ -88,7 +89,7 @@ const EditPlanModal: React.FC<EditPlanModalProps> = ({ proxy }) => {
       key={"continue"}
       className={"px-4 py-3 font-normal"}
       variant={"primary"}
-      onClick={handleConfirm}
+      // onClick={handleConfirm}
     >
       Save
     </Button>,
@@ -108,11 +109,7 @@ const EditPlanModal: React.FC<EditPlanModalProps> = ({ proxy }) => {
         className={`bg-black-2 w-[520px]`}
         isOpen={isModalOpen}
         handleClose={handleCloseModal}
-        title={
-          !showSuccessMessage
-            ? proxy.name + " " + proxy.productName + " Pricing"
-            : ""
-        }
+        title={!showSuccessMessage ? proxy.name + " Pricing" : ""}
       >
         {showSuccessMessage ? (
           <div className="flex flex-col items-center">
@@ -138,7 +135,9 @@ const EditPlanModal: React.FC<EditPlanModalProps> = ({ proxy }) => {
                     key={index}
                   >
                     <div className="flex flex-col">
-                      <p className="text-white text-sm">{plan.name} plan</p>
+                      <p className="text-white text-sm">
+                        {plan.plan_name} plan
+                      </p>
                       <p className="text-xs text-grey-700">
                         Price per proxy ($)
                       </p>

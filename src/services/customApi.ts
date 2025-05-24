@@ -50,11 +50,6 @@ customInstance.interceptors.response.use(
   }
 );
 
-export async function getProducts() {
-  const { data } = await customInstance.get(`pricing`);
-  return data;
-}
-
 export async function CreateOrder(payload: {
   type: string;
   product?: number;

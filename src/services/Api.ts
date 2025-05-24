@@ -126,3 +126,7 @@ export async function deleteUser(id: any) {
 export async function banUser(payload: { banned_until: string }, id: string) {
   return await instance.patch(`accounts?user_id=eq.${id}`, payload);
 }
+
+export async function getProducts(): Promise<any> {
+  return await instance.get(`pricing`);
+}
