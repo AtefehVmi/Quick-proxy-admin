@@ -199,6 +199,13 @@ const UsersTable: React.FC<UsersTableProps> = ({
       enableSorting: false,
     },
     {
+      id: "banned_until",
+      header: "Banned Until",
+      accessorKey: "banned_until",
+      cell: (props: any) => <ColumnText value={props.getValue()} />,
+      enableSorting: false,
+    },
+    {
       id: "total_spending",
       header: "Total Spending",
       accessorKey: "total_spending",
