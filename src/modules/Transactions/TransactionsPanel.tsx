@@ -7,7 +7,19 @@ import { getOrders } from "@/services/Api";
 import { useSearchParams } from "next/navigation";
 import { supabase } from "@/services/supabaseClient";
 
-const allowedStatus: string[] = ["pending", "failed"];
+const allowedStatus: string[] = [
+  "pending",
+  "processing",
+  "processed",
+  "wrong_amount",
+  "wrong_amount_waiting",
+  "failed",
+  "system_error",
+  "canceled",
+  "refund_pending",
+  "refund_failed",
+  "refunded",
+];
 
 const TransactionsPanel = () => {
   const searchParams = useSearchParams();

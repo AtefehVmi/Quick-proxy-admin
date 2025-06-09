@@ -28,25 +28,33 @@ interface TransactionsTableProps {
 }
 
 const statusOptions: StatusOption[] = [
-  { value: "completed", label: "Completed" },
-  { value: "failed", label: "Failed" },
   { value: "pending", label: "Pending" },
+  { value: "processing", label: "Processing" },
+  { value: "processed", label: "Processed" },
+  { value: "wrong_amount", label: "Wrong Amount" },
+  { value: "wrong_amount_waiting", label: "Wrong Amount Waiting" },
+  { value: "failed", label: "Failed" },
+  { value: "system_error", label: "System Error" },
+  { value: "canceled", label: "Canceled" },
+  { value: "refund_pending", label: "Refund Pending" },
+  { value: "refund_failed", label: "Refund Failed" },
+  { value: "refunded", label: "Refunded" },
 ];
 
 const methodOptions: MethodOption[] = [
   {
-    value: "1",
+    value: "lemon",
     label: (
       <p className="flex items-center gap-2">
-        <CreditCardIcon /> Stripe
+        <CreditCardIcon /> Lemon
       </p>
     ),
   },
   {
-    value: "2",
+    value: "heleket",
     label: (
       <p className="flex items-center gap-2">
-        <BitcoinIcon /> Crypto
+        <BitcoinIcon /> Heleket
       </p>
     ),
   },

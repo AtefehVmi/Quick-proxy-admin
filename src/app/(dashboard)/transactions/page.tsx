@@ -1,7 +1,7 @@
 import TransactionsPanel from "@/modules/Transactions/TransactionsPanel";
 
 export const metadata = {
-  title: "Deposits | FastProxy.gg Admin",
+  title: "Transactions | FastProxy.gg Admin",
 };
 
 const choiceMap: Record<string, number> = {

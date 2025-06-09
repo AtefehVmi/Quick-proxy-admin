@@ -1,13 +1,9 @@
-"use client";
+import UserPage from "@/modules/Users/UserPage";
 
-import React from "react";
-import UserDetailsPanel from "@/modules/Users/UserDetailsPanel";
-import { useParams } from "next/navigation";
+export const metadata = {
+  title: "User | FastProxy.gg Admin",
+};
 
-export default function UserPage() {
-  const params = useParams();
-
-  const id = params?.id as string;
-
-  return <UserDetailsPanel userId={id!} />;
+export default function PageWrapper() {
+  return <UserPage />;
 }

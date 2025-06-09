@@ -8,7 +8,18 @@ import { useRouter, useSearchParams } from "next/navigation";
 import exportArrayToCSV from "@/utils/exportToCSV";
 import Button from "@/components/Button";
 
-type StatusValue = "pending" | "completed" | "failed";
+type StatusValue =
+  | "pending"
+  | "processing"
+  | "processed"
+  | "wrong_amount"
+  | "wrong_amount_waiting"
+  | "failed"
+  | "system_error"
+  | "canceled"
+  | "refund_pending"
+  | "refund_failed"
+  | "refunded";
 
 type StatusOption = {
   value: StatusValue;
@@ -23,7 +34,7 @@ type FilterOption = {
 type InitialParams = {
   page?: string;
   pageSize?: string;
-  product?: string;
+  plan_id?: string;
   status?: StatusValue;
   ordering?: string;
   search?: string;
@@ -38,20 +49,23 @@ type FilterOrdersProps = {
 };
 
 const filterOptions: FilterOption[] = [
-  { value: 1, label: "Residential (legacy)" },
-  { value: 2, label: "Static Residential" },
-  { value: 3, label: "Static Datacenter" },
-  { value: 4, label: "Sneaker" },
-  { value: 5, label: "Mobile/LTE" },
-  { value: 6, label: "Rotating Mobile" },
-  { value: 7, label: "Rotating Datacenter" },
-  { value: 8, label: "Residential" },
+  { value: 20, label: "Rotating Residential" },
+  { value: 9, label: "Static Residential (ISP)" },
+  { value: 21, label: "Mobile/LTE" },
 ];
 
 const statusOptions: StatusOption[] = [
   { value: "pending", label: "Pending" },
-  { value: "completed", label: "Completed" },
-  { value: "failed", label: "failed" },
+  { value: "processing", label: "Processing" },
+  { value: "processed", label: "Processed" },
+  { value: "wrong_amount", label: "Wrong Amount" },
+  { value: "wrong_amount_waiting", label: "Wrong Amount Waiting" },
+  { value: "failed", label: "Failed" },
+  { value: "system_error", label: "System Error" },
+  { value: "canceled", label: "Canceled" },
+  { value: "refund_pending", label: "Refund Pending" },
+  { value: "refund_failed", label: "Refund Failed" },
+  { value: "refunded", label: "Refunded" },
 ];
 
 const FilterOrders: React.FC<FilterOrdersProps> = ({
@@ -74,7 +88,7 @@ const FilterOrders: React.FC<FilterOrdersProps> = ({
   }, [searchParams]);
 
   const selectedFilter = useMemo(() => {
-    const productParam = searchParams.get("product");
+    const productParam = searchParams.get("plan_id");
     return (
       filterOptions.find((option) => option.value === Number(productParam)) ??
       null
@@ -114,14 +128,14 @@ const FilterOrders: React.FC<FilterOrdersProps> = ({
 
   const handleFilterSelect = (option: FilterOption) => {
     const params = new URLSearchParams(searchParams.toString());
-    params.set("product", option.value.toString());
+    params.set("plan_id", option.value.toString());
     if (params.has("page")) params.delete("page");
     router.push(`/orders?${params.toString()}`);
   };
 
   const handleRemoveFilter = () => {
     const params = new URLSearchParams(searchParams.toString());
-    params.delete("product");
+    params.delete("plan_id");
     params.delete("page");
     router.push(`/orders?${params.toString()}`);
   };
@@ -145,12 +159,12 @@ const FilterOrders: React.FC<FilterOrdersProps> = ({
       const matchesSearch =
         !filterString ||
         order.user_id?.toString().includes(filterString.trim());
-      const matchesProduct =
-        !selectedFilter || order.product === selectedFilter.value;
+      const matchesPlan =
+        !selectedFilter || order.plan_id === selectedFilter.value;
       const matchesStatus =
         !selectedStatus || order.status === selectedStatus.value;
 
-      return matchesSearch && matchesProduct && matchesStatus;
+      return matchesSearch && matchesPlan && matchesStatus;
     });
   }, [orders, filterString, selectedFilter, selectedStatus]);
 
@@ -162,7 +176,7 @@ const FilterOrders: React.FC<FilterOrdersProps> = ({
             onSelect={handleFilterSelect}
             options={filterOptions}
             title="Filter"
-            filterKey="product"
+            filterKey="plan_id"
           />
           {selectedFilter && (
             <div className="flex items-center gap-3 justify-between border border-primary-400 p-3">
