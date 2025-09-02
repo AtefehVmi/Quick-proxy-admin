@@ -1,7 +1,7 @@
 import CouponsPage from "@/modules/Coupons/CouponsPage";
 
 export const metadata = {
-  title: "Coupons | FastProxy.gg Admin",
+  title: "Coupons | Proxy Admin",
 };
 
 function Coupons() {

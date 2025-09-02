@@ -1,7 +1,7 @@
 import OrdersPage from "@/modules/Orders/OrdersPage";
 
 export const metadata = {
-  title: "Orders | FastProxy.gg Admin",
+  title: "Orders | Proxy Admin",
 };
 
 function Orders() {

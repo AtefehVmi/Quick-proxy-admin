@@ -1,7 +1,7 @@
 import DashboardPanel from "@/modules/Dashboard/DashboardPanel";
 
 export const metadata = {
-  title: "Dashboard | FastProxy.gg Admin",
+  title: "Dashboard | Proxy Admin",
 };
 
 export default async function Home() {

@@ -6,7 +6,7 @@ import { ReactQueryClientProvider } from "@/providers";
 import { Suspense } from "react";
 
 export const metadata: Metadata = {
-  title: "Fastproxy.gg | Admin",
+  title: "Proxy | Admin",
 };
 
 export default function RootLayout({

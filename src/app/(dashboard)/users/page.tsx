@@ -1,7 +1,7 @@
 import UserPanel from "@/modules/Users/UserPanel";
 
 export const metadata = {
-  title: "Users | FastProxy.gg Admin",
+  title: "Users | Proxy Admin",
 };
 
 async function Users() {
